@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "Nuestra Historia | Zen Spa Bienestar Roldanillo",
   description:
     "Conozca la historia de Zen Spa Bienestar, un santuario de relajación en el corazón de Roldanillo, sobre la histórica Calle de los Poetas frente al Museo Rayo.",
+  alternates: {
+    canonical: '/nosotros',
+  },
   openGraph: {
     title: "Nuestra Historia | Zen Spa Bienestar Roldanillo",
     description:

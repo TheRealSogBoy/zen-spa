@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Allow: /public/data/meta_catalog.csv
+
+Sitemap: https://zenspa.com.co/sitemap.xml

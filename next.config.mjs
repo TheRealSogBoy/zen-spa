@@ -17,6 +17,25 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/home',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/servicios',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/catalog_products',
+        destination: '/data/meta_catalog.csv',
+        permanent: true,
+      }
+    ];
+  },
 };
 
 export default nextConfig;

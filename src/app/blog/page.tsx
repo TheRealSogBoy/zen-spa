@@ -5,6 +5,9 @@ import { getAllPosts } from '@/lib/posts';
 export const metadata = {
   title: 'Blog de Bienestar | Guías y Lecturas',
   description: 'Artículos sobre cuidado de la piel, rituales de pareja, spa para niñas y recuperación deportiva en Roldanillo y el norte del Valle del Cauca.',
+  alternates: {
+    canonical: '/blog',
+  }
 };
 
 export default function BlogPage() {

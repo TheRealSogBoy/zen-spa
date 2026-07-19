@@ -6,7 +6,10 @@ import { BronceoPricingSection } from "./_components/BronceoPricingSection";
 
 export const metadata = {
   title: 'Bronceo Brasilero con Sol',
-  description: 'Consigue tu marquinha perfecta de forma segura antes de las 11:00 AM con DHA orgánica de caña en nuestro solárium privado de Roldanillo.'
+  description: 'Consigue tu marquinha perfecta de forma segura antes de las 11:00 AM con DHA orgánica de caña en nuestro solárium privado de Roldanillo.',
+  alternates: {
+    canonical: '/bronceado',
+  }
 };
 
 export default function BronceadoPage() {

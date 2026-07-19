@@ -7,7 +7,10 @@ import { CorporativoSocialProof } from "./_components/CorporativoSocialProof";
 
 export const metadata = {
   title: 'Bienestar Corporativo B2B | Salud Laboral',
-  description: 'Soluciones estratégicas de bienestar para empresas en el Valle del Cauca. Jornadas de masajes in-house, gift cards y alianzas gubernamentales.'
+  description: 'Soluciones estratégicas de bienestar para empresas en el Valle del Cauca. Jornadas de masajes in-house, gift cards y alianzas gubernamentales.',
+  alternates: {
+    canonical: '/corporativo',
+  }
 };
 
 export default function CorporativoPage() {

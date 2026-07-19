@@ -7,7 +7,10 @@ import { FacialesTreatmentsSection } from "./_components/FacialesTreatmentsSecti
 
 export const metadata = {
   title: 'Limpieza Facial Profunda y Dermoestética',
-  description: 'Desintoxica tu piel del calor y la pavesa agrícola del Valle. Tratamientos faciales dermoestéticos con pala ultrasónica y microdermoabrasión en Roldanillo.'
+  description: 'Desintoxica tu piel del calor y la pavesa agrícola del Valle. Tratamientos faciales dermoestéticos con pala ultrasónica y microdermoabrasión en Roldanillo.',
+  alternates: {
+    canonical: '/faciales',
+  }
 };
 
 export default function FacialesPage() {

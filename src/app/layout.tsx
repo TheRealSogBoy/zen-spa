@@ -24,6 +24,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://zenspa.com.co'),
   title: {
     default: 'Zen Spa Bienestar | Spa y Estética en Roldanillo',
     template: '%s | Zen Spa Bienestar Roldanillo'
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     icon: "/favicon-zen-spa.ico",
   },
   alternates: {
-    canonical: 'https://zenspa.com.co',
+    canonical: '/',
   },
   openGraph: {
     type: 'website',

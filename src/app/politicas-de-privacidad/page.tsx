@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "Políticas de Privacidad y Habeas Data | Zen Spa Bienestar",
   description:
     "Políticas de tratamiento de datos personales de ZEN SPA BIENESTAR bajo la Ley 1581 de 2012 de Colombia. Conozca sus derechos y cómo protegemos su información.",
+  alternates: {
+    canonical: '/politicas-de-privacidad',
+  }
 };
 
 export default function PoliticasDePrivacidadPage() {

@@ -8,7 +8,10 @@ import { ExperienciasGallery } from "./_components/ExperienciasGallery";
 
 export const metadata = {
   title: 'Experiencias de Spa en Pareja y Amigas',
-  description: 'Disfruta de absoluta privacidad acústica y confort premium en nuestro santuario de Roldanillo. Rituales con baño de vapor, masajes y cenas románticas.'
+  description: 'Disfruta de absoluta privacidad acústica y confort premium en nuestro santuario de Roldanillo. Rituales con baño de vapor, masajes y cenas románticas.',
+  alternates: {
+    canonical: '/experiencias',
+  }
 };
 
 export default function ExperienciasPage() {

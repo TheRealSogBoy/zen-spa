@@ -6,7 +6,10 @@ import { MasajesCatalogSection } from "./_components/MasajesCatalogSection";
 
 export const metadata = {
   title: 'Masajes Relajantes y Descontracturantes',
-  description: 'Terapia corporal profunda, reflexología podal y masajes de relajación con piedras volcánicas calientes y bambuterapia en Roldanillo.'
+  description: 'Terapia corporal profunda, reflexología podal y masajes de relajación con piedras volcánicas calientes y bambuterapia en Roldanillo.',
+  alternates: {
+    canonical: '/masajes',
+  }
 };
 
 export default function MasajesPage() {

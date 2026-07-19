@@ -8,7 +8,10 @@ import { MiniDivasGallery } from "./_components/MiniDivasGallery";
 
 export const metadata = {
   title: 'Spa de Niñas Mini Divas | Fiestas Infantiles',
-  description: 'Iniciación lúdica al amor propio y celebraciones de cumpleaños de niñas en Roldanillo. Planes compartidos madre-hija libre de estrés logístico.'
+  description: 'Iniciación lúdica al amor propio y celebraciones de cumpleaños de niñas en Roldanillo. Planes compartidos madre-hija libre de estrés logístico.',
+  alternates: {
+    canonical: '/minidivas',
+  }
 };
 
 export default function MiniDivasPage() {
