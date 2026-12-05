@@ -5,14 +5,14 @@ import { CustomCursor } from "@/components/CustomCursor";
 export const metadata: Metadata = {
   title: "Nuestra Historia | Zen Spa Bienestar Roldanillo",
   description:
-    "Conozca la historia de Zen Spa Bienestar, un santuario de relajación en el corazón de Roldanillo, sobre la histórica Calle de los Poetas frente al Museo Rayo.",
+    "Conozca la historia de Zen Spa Bienestar, un santuario de relajación en la Urbanización San Esteban, Roldanillo.",
   alternates: {
     canonical: '/nosotros',
   },
   openGraph: {
     title: "Nuestra Historia | Zen Spa Bienestar Roldanillo",
     description:
-      "Conozca la historia de Zen Spa Bienestar, un santuario de relajación en el corazón de Roldanillo, sobre la histórica Calle de los Poetas frente al Museo Rayo.",
+      "Conozca la historia de Zen Spa Bienestar, un santuario de relajación en la Urbanización San Esteban, Roldanillo.",
     locale: "es_CO",
     type: "website",
   },
@@ -85,7 +85,7 @@ export default function NosotrosPage() {
               
               <div className="font-sans text-base leading-relaxed text-zen-wine/80 font-light space-y-6">
                 <p>
-                  En el vibrante corredor peatonal del Museo Rayo, sobre la histórica Calle de los Poetas, nace un refugio diseñado para acallar el ruido del mundo exterior. Zen Spa Bienestar no es solo un centro dermoestético; es un santuario físico donde la calidez humana, el cuidado profesional de la piel y el descanso profundo se encuentran.
+                  En la Urbanización San Esteban, Roldanillo, te espera un espacio para descansar y cuidar de ti. Zen Spa Bienestar no es solo un centro dermoestético; es un santuario físico donde la calidez humana, el cuidado profesional de la piel y el descanso profundo se encuentran.
                 </p>
                 <p>
                   Desde nuestro espacio en Roldanillo, hemos creado una pausa consciente para la comunidad del norte del Valle. Un lugar donde cada detalle —desde la acústica insonorizada de nuestras cabinas hasta la delicada línea de tratamientos faciales de alta tecnología, rituales en pareja y el mágico universo infantil de Mini Divas— está pensado para devolver la frescura a tu cuerpo y reconectar con lo que verdaderamente importa: tu bienestar real y el de quienes más amas.
