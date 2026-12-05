@@ -1,11 +1,11 @@
 "use client";
 
+import zenSpaSchema from "@/lib/zen-spa-schema.json";
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 
-const MAPS_QUERY =
-  "https://www.google.com/maps/search/?api=1&query=Calle+8+8-31,+Roldanillo,+Valle+del+Cauca,+Colombia";
+const MAPS_QUERY = zenSpaSchema.hasMap;
 const WHATSAPP_HREF = "https://wa.me/573156881765";
 
 export function Footer() {
@@ -112,7 +112,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-zen-pink transition-colors duration-300 text-left"
                 >
-                  Calle 8 #8-31, Roldanillo, Valle del Cauca (Calle de los Poetas)
+                  {zenSpaSchema.address.streetAddress}, Roldanillo, Valle del Cauca
                 </a>
               </li>
               <li className="flex items-center justify-center md:justify-start gap-3">
@@ -123,7 +123,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-zen-pink transition-colors duration-300 tabular-nums"
                 >
-                  +57 315 6881765
+                  {zenSpaSchema.telephone}
                 </a>
               </li>
             </ul>
