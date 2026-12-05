@@ -19,8 +19,7 @@ export function Santuario() {
             
             <p className="font-sans text-sm md:text-base leading-relaxed text-zen-wine/80 font-light text-justify">
               Cruza el umbral de nuestra puerta y desconéctate del ruido exterior.
-              Ubicados en la peatonal del Museo Rayo, en la mítica Calle de los
-              Poetas, hemos creado un santuario insonorizado donde el aroma a
+              En la Urbanización San Esteban, Roldanillo, hemos creado un santuario insonorizado donde el aroma a
               lavanda, la luz tenue de las velas y la calidez de nuestras
               terapeutas te guiarán de regreso a tu bienestar esencial.
             </p>
