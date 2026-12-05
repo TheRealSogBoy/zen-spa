@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import zenSpaSchema from "@/lib/zen-spa-schema.json";
 import { motion } from "motion/react";
 import { MapPin, Phone, Clock } from "lucide-react";
 
@@ -8,7 +8,7 @@ export function Location() {
   return (
     <section className="py-24 md:py-32 px-6 md:px-12 lg:px-24 bg-zen-beige overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
           
           {/* Column 1: Contact Information */}
           <motion.div
@@ -36,7 +36,7 @@ export function Location() {
                 <div>
                   <h4 className="font-serif text-lg text-zen-wine mb-1">Dirección</h4>
                   <p className="font-sans text-zen-wine/80 text-sm leading-relaxed">
-                    Calle 8 #8-31, Peatonal Museo Rayo (Calle de los Poetas), <br />
+                    {zenSpaSchema.address.streetAddress}, <br />
                     Roldanillo, Valle del Cauca.
                   </p>
                 </div>
@@ -50,12 +50,12 @@ export function Location() {
                 <div>
                   <h4 className="font-serif text-lg text-zen-wine mb-1">Teléfono</h4>
                   <a
-                    href="https://wa.me/573156881765"
+                    href={zenSpaSchema.potentialAction.target}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-sans text-zen-wine/80 text-sm hover:text-zen-pink transition-colors tabular-nums"
                   >
-                    +57 315 6881765
+                    {zenSpaSchema.telephone}
                   </a>
                 </div>
               </div>
@@ -68,52 +68,27 @@ export function Location() {
                 <div>
                   <h4 className="font-serif text-lg text-zen-wine mb-1">Horario de Atención</h4>
                   <p className="font-sans text-zen-wine/80 text-sm leading-relaxed">
-                    Lunes a Sábado: 8:00 AM - 7:00 PM <br />
-                    Domingos y Festivos: 9:00 AM - 1:00 PM
+                    Lunes a viernes: 8:00 a. m. - 5:00 p. m. <br />
+                    Sábado: 8:00 a. m. - 2:00 p. m. <br />
+                    Domingo: cerrado
                   </p>
                 </div>
               </div>
             </div>
           </motion.div>
 
-          {/* Column 2: Real Entrance Photo (Visual Card) */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="relative rounded-2xl overflow-hidden shadow-md h-[350px] w-full border border-zen-brown/10"
-          >
-            <Image
-              src="/images/zen-spa-entrada-foto.webp"
-              alt="Fachada real de la entrada de Zen Spa Bienestar Roldanillo"
-              fill
-              sizes="(max-width: 1024px) 100vw, 33vw"
-              className="object-cover"
-            />
-          </motion.div>
-
-          {/* Column 3: Minimalist Map with CTA Button */}
+          {/* Google Maps */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative group rounded-2xl overflow-hidden shadow-md h-[350px] w-full border border-zen-brown/10"
+            className="relative group rounded-2xl overflow-hidden shadow-md min-h-56 w-full border border-zen-brown/10 bg-zen-wine"
           >
-            {/* Aesthetic Map Image */}
-            <Image
-              src="/images/roldanillo-mapa-estetico.webp"
-              alt="Ubicación geográfica de Zen Spa en Roldanillo"
-              fill
-              sizes="(max-width: 1024px) 100vw, 33vw"
-              className="object-cover transition-transform duration-[1200ms] group-hover:scale-105"
-            />
-            
             {/* Subtle overlay & Google Maps CTA */}
             <div className="absolute inset-0 bg-black/20 group-hover:bg-black/35 transition-colors duration-500 flex items-center justify-center p-4 text-center">
               <a 
-                href="https://maps.app.goo.gl/mYrofQv99b7zZ7p69" 
+                href={zenSpaSchema.hasMap} 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 bg-[#3f0c08] text-[#efdbd5] hover:bg-[#efdbd5] hover:text-[#3f0c08] transition-all rounded-full text-xs font-semibold tracking-wider uppercase shadow-md transform group-hover:scale-105 duration-300"
