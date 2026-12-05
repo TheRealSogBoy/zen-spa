@@ -1,3 +1,4 @@
+import zenSpaSchema from "@/lib/zen-spa-schema.json";
 import type { Metadata } from "next";
 import { Montserrat, Playfair_Display } from "next/font/google";
 import "./globals.css";
@@ -24,16 +25,16 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://zenspa.com.co'),
+  metadataBase: new URL(zenSpaSchema.url),
   title: {
-    default: 'Zen Spa Bienestar | Spa y Estética en Roldanillo',
+    default: `${zenSpaSchema.name} | Spa y Estética`,
     template: '%s | Zen Spa Bienestar Roldanillo'
   },
   description: 'Santuario de desconexión y cuidado dermoestético avanzado en el norte del Valle del Cauca. Tratamientos faciales contra la pavesa, masajes relajantes de privacidad absoluta, bronceo brasilero y spa de niñas Mini Divas.',
   keywords: ['spa roldanillo', 'masajes roldanillo', 'limpieza facial roldanillo', 'bronceo brasilero valle', 'spa de niñas', 'bienestar', 'estetica avanzada'],
-  authors: [{ name: 'Zen Spa Bienestar' }],
-  creator: 'Zen Spa Bienestar',
-  publisher: 'Zen Spa Bienestar',
+  authors: [{ name: zenSpaSchema.name }],
+  creator: zenSpaSchema.name,
+  publisher: zenSpaSchema.name,
   robots: 'index, follow',
   icons: {
     icon: "/favicon-zen-spa.ico",
@@ -44,10 +45,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'es_CO',
-    url: 'https://zenspa.com.co',
-    title: 'Zen Spa Bienestar | Spa y Estética en Roldanillo',
+    url: zenSpaSchema.url,
+    title: `${zenSpaSchema.name} | Spa y Estética`,
     description: 'Santuario de desconexión y cuidado dermoestético avanzado en Roldanillo, Valle. Masajes relajantes, limpieza facial profunda, bronceo brasilero y spa infantil de niñas.',
-    siteName: 'Zen Spa Bienestar',
+    siteName: zenSpaSchema.name,
   }
 };
 
@@ -66,57 +67,11 @@ export default function RootLayout({
         {/* Google Search Console */}
         <meta name="google-site-verification" content="A2kp0tKvRD0vFRzvhYTdyj449dwzFc4KagU1PxUFxGU" />
         
-        {/* Marcado Estructurado JSON-LD (SEO y Google Business Profile) */}
-        <Script
+        <script
           id="local-business-schema"
           type="application/ld+json"
-          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "DaySpa",
-              "name": "Zen Spa Bienestar",
-              "image": [
-                "https://zenspa.com.co/images/spa-local/entrada.webp"
-              ],
-              "@id": "https://www.google.com/maps/place/Zen+Spa+Bienestar+Roldanillo/@4.409895,-76.153954,17z",
-              "url": "https://zenspa.com.co",
-              "telephone": "+573156881765",
-              "priceRange": "$$",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "CL 8 NRO 8-31 Barrio Centro, Calle de los Poetas (Al lado del Museo Rayo)",
-                "addressLocality": "Roldanillo",
-                "addressRegion": "Valle del Cauca",
-                "postalCode": "761560",
-                "addressCountry": "CO"
-              },
-              "geo": {
-                "@type": "GeoCoordinates",
-                "latitude": 4.409895,
-                "longitude": -76.153954
-              },
-              "openingHoursSpecification": [
-                {
-                  "@type": "OpeningHoursSpecification",
-                  "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                  "opens": "08:00",
-                  "closes": "17:00"
-                },
-                {
-                  "@type": "OpeningHoursSpecification",
-                  "dayOfWeek": "Saturday",
-                  "opens": "08:00",
-                  "closes": "14:00"
-                }
-              ],
-              "sameAs": [
-                "https://instagram.com/zenspa.wc",
-                "https://tiktok.com/@zenspa.wc",
-                "https://facebook.com/zenspa.wc",
-                "https://linkedin.com/company/zenspa-roldanillo"
-              ]
-            })
+            __html: JSON.stringify(zenSpaSchema).replace(/</g, "\\u003c"),
           }}
         />
 

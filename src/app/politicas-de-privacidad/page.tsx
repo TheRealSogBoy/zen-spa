@@ -1,3 +1,4 @@
+import zenSpaSchema from "@/lib/zen-spa-schema.json";
 import type { Metadata } from "next";
 import { CustomCursor } from "@/components/CustomCursor";
 
@@ -43,7 +44,7 @@ export default function PoliticasDePrivacidadPage() {
               <strong className="font-medium text-zen-wine">
                 Cámara de Comercio de Cartago
               </strong>
-              , con domicilio comercial en la CL 8 NRO 8-31 Barrio Centro, Roldanillo,
+              , con domicilio comercial en la {zenSpaSchema.address.streetAddress}, Roldanillo,
               Valle del Cauca.
             </p>
             <p>
