@@ -1,3 +1,4 @@
+import zenSpaSchema from "@/lib/zen-spa-schema.json";
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -237,8 +238,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div>
             <p className="font-semibold text-zen-wine text-sm mb-0.5">Encuéntranos en Roldanillo</p>
             <p className="text-zen-wine/65 text-sm font-sans">
-              Calle 8 #8-31, Peatonal Museo Rayo (Calle de los Poetas) · WhatsApp:{' '}
-              <a href="https://wa.me/573156881765" className="underline hover:text-zen-wine">+57 315 688 1765</a>
+              {zenSpaSchema.address.streetAddress}, Roldanillo · WhatsApp:{' '}
+              <a href="https://wa.me/573156881765" className="underline hover:text-zen-wine">{zenSpaSchema.telephone}</a>
             </p>
           </div>
         </div>
