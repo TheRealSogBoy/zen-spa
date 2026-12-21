@@ -2,10 +2,7 @@ import zenSpaSchema from "@/lib/zen-spa-schema.json";
 import type { Metadata } from "next";
 import { Montserrat, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { BookingModal } from "@/components/BookingModal";
+import { SiteChrome } from "@/components/SiteChrome";
 import Script from 'next/script';
 import { GoogleAnalytics } from '@next/third-parties/google';
 
@@ -104,12 +101,7 @@ export default function RootLayout({
         className="relative flex min-h-dvh flex-col font-sans"
         suppressHydrationWarning
       >
-        <Navbar />
-        {/* min-h-0 lets the main column grow with content so the footer stays in flow and scrollable */}
-        <div className="relative z-0 flex min-h-0 flex-1 flex-col">{children}</div>
-        <Footer />
-        <WhatsAppButton />
-        <BookingModal />
+        <SiteChrome>{children}</SiteChrome>
 
         {/* Google Analytics 4 */}
         <GoogleAnalytics gaId="G-XZVNVZ1FLC" />

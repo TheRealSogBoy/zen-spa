@@ -1,0 +1,38 @@
+.pilots-shell {
+  cursor: auto;
+  font-family: var(--font-pilots-sans), "Noto Sans", "PingFang SC", "Hiragino Sans", "Malgun Gothic", ui-sans-serif, system-ui, sans-serif;
+  color: #211A18;
+  background-color: #FAF7F5;
+  overflow-x: clip;
+}
+
+.pilots-shell h1,
+.pilots-shell h2,
+.pilots-shell h3,
+.pilots-shell h4,
+.pilots-shell h5,
+.pilots-shell h6 {
+  font-family: var(--font-pilots-sans), "Noto Sans", "PingFang SC", "Hiragino Sans", "Malgun Gothic", ui-sans-serif, system-ui, sans-serif;
+}
+
+@keyframes pilotsFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pilots-shell *,
+  .pilots-shell *::before,
+  .pilots-shell *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
