@@ -138,11 +138,11 @@ export function ClosingAndFooter({
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={t.footer.whatsappAria}
                 onClick={() => onWhatsAppClick("footer")}
                 className="flex items-center gap-2.5 transition-colors hover:text-[#EFDBD5]"
               >
                 <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#EFDBD5]" />
+                <span className="sr-only">{t.footer.whatsappAria}: </span>
                 <span className="tabular-nums">{ZEN_SPA_PILOTS_CONTACT.whatsappDisplay}</span>
               </a>
 
@@ -150,10 +150,10 @@ export function ClosingAndFooter({
                 href={ZEN_SPA_PILOTS_CONTACT.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={t.footer.instagramAria}
                 className="flex items-center gap-2.5 transition-colors hover:text-[#EFDBD5]"
               >
                 <Instagram className="h-4 w-4 shrink-0 text-[#EFDBD5]" aria-hidden="true" />
+                <span className="sr-only">{t.footer.instagramAria}: </span>
                 <span>{ZEN_SPA_PILOTS_CONTACT.instagramHandle}</span>
               </a>
             </div>

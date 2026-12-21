@@ -278,7 +278,7 @@ export function ServicesSection({
                 {/* Editorial Details */}
                 <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-6 lg:p-12">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-[11px] font-bold tracking-[0.22em] text-[#8C5C51] uppercase">
+                    <span className="text-[11px] font-bold tracking-[0.22em] text-[#5B352D] uppercase">
                       {featuredService.order}
                     </span>
                     <span className="h-3 w-px bg-[#8C5C51]/40" aria-hidden="true" />
@@ -304,16 +304,16 @@ export function ServicesSection({
                         {copText}
                       </p>
                       {approx && (
-                        <p className="text-sm font-semibold text-[#8C5C51] tabular-nums">
+                        <p className="text-sm font-semibold text-[#5B352D] tabular-nums">
                           {approx}
                         </p>
                       )}
                     </div>
                     {separateCop && savingsCop && (
-                      <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#3F0C08]/80">
+                      <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#3F0C08]">
                         <span>
                           {t.servicesSection.separatePriceLabel}{" "}
-                          <span className="line-through opacity-75 tabular-nums">{separateCop}</span>
+                          <span className="line-through text-[#5B352D] tabular-nums">{separateCop}</span>
                         </span>
                         <span aria-hidden="true">·</span>
                         <span className="font-semibold text-[#3F0C08] tabular-nums">

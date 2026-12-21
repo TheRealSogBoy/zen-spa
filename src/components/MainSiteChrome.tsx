@@ -1,0 +1,23 @@
+"use client";
+
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { BookingModal } from "@/components/BookingModal";
+
+export default function MainSiteChrome({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <Navbar />
+      {/* min-h-0 lets the main column grow with content so the footer stays in flow and scrollable */}
+      <div className="relative z-0 flex min-h-0 flex-1 flex-col">{children}</div>
+      <Footer />
+      <WhatsAppButton />
+      <BookingModal />
+    </>
+  );
+}

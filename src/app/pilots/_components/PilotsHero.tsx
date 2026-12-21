@@ -30,6 +30,8 @@ export function PilotsHero({ lang, t, onWhatsAppClick }: PilotsHeroProps) {
           alt={t.hero.imageAlt}
           fill
           priority
+          fetchPriority="high"
+          quality={85}
           sizes="100vw"
           className="object-cover object-[72%_28%] lg:object-[76%_42%]"
         />

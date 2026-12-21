@@ -118,9 +118,9 @@ export function LanguageSelector({
         }}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={ariaLabel}
         className={`inline-flex min-h-[40px] items-center gap-2 rounded-sm border px-2.5 py-1.5 text-xs font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5C51] focus-visible:ring-offset-2 sm:px-3 ${buttonClasses}`}
       >
+        <span className="sr-only">{ariaLabel}: </span>
         <Image
           src={selected.flag}
           alt=""
