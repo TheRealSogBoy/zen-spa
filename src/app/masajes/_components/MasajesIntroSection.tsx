@@ -63,7 +63,7 @@ export function MasajesIntroSection() {
             className="absolute -bottom-8 -left-4 md:-left-12 bg-white p-6 md:p-8 shadow-2xl max-w-[240px]"
           >
             <p className="font-serif text-zen-wine text-lg italic mb-2">
-              "El bienestar es una rutina, no un evento."
+              &ldquo;El bienestar es una rutina, no un evento.&rdquo;
             </p>
             <p className="font-sans text-xs tracking-widest text-zen-brown uppercase">
               Zen Spa 360°
