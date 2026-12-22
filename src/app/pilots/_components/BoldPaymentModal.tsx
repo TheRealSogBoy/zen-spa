@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { X, ExternalLink, ShieldCheck, AlertCircle } from "lucide-react";
+import { isClientProductionHost } from "@/lib/business";
 import {
   buildWhatsAppUrl,
   type LanguageCode,
@@ -224,23 +225,33 @@ export function BoldPaymentModal({
             </a>
 
             {canProceedToBold ? (
-              <a
-                href={service.boldCheckoutUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => {
-                  setCheckoutOpened(true);
-                  onProceedToBold(service);
-                }}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm border border-[#3F0C08] bg-white px-5 py-3 text-center text-xs font-semibold tracking-[0.1em] text-[#3F0C08] uppercase transition-colors hover:bg-[#EFDBD5]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5C51]"
-              >
-                <span>
-                  {service.requiresAssessment
-                    ? t.modal.continueTherapeuticCta
-                    : t.modal.continuePaymentCta}
-                </span>
-                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              </a>
+              isClientProductionHost() ? (
+                <a
+                  href={service.boldCheckoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => {
+                    setCheckoutOpened(true);
+                    onProceedToBold(service);
+                  }}
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm border border-[#3F0C08] bg-white px-5 py-3 text-center text-xs font-semibold tracking-[0.1em] text-[#3F0C08] uppercase transition-colors hover:bg-[#EFDBD5]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5C51]"
+                >
+                  <span>
+                    {service.requiresAssessment
+                      ? t.modal.continueTherapeuticCta
+                      : t.modal.continuePaymentCta}
+                  </span>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </a>
+              ) : (
+                <div
+                  role="status"
+                  className="rounded-sm border border-amber-700/35 bg-amber-50 px-4 py-3 text-center text-xs font-medium text-amber-950"
+                >
+                  Preview mode: live Bold checkout links are disabled on preview
+                  deployments to prevent accidental real charges.
+                </div>
+              )
             ) : (
               <button
                 type="button"

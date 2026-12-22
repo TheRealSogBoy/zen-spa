@@ -1,12 +1,14 @@
 "use client";
 
 import zenSpaSchema from "@/lib/zen-spa-schema.json";
+import { ZEN_SPA_BUSINESS } from "@/lib/business";
+import { trackCommercialEvent } from "@/lib/analytics";
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 
-const MAPS_QUERY = zenSpaSchema.hasMap;
-const WHATSAPP_HREF = "https://wa.me/573156881765";
+const MAPS_QUERY = ZEN_SPA_BUSINESS.maps.officialShortUrl;
+const WHATSAPP_HREF = ZEN_SPA_BUSINESS.whatsappBaseUrl;
 
 export function Footer() {
   return (
@@ -24,7 +26,6 @@ export function Footer() {
               height={260}
               className="mb-6 h-20 w-auto object-contain md:h-24"
               sizes="(max-width: 768px) 192px, 256px"
-              priority
             />
             <p className="font-sans text-xs md:text-sm text-zen-beige/85 leading-relaxed font-light max-w-xs">
               Un santuario de calma y desconexión en el corazón de Roldanillo.
@@ -95,6 +96,14 @@ export function Footer() {
                   Blog de Bienestar
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/pilots"
+                  className="hover:text-zen-pink transition-colors duration-300"
+                >
+                  Fly &amp; Recover (Paragliding Pilots)
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -110,6 +119,11 @@ export function Footer() {
                   href={MAPS_QUERY}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackCommercialEvent("maps_click", {
+                      button_location: "footer_address",
+                    })
+                  }
                   className="hover:text-zen-pink transition-colors duration-300 text-left"
                 >
                   {zenSpaSchema.address.streetAddress}, Roldanillo, Valle del Cauca
@@ -121,6 +135,13 @@ export function Footer() {
                   href={WHATSAPP_HREF}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackCommercialEvent("whatsapp_click", {
+                      service_name: "Contacto Footer",
+                      button_location: "footer_whatsapp",
+                      booking_method: "whatsapp",
+                    })
+                  }
                   className="hover:text-zen-pink transition-colors duration-300 tabular-nums"
                 >
                   {zenSpaSchema.telephone}
@@ -131,7 +152,7 @@ export function Footer() {
             {/* Social icons row */}
             <div className="flex items-center gap-4 mt-2">
               <a
-                href="https://instagram.com/zenspa.wc"
+                href={ZEN_SPA_BUSINESS.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-zen-beige text-zen-pink transition-colors duration-300"
@@ -140,7 +161,7 @@ export function Footer() {
                 <Icon icon="mdi:instagram" className="h-6 w-6 hover:text-zen-beige transition-colors duration-300" />
               </a>
               <a
-                href="https://tiktok.com/@zenspa.wc"
+                href={ZEN_SPA_BUSINESS.social.tiktok}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-zen-beige text-zen-pink transition-colors duration-300"
@@ -149,7 +170,7 @@ export function Footer() {
                 <Icon icon="ic:baseline-tiktok" className="h-6 w-6 hover:text-zen-beige transition-colors duration-300" />
               </a>
               <a
-                href="https://facebook.com/zenspa.wc"
+                href={ZEN_SPA_BUSINESS.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-zen-beige text-zen-pink transition-colors duration-300"
@@ -158,7 +179,7 @@ export function Footer() {
                 <Icon icon="mdi:facebook" className="h-6 w-6 hover:text-zen-beige transition-colors duration-300" />
               </a>
               <a
-                href="https://linkedin.com/company/zenspa-roldanillo"
+                href={ZEN_SPA_BUSINESS.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-zen-beige text-zen-pink transition-colors duration-300"

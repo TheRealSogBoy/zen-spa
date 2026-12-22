@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope, Cormorant_Garamond } from "next/font/google";
+import { isServerProduction } from "@/lib/business";
 import "./pilots.css";
 
 const manrope = Manrope({
@@ -17,12 +18,10 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+const isProd = isServerProduction();
+
 export const metadata: Metadata = {
-  title: {
-    absolute: "Massage for Paragliding Pilots in Roldanillo | Zen Spa",
-  },
-  description:
-    "Relaxing, sports and therapeutic massages for paragliding pilots in Roldanillo, Colombia. Book on WhatsApp and pay online or at the spa.",
+  robots: isProd ? "index, follow" : "noindex, nofollow",
   keywords: [
     "Paragliding massage Roldanillo",
     "Massage for pilots Roldanillo",
@@ -34,38 +33,6 @@ export const metadata: Metadata = {
     "Masaje deportivo Roldanillo",
     "Masajes relajantes Roldanillo",
   ],
-  robots: "index, follow",
-  alternates: {
-    canonical: "/pilots",
-    languages: {
-      "x-default": "/pilots",
-    },
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    alternateLocale: ["es_CO"],
-    url: "https://zenspa.com.co/pilots",
-    siteName: "Zen Spa Bienestar — Fly & Recover",
-    title: "Massage for Paragliding Pilots in Roldanillo | Zen Spa",
-    description:
-      "Relaxing, sports and therapeutic massages for paragliding pilots in Roldanillo, Colombia. Book on WhatsApp and pay online or at the spa.",
-    images: [
-      {
-        url: "/pilots/images/portada.webp",
-        width: 1672,
-        height: 941,
-        alt: "Fly & Recover by Zen Spa — Paragliding pilot at sunset over Roldanillo, Colombia",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Massage for Paragliding Pilots in Roldanillo | Zen Spa",
-    description:
-      "Relaxing, sports and therapeutic massages for paragliding pilots in Roldanillo, Colombia. Book on WhatsApp and pay online or at the spa.",
-    images: ["/pilots/images/portada.webp"],
-  },
 };
 
 export default function PilotsLayout({

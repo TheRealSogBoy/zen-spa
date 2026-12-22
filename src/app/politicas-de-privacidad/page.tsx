@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 import { CustomCursor } from "@/components/CustomCursor";
 
 export const metadata: Metadata = {
-  title: "Políticas de Privacidad y Habeas Data | Zen Spa Bienestar",
+  title: "Políticas de Privacidad y Habeas Data",
   description:
     "Políticas de tratamiento de datos personales de ZEN SPA BIENESTAR bajo la Ley 1581 de 2012 de Colombia. Conozca sus derechos y cómo protegemos su información.",
   alternates: {
-    canonical: '/politicas-de-privacidad',
-  }
+    canonical: "/politicas-de-privacidad",
+  },
 };
 
 export default function PoliticasDePrivacidadPage() {
@@ -39,7 +39,7 @@ export default function PoliticasDePrivacidadPage() {
               </strong>
               , establecimiento de comercio legalmente constituido e identificado con{" "}
               <strong className="font-medium text-zen-wine">NIT 1193587025-5</strong>{" "}
-              y matrícula mercantil mercantil n.º{" "}
+              y matrícula mercantil n.º{" "}
               <strong className="font-medium text-zen-wine">103284</strong> ante la{" "}
               <strong className="font-medium text-zen-wine">
                 Cámara de Comercio de Cartago

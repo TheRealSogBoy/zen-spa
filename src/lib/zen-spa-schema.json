@@ -4,14 +4,18 @@
     "DaySpa",
     "HealthAndBeautyBusiness"
   ],
-  "@id": "https://zenspa.com.co/#localbusiness",
+  "@id": "https://www.zenspa.com.co/#localbusiness",
   "name": "Zen Spa Bienestar Roldanillo",
-  "url": "https://zenspa.com.co/",
-  "telephone": "+57 315 6881765",
+  "url": "https://www.zenspa.com.co/",
+  "image": [
+    "https://www.zenspa.com.co/images/spa-local/interior.webp",
+    "https://www.zenspa.com.co/images/spa-local/puerta-principal.webp"
+  ],
+  "telephone": "+57 315 688 1765",
   "priceRange": "$$",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Carrera 5b #6-59, Urbanización San Esteban",
+    "streetAddress": "Carrera 15 B # 6-59, Urbanización San Esteban, Segundo piso",
     "addressLocality": "Roldanillo",
     "addressRegion": "Valle del Cauca",
     "postalCode": "761550",
@@ -19,10 +23,10 @@
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 4.4055043,
-    "longitude": -76.1569354
+    "latitude": 4.405517,
+    "longitude": -76.156883
   },
-  "hasMap": "https://maps.google.com/maps?cid=11224457207972969845",
+  "hasMap": "https://maps.app.goo.gl/VaHjNZgcaFQxd1Fq6",
   "areaServed": "Roldanillo, Valle del Cauca, Colombia",
   "openingHoursSpecification": [
     {
@@ -44,29 +48,21 @@
       ],
       "opens": "08:00",
       "closes": "14:00"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "https://schema.org/Sunday"
-      ],
-      "opens": "00:00",
-      "closes": "00:00"
     }
   ],
   "sameAs": [
-    "https://instagram.com/zenspa.wc",
+    "https://www.instagram.com/zenspa.wc",
     "https://www.tiktok.com/@zenspa.wc",
-    "https://www.facebook.com/zenspa.wc/",
-    "https://www.linkedin.com/company/zenspa-roldanillo/",
-    "https://maps.google.com/maps?cid=11224457207972969845"
+    "https://www.facebook.com/zenspa.wc",
+    "https://www.linkedin.com/company/zenspa-roldanillo",
+    "https://www.google.com/maps?cid=11224457207972969845"
   ],
   "potentialAction": {
     "@type": "ReserveAction",
     "target": "https://wa.me/573156881765",
     "name": "Solicitar cita por WhatsApp"
   },
-  "paymentAccepted": "Efectivo, tarjeta débito y tarjeta crédito",
+  "paymentAccepted": "Efectivo, tarjeta débito y tarjeta crédito, Bold, Nequi, Bancolombia",
   "amenityFeature": [
     {
       "@type": "LocationFeatureSpecification",
@@ -76,11 +72,6 @@
     {
       "@type": "LocationFeatureSpecification",
       "name": "Estacionamiento gratuito en la calle",
-      "value": true
-    },
-    {
-      "@type": "LocationFeatureSpecification",
-      "name": "Acceso para silla de ruedas",
       "value": true
     },
     {
@@ -99,6 +90,8 @@
         "itemListElement": [
           {
             "@type": "Offer",
+            "price": "100000",
+            "priceCurrency": "COP",
             "itemOffered": {
               "@type": "Service",
               "name": "Masaje relajante"
@@ -106,6 +99,8 @@
           },
           {
             "@type": "Offer",
+            "price": "130000",
+            "priceCurrency": "COP",
             "itemOffered": {
               "@type": "Service",
               "name": "Masaje deportivo"
@@ -113,6 +108,8 @@
           },
           {
             "@type": "Offer",
+            "price": "150000",
+            "priceCurrency": "COP",
             "itemOffered": {
               "@type": "Service",
               "name": "Masaje terapéutico"

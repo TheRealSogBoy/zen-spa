@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useSyncExternalStore } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { Clock, Check, CalendarDays, Sparkles } from "lucide-react";
+import { formatCopPrice } from "@/lib/business";
+import { trackCommercialEvent } from "@/lib/analytics";
 
 type MassageService = {
   title: string;
@@ -79,14 +81,19 @@ const MASSAGE_SERVICES: MassageService[] = [
   },
 ];
 
-export function MasajesCatalogSection() {
-  const [isWeekend, setIsWeekend] = useState(false);
+const subscribeNoop = () => () => {};
+const getClientIsWeekend = () => {
+  const day = new Date().getDay();
+  return day === 0 || day === 6;
+};
+const getServerIsWeekend = () => false;
 
-  useEffect(() => {
-    // Determine if today is Saturday (6) or Sunday (0)
-    const day = new Date().getDay();
-    setIsWeekend(day === 0 || day === 6);
-  }, []);
+export function MasajesCatalogSection() {
+  const isWeekend = useSyncExternalStore(
+    subscribeNoop,
+    getClientIsWeekend,
+    getServerIsWeekend
+  );
 
   return (
     <section className="relative py-24 md:py-32 px-6 md:px-12 lg:px-24 bg-white">
@@ -186,14 +193,14 @@ export function MasajesCatalogSection() {
                       Inversión
                     </span>
                     <div className="flex items-baseline gap-2">
-                      <span className="font-serif text-2xl md:text-3xl text-zen-wine font-medium">
+                      <span className="font-serif text-2xl md:text-3xl text-zen-wine font-medium tabular-nums">
                         {typeof currentPrice === 'number'
-                          ? `$${currentPrice.toLocaleString()} COP`
+                          ? formatCopPrice(currentPrice)
                           : currentPrice}
                       </span>
                       {hasPromo && isWeekend && typeof massage.priceRegular === 'number' && (
                         <span className="text-xs text-zen-wine/50 line-through tabular-nums">
-                          ${massage.priceRegular.toLocaleString()} COP
+                          {formatCopPrice(massage.priceRegular)}
                         </span>
                       )}
                     </div>
@@ -206,6 +213,24 @@ export function MasajesCatalogSection() {
 
                   <button
                     onClick={() => {
+                      const numericValue =
+                        typeof currentPrice === "number" ? currentPrice : 140000;
+                      trackCommercialEvent("select_service", {
+                        service_name: massage.title,
+                        service_category: "masajes",
+                        page_type: "service_catalog",
+                        value: numericValue,
+                        currency: "COP",
+                        button_location: "masajes_card",
+                      });
+                      trackCommercialEvent("booking_start", {
+                        service_name: massage.title,
+                        service_category: "masajes",
+                        page_type: "service_catalog",
+                        value: numericValue,
+                        currency: "COP",
+                        booking_method: "modal_whatsapp",
+                      });
                       if (typeof window !== 'undefined') {
                         window.dispatchEvent(
                           new CustomEvent('open-booking-modal', {
@@ -244,6 +269,15 @@ export function MasajesCatalogSection() {
             href="https://wa.me/573156881765?text=Hola%20Zen%20Spa%2C%20quiero%20comprar%20un%20Bono%20de%20Regalo%20de%20Masaje"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackCommercialEvent("whatsapp_click", {
+                service_name: "Bono de Regalo de Masaje",
+                service_category: "masajes",
+                page_type: "service_catalog",
+                button_location: "masajes_gift_card_cta",
+                booking_method: "whatsapp",
+              })
+            }
             className="inline-flex border border-zen-wine text-zen-wine hover:bg-zen-wine hover:text-zen-beige transition-colors duration-300 px-8 py-3.5 font-sans text-[11px] tracking-widest uppercase rounded-sm"
           >
             Adquirir Bono de Regalo

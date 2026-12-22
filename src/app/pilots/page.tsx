@@ -1,59 +1,21 @@
 import React from "react";
+import type { Metadata } from "next";
+import { buildBreadcrumbJsonLd } from "@/lib/business";
 import { PilotsLanding } from "./_components/PilotsLanding";
-import { PILOT_SERVICES, ZEN_SPA_PILOTS_CONTACT } from "./_data/config";
 import { getTranslation } from "./_data/i18n";
+import {
+  buildPilotsPageMetadata,
+  buildPilotsStructuredData,
+} from "./_data/seo";
 
-const en = getTranslation("en");
+export const metadata: Metadata = buildPilotsPageMetadata("en");
 
-const pilotsStructuredData = {
-  "@context": "https://schema.org",
-  "@type": "DaySpa",
-  "@id": "https://zenspa.com.co/pilots#dayspa",
-  name: "Fly & Recover by Zen Spa Bienestar",
-  description: en.meta.description,
-  url: "https://zenspa.com.co/pilots",
-  image: [
-    "https://zenspa.com.co/pilots/images/portada.webp",
-    "https://zenspa.com.co/pilots/images/09-masaje-espalda.webp",
-    "https://zenspa.com.co/pilots/images/10-terapeuta.webp",
-  ],
-  telephone: "+57 315 688 1765",
-  priceRange: "COP 55,000 - COP 150,000",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Carrera 15 B # 6-59, Urbanización San Esteban, Segundo piso",
-    addressLocality: "Roldanillo",
-    addressRegion: "Valle del Cauca",
-    addressCountry: "CO",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: ZEN_SPA_PILOTS_CONTACT.coordinates.latitude,
-    longitude: ZEN_SPA_PILOTS_CONTACT.coordinates.longitude,
-  },
-  hasMap: ZEN_SPA_PILOTS_CONTACT.googleMapsUrl,
-  sameAs: [
-    ZEN_SPA_PILOTS_CONTACT.instagramUrl,
-    ZEN_SPA_PILOTS_CONTACT.googleMapsUrl,
-  ],
-  paymentAccepted: "Cash (COP), Visa, Mastercard, American Express, Diners Club, Bold, Nequi, Bancolombia",
-  currenciesAccepted: "COP",
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Fly & Recover — Post-Flight Massages for Paragliding Pilots",
-    itemListElement: PILOT_SERVICES.map((svc) => ({
-      "@type": "Offer",
-      priceCurrency: "COP",
-      price: String(svc.priceCop),
-      url: "https://zenspa.com.co/pilots#services",
-      itemOffered: {
-        "@type": "Service",
-        name: en.servicesSection.items[svc.id].name,
-        description: en.servicesSection.items[svc.id].description,
-      },
-    })),
-  },
-};
+const enTranslation = getTranslation("en");
+const structuredData = buildPilotsStructuredData("en");
+const breadcrumbData = buildBreadcrumbJsonLd([
+  { name: "Zen Spa Bienestar", path: "/" },
+  { name: "Fly & Recover (Pilots)", path: "/pilots" },
+]);
 
 export default function PilotsPage() {
   return (
@@ -62,10 +24,17 @@ export default function PilotsPage() {
         id="pilots-dayspa-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(pilotsStructuredData).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <PilotsLanding />
+      <script
+        id="pilots-breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbData).replace(/</g, "\\u003c"),
+        }}
+      />
+      <PilotsLanding initialLang="en" translation={enTranslation} />
     </>
   );
 }

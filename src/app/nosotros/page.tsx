@@ -3,11 +3,11 @@ import Image from "next/image";
 import { CustomCursor } from "@/components/CustomCursor";
 
 export const metadata: Metadata = {
-  title: "Nuestra Historia | Zen Spa Bienestar Roldanillo",
+  title: "Nuestra Historia",
   description:
-    "Conozca la historia de Zen Spa Bienestar, un santuario de relajación en la Urbanización San Esteban, Roldanillo.",
+    "Conozca la historia de Zen Spa Bienestar, un santuario de relajación en Carrera 15 B # 6-59, Urbanización San Esteban, Roldanillo.",
   alternates: {
-    canonical: '/nosotros',
+    canonical: "/nosotros",
   },
   openGraph: {
     title: "Nuestra Historia | Zen Spa Bienestar Roldanillo",
@@ -15,6 +15,19 @@ export const metadata: Metadata = {
       "Conozca la historia de Zen Spa Bienestar, un santuario de relajación en la Urbanización San Esteban, Roldanillo.",
     locale: "es_CO",
     type: "website",
+    images: [
+      {
+        url: "/images/spa-local/interior.webp",
+        alt: "Interior del Santuario Zen Spa Bienestar en Roldanillo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nuestra Historia | Zen Spa Bienestar Roldanillo",
+    description:
+      "Conozca la historia de Zen Spa Bienestar, un santuario de relajación en la Urbanización San Esteban, Roldanillo.",
+    images: ["/images/spa-local/interior.webp"],
   },
 };
 
@@ -31,7 +44,7 @@ export default function NosotrosPage() {
             loop
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             className="w-full h-full object-cover opacity-60"
           >
             <source src="/videos/video-zen-spa-local.mp4" type="video/mp4" />
