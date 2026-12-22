@@ -1,6 +1,8 @@
 "use client";
 
 import type { LanguageCode } from "./config";
+import { isClientProductionHost } from "@/lib/business";
+import { trackCommercialEvent } from "@/lib/analytics";
 
 export type PilotAnalyticsEvent =
   | "pilots_page_view"
@@ -42,13 +44,6 @@ interface StoredUtm {
   utm_term?: string;
 }
 
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void;
-    fbq?: (...args: unknown[]) => void;
-  }
-}
-
 export function captureUtmParams(): StoredUtm {
   if (typeof window === "undefined") return {};
   try {
@@ -83,7 +78,9 @@ export function captureUtmParams(): StoredUtm {
 function getTrafficSource(): string {
   const utm = captureUtmParams();
   if (utm.utm_source) {
-    return [utm.utm_source, utm.utm_medium, utm.utm_campaign].filter(Boolean).join(" / ");
+    return [utm.utm_source, utm.utm_medium, utm.utm_campaign]
+      .filter(Boolean)
+      .join(" / ");
   }
   if (typeof document !== "undefined" && document.referrer) {
     try {
@@ -97,13 +94,17 @@ function getTrafficSource(): string {
 
 /**
  * Fires safe analytics events via existing Zen Spa GA4 and Meta Pixel instances.
- * Never duplicates PageView, never fires Purchase on clicks, never sends PII or financial data.
+ * - Suppressed on Preview / non-production hosts to keep production data clean.
+ * - Maps key pilot interactions to unified site-wide GA4 commercial events without
+ *   duplicating Meta Pixel standard events (Contact, InitiateCheckout, ViewContent).
+ * - NEVER fires Purchase on link clicks, NEVER sends PII or financial data.
  */
 export function trackPilotEvent(
   eventName: PilotAnalyticsEvent,
   params: PilotEventParams = {}
 ): void {
   if (typeof window === "undefined") return;
+  if (!isClientProductionHost()) return;
 
   const payload: Record<string, string | number> = {
     page_path: params.page_path ?? window.location.pathname,
@@ -119,6 +120,7 @@ export function trackPilotEvent(
   if (params.payment_method) payload.payment_method = params.payment_method;
   if (params.item_id) payload.item_id = params.item_id;
 
+  // 1. Emit legacy pilots_* event in GA4 for continuity
   try {
     if (typeof window.gtag === "function") {
       window.gtag("event", eventName, payload);
@@ -127,6 +129,41 @@ export function trackPilotEvent(
     // Ignore analytics errors
   }
 
+  // 2. Emit unified commercial GA4 event (skipMeta=true here; Meta is handled cleanly below without duplication)
+  const sharedParams = {
+    service_name: params.service_name,
+    service_category: "pilots",
+    package_name: params.service_name,
+    page_type: "pilots_landing",
+    language: params.language,
+    button_location: params.button_location,
+    currency: params.currency ?? "COP",
+    value: params.value,
+    payment_method: params.payment_method,
+    service_id: params.service_id,
+  };
+
+  if (eventName === "pilots_whatsapp_click") {
+    trackCommercialEvent(
+      "whatsapp_click",
+      { ...sharedParams, booking_method: "whatsapp" },
+      { skipMeta: true }
+    );
+  } else if (eventName === "pilots_directions_click") {
+    trackCommercialEvent("maps_click", sharedParams, { skipMeta: true });
+  } else if (eventName === "pilots_service_view") {
+    trackCommercialEvent("view_service", sharedParams, { skipMeta: true });
+  } else if (eventName === "pilots_service_selected") {
+    trackCommercialEvent("pilot_package_select", sharedParams, { skipMeta: true });
+  } else if (eventName === "pilots_payment_modal_open") {
+    trackCommercialEvent("payment_click", sharedParams, { skipMeta: true });
+  } else if (eventName === "pilots_bold_checkout_click") {
+    trackCommercialEvent("begin_checkout", sharedParams, { skipMeta: true });
+  } else if (eventName === "pilots_language_selected") {
+    trackCommercialEvent("language_change", sharedParams, { skipMeta: true });
+  }
+
+  // 3. Single, non-duplicated Meta Pixel tracking
   try {
     if (typeof window.fbq === "function") {
       if (eventName === "pilots_whatsapp_click") {
@@ -137,10 +174,16 @@ export function trackPilotEvent(
           currency: params.currency ?? "COP",
         });
       } else if (eventName === "pilots_bold_checkout_click") {
-        // Track InitiateCheckout only; NEVER fire Purchase without verified server confirmation
         window.fbq("track", "InitiateCheckout", {
           content_name: params.service_name ?? "Fly & Recover",
           content_ids: params.service_id ? [params.service_id] : undefined,
+          value: params.value,
+          currency: "COP",
+        });
+      } else if (eventName === "pilots_service_view") {
+        window.fbq("track", "ViewContent", {
+          content_name: params.service_name ?? "Fly & Recover",
+          content_category: "Paragliding Pilots",
           value: params.value,
           currency: "COP",
         });

@@ -194,11 +194,13 @@ export const ZEN_SPA_PILOTS_CONTACT = {
   whatsappBaseUrl: "https://wa.me/573156881765",
   instagramUrl: "https://www.instagram.com/zenspa.wc",
   instagramHandle: "@zenspa.wc",
-  googleMapsUrl: "https://www.google.com/maps?cid=11224457207972969845",
-  googleMapsEmbedUrl: "https://maps.google.com/maps?q=4.4055043,-76.1569354&z=17&output=embed",
+  googleMapsUrl: "https://maps.app.goo.gl/VaHjNZgcaFQxd1Fq6",
+  googleMapsCidUrl: "https://www.google.com/maps?cid=11224457207972969845",
+  googleMapsEmbedUrl:
+    "https://maps.google.com/maps?q=4.405517,-76.156883&z=17&output=embed",
   coordinates: {
-    latitude: 4.4055043,
-    longitude: -76.1569354,
+    latitude: 4.405517,
+    longitude: -76.156883,
   },
   address: {
     line1: "Carrera 15 B # 6-59",
@@ -209,6 +211,27 @@ export const ZEN_SPA_PILOTS_CONTACT = {
     full: "Carrera 15 B # 6-59, Urbanización San Esteban, Segundo piso, Roldanillo, Valle del Cauca, Colombia",
   },
 } as const;
+
+export function getPilotLangPath(code: LanguageCode): string {
+  return code === DEFAULT_LANGUAGE ? "/pilots" : `/pilots/${code}`;
+}
+
+export function isValidLanguageCode(value: string): value is LanguageCode {
+  return LANGUAGES.some((l) => l.code === value);
+}
+
+export function buildPilotsLanguageAlternates(): Record<string, string> {
+  const alternates: Record<string, string> = {
+    "x-default": "/pilots",
+    en: "/pilots",
+  };
+  for (const l of LANGUAGES) {
+    if (l.code !== "en") {
+      alternates[l.code] = `/pilots/${l.code}`;
+    }
+  }
+  return alternates;
+}
 
 export function buildWhatsAppUrl(message: string): string {
   return `${ZEN_SPA_PILOTS_CONTACT.whatsappBaseUrl}?text=${encodeURIComponent(message)}`;

@@ -1,5 +1,6 @@
 import { CustomCursor } from '@/components/CustomCursor';
 import { Hero } from '@/components/Hero';
+import { SeasonalPilotsBanner } from '@/components/SeasonalPilotsBanner';
 import { WhoWeAre } from '@/components/WhoWeAre';
 import { ServicesGrid } from '@/components/ServicesGrid';
 import { Testimonials } from '@/components/Testimonials';
@@ -12,6 +13,7 @@ export default function Home() {
     <main className="relative bg-zen-beige min-h-screen selection:bg-zen-pink selection:text-white">
       <CustomCursor />
       <Hero />
+      <SeasonalPilotsBanner variant="home" />
       <WhoWeAre />
       <ServicesGrid />
       <Testimonials />

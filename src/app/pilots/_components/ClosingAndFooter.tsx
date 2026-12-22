@@ -5,8 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Instagram, MapPin } from "lucide-react";
 import {
+  LANGUAGES,
   ZEN_SPA_PILOTS_CONTACT,
   buildWhatsAppUrl,
+  getPilotLangPath,
   type LanguageCode,
 } from "../_data/config";
 import type { PilotTranslation } from "../_data/i18n";
@@ -184,7 +186,25 @@ export function ClosingAndFooter({
             </div>
           </div>
 
-          <div className="mt-10 border-t border-white/10 pt-6 text-center text-[11px] tracking-[0.12em] text-[#FAF7F5]/55">
+          <nav
+            aria-label={t.nav.languageLabel}
+            className="mt-10 border-t border-white/10 pt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] text-[#FAF7F5]/65"
+          >
+            {LANGUAGES.map((l) => (
+              <Link
+                key={l.code}
+                href={getPilotLangPath(l.code)}
+                hrefLang={l.code}
+                className={`transition-colors hover:text-[#EFDBD5] ${
+                  l.code === lang ? "font-semibold text-[#EFDBD5] underline underline-offset-4" : ""
+                }`}
+              >
+                {l.nativeName}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="mt-5 text-center text-[11px] tracking-[0.12em] text-[#FAF7F5]/55">
             {t.footer.copyright}
           </div>
         </div>

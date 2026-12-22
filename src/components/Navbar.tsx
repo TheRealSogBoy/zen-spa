@@ -6,6 +6,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { SEASONAL_PILOTS_BANNER_ENABLED } from "@/lib/business";
+import { trackCommercialEvent } from "@/lib/analytics";
 
 export function Navbar() {
   const { scrollY } = useScroll();
@@ -27,6 +29,9 @@ export function Navbar() {
     { name: "Mini Divas", href: "/minidivas" },
     { name: "Corporativo", href: "/corporativo" },
     { name: "Blog", href: "/blog" },
+    ...(SEASONAL_PILOTS_BANNER_ENABLED
+      ? [{ name: "Pilots", href: "/pilots" }]
+      : []),
   ];
 
 
@@ -75,7 +80,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-10 items-center">
+          <div className="hidden lg:flex space-x-7 xl:space-x-9 items-center">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               const textColor = isScrolled 
@@ -106,6 +111,13 @@ export function Navbar() {
               href="https://wa.me/573156881765"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackCommercialEvent("whatsapp_click", {
+                  service_name: "Reserva General Navbar",
+                  button_location: "navbar_desktop",
+                  booking_method: "whatsapp",
+                })
+              }
               className={`border px-6 py-2.5 text-xs tracking-[0.2em] flex items-center gap-2 uppercase transition-colors focus:outline-none focus:ring-2 focus:ring-zen-wine focus:ring-offset-2 focus:ring-offset-zen-beige rounded-sm ${
                 isScrolled 
                   ? "border-zen-wine text-zen-wine hover:bg-zen-wine hover:text-zen-beige"
@@ -119,7 +131,7 @@ export function Navbar() {
 
           {/* Mobile Menu Toggle */}
           <button
-            className={`md:hidden p-2 focus:outline-none focus:ring-2 focus:ring-zen-wine rounded-sm ${
+            className={`lg:hidden p-2 focus:outline-none focus:ring-2 focus:ring-zen-wine rounded-sm ${
               isScrolled ? "text-zen-wine" : "text-white"
             }`}
             onClick={toggleMobileMenu}
@@ -137,9 +149,9 @@ export function Navbar() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          className="fixed inset-0 z-40 bg-zen-beige pt-24 px-6 pb-6 flex flex-col items-center justify-center h-screen md:hidden"
+          className="fixed inset-0 z-40 bg-zen-beige pt-24 px-6 pb-6 flex flex-col items-center justify-center h-dvh overflow-y-auto lg:hidden"
         >
-          <div className="flex flex-col space-y-8 text-center">
+          <div className="flex flex-col space-y-6 text-center">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -157,8 +169,15 @@ export function Navbar() {
               href="https://wa.me/573156881765"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-12 bg-zen-wine text-zen-beige px-10 py-4 text-xs tracking-[0.2em] uppercase border border-zen-wine hover:bg-transparent hover:text-zen-wine transition-colors focus:outline-none focus:ring-2 focus:ring-zen-wine focus:ring-offset-2 focus:ring-offset-zen-beige rounded-sm"
-              onClick={closeMobileMenu}
+              className="mt-8 bg-zen-wine text-zen-beige px-10 py-4 text-xs tracking-[0.2em] uppercase border border-zen-wine hover:bg-transparent hover:text-zen-wine transition-colors focus:outline-none focus:ring-2 focus:ring-zen-wine focus:ring-offset-2 focus:ring-offset-zen-beige rounded-sm"
+              onClick={() => {
+                trackCommercialEvent("whatsapp_click", {
+                  service_name: "Reserva General Navbar",
+                  button_location: "navbar_mobile",
+                  booking_method: "whatsapp",
+                });
+                closeMobileMenu();
+              }}
             >
               Reservar Cita
             </Link>

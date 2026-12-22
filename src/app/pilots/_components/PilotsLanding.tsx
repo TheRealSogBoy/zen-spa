@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   DEFAULT_LANGUAGE,
   LANGUAGE_STORAGE_KEY,
   LANGUAGES,
   PILOT_SERVICES,
-  detectBrowserLanguage,
+  getPilotLangPath,
   type LanguageCode,
   type PilotServiceConfig,
 } from "../_data/config";
@@ -29,8 +30,17 @@ import { ClosingAndFooter } from "./ClosingAndFooter";
 import { MobileStickyBar } from "./MobileStickyBar";
 import { BoldPaymentModal } from "./BoldPaymentModal";
 
-export function PilotsLanding() {
-  const [lang, setLang] = useState<LanguageCode>(DEFAULT_LANGUAGE);
+interface PilotsLandingProps {
+  initialLang?: LanguageCode;
+  isLocalizedRoute?: boolean;
+}
+
+export function PilotsLanding({
+  initialLang = DEFAULT_LANGUAGE,
+  isLocalizedRoute = false,
+}: PilotsLandingProps) {
+  const router = useRouter();
+  const [lang, setLang] = useState<LanguageCode>(initialLang);
   const [currency, setCurrency] = useState<DisplayCurrency>("COP");
   const [rates, setRates] = useState<ExchangeRates | null>(null);
   const [modalService, setModalService] = useState<PilotServiceConfig | null>(null);
@@ -43,43 +53,47 @@ export function PilotsLanding() {
 
   const t = getTranslation(lang);
 
-  // Initialize language (explicit ?lang= -> localStorage -> navigator.languages -> en)
+  // Sync language when route param changes; honor ?lang= without forced geo/browser redirects
   useEffect(() => {
     captureUtmParams();
 
-    let resolved: LanguageCode = DEFAULT_LANGUAGE;
+    let resolved: LanguageCode = initialLang;
     const validCodes = new Set<string>(LANGUAGES.map((l) => l.code));
 
-    try {
-      const urlLang = new URLSearchParams(window.location.search).get("lang");
-      if (urlLang && validCodes.has(urlLang)) {
-        resolved = urlLang as LanguageCode;
-        window.localStorage.setItem(LANGUAGE_STORAGE_KEY, resolved);
-      } else {
-        const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-        if (stored && validCodes.has(stored)) {
-          resolved = stored as LanguageCode;
+    if (!isLocalizedRoute) {
+      try {
+        const urlLang = new URLSearchParams(window.location.search).get("lang");
+        if (urlLang && validCodes.has(urlLang)) {
+          resolved = urlLang as LanguageCode;
+          window.localStorage.setItem(LANGUAGE_STORAGE_KEY, resolved);
         } else {
-          resolved = detectBrowserLanguage();
+          const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+          if (stored && validCodes.has(stored)) {
+            resolved = stored as LanguageCode;
+          }
         }
+      } catch {
+        resolved = initialLang;
       }
-    } catch {
-      resolved = detectBrowserLanguage();
+    } else {
+      try {
+        window.localStorage.setItem(LANGUAGE_STORAGE_KEY, initialLang);
+      } catch {
+        // ignore storage errors
+      }
     }
 
     let cancelled = false;
     Promise.resolve().then(() => {
       if (!cancelled) {
-        if (resolved !== DEFAULT_LANGUAGE) {
-          setLang(resolved);
-        }
+        setLang(resolved);
         trackPilotEvent("pilots_page_view", { language: resolved });
       }
     });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [initialLang, isLocalizedRoute]);
 
   // Keep <html lang> and document.title in sync with active language
   useEffect(() => {
@@ -150,15 +164,22 @@ export function PilotsLanding() {
     return () => observer.disconnect();
   }, [lang]);
 
-  const handleLanguageChange = useCallback((nextLang: LanguageCode) => {
-    setLang(nextLang);
-    try {
-      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLang);
-    } catch {
-      // ignore storage errors
-    }
-    trackPilotEvent("pilots_language_selected", { language: nextLang });
-  }, []);
+  const handleLanguageChange = useCallback(
+    (nextLang: LanguageCode) => {
+      setLang(nextLang);
+      try {
+        window.localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLang);
+      } catch {
+        // ignore storage errors
+      }
+      trackPilotEvent("pilots_language_selected", { language: nextLang });
+      const targetPath = getPilotLangPath(nextLang);
+      if (typeof window !== "undefined" && window.location.pathname !== targetPath) {
+        router.push(targetPath, { scroll: false });
+      }
+    },
+    [router]
+  );
 
   const handleCurrencyChange = useCallback(
     (nextCurrency: DisplayCurrency) => {
