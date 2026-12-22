@@ -218,7 +218,7 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
       title: "Find us in Roldanillo",
       addressLabel: "Current official address",
       accessInstructions:
-        "Look for the round Zen Spa sign, enter through the white doorway and take the stairs to the second floor.",
+        "Look for the pink Zen Spa sign and the round black sign. Enter through the white door below the sign and take the stairs to the second floor.",
       videoCaption: "How to spot the entrance from the street",
       videoAria: "Short vertical video showing Zen Spa entrance sign, white doorway and stairs to the second floor",
       getDirectionsCta: "Get directions",
@@ -536,7 +536,7 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
       title: "Encuéntranos en Roldanillo",
       addressLabel: "Dirección oficial actual",
       accessInstructions:
-        "Busca el aviso redondo de Zen Spa, entra por la puerta blanca y sube por las escaleras al segundo piso.",
+        "Identifica nuestro letrero rosado de Zen Spa y el aviso circular negro. Ingresa por la puerta blanca ubicada debajo del letrero y sube al segundo piso.",
       videoCaption: "Así se ve el acceso desde la calle",
       videoAria: "Video vertical mostrando el aviso redondo de Zen Spa, la puerta blanca y las escaleras al segundo piso",
       getDirectionsCta: "Cómo llegar",
@@ -836,7 +836,7 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
       title: "Nous trouver à Roldanillo",
       addressLabel: "Adresse officielle actuelle",
       accessInstructions:
-        "Cherchez l'enseigne ronde Zen Spa, entrez par la porte blanche et montez l'escalier jusqu'au deuxième étage.",
+        "Repérez l'enseigne rose Zen Spa et le panneau rond noir. Entrez par la porte blanche située sous l'enseigne et montez au deuxième étage.",
       videoCaption: "Repérer l'entrée depuis la rue",
       videoAria: "Vidéo verticale montrant l'enseigne ronde Zen Spa, la porte blanche et l'escalier vers le deuxième étage",
       getDirectionsCta: "Itinéraire",
@@ -1074,7 +1074,7 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
       title: "So findest du uns in Roldanillo",
       addressLabel: "Aktuelle offizielle Adresse",
       accessInstructions:
-        "Achte auf das runde Zen-Spa-Schild, geh durch die weiße Tür und nimm die Treppe in den zweiten Stock.",
+        "Achte auf das rosafarbene Zen-Spa-Schild und das runde schwarze Schild. Geh durch die weiße Tür unter dem Schild und nimm die Treppe in den zweiten Stock.",
       videoCaption: "So erkennst du den Eingang von der Straße",
       videoAria: "Kurzes Hochformat-Video des runden Zen-Spa-Schilds, der weißen Tür und der Treppe in den zweiten Stock",
       getDirectionsCta: "Route öffnen",

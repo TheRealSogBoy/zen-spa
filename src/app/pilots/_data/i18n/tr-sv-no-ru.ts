@@ -188,7 +188,7 @@ export const TR_SV_NO_RU: Record<"tr" | "sv" | "no" | "ru", PilotTranslation> = 
       title: "Bizi Roldanillo'da bulun",
       addressLabel: "Güncel resmi adres",
       accessInstructions:
-        "Yuvarlak Zen Spa tabelasını bulun, beyaz kapıdan girin ve merdivenlerden ikinci kata çıkın.",
+        "Pembe Zen Spa tabelasını ve yuvarlak siyah tabelayı bulun. Tabelanın altındaki beyaz kapıdan girip merdivenlerden ikinci kata çıkın.",
       videoCaption: "Sokaktan girişi nasıl tanırsınız",
       videoAria: "Yuvarlak Zen Spa tabelasını, beyaz kapıyı ve ikinci kat merdivenlerini gösteren dikey video",
       getDirectionsCta: "Yol tarifi al",
@@ -426,7 +426,7 @@ export const TR_SV_NO_RU: Record<"tr" | "sv" | "no" | "ru", PilotTranslation> = 
       title: "Hitta oss i Roldanillo",
       addressLabel: "Aktuell officiell adress",
       accessInstructions:
-        "Titta efter den runda Zen Spa-skylten, gå in genom den vita dörren och ta trappan till andra våningen.",
+        "Titta efter den rosa Zen Spa-skylten och den runda svarta skylten. Gå in genom den vita dörren under skylten och ta trappan till andra våningen.",
       videoCaption: "Så ser entrén ut från gatan",
       videoAria: "Vertikal video som visar den runda Zen Spa-skylten, vita dörren och trappan till andra våningen",
       getDirectionsCta: "Vägbeskrivning",
@@ -664,7 +664,7 @@ export const TR_SV_NO_RU: Record<"tr" | "sv" | "no" | "ru", PilotTranslation> = 
       title: "Finn oss i Roldanillo",
       addressLabel: "Gjeldende offisiell adresse",
       accessInstructions:
-        "Se etter det runde Zen Spa-skiltet, gå inn den hvite døren og ta trappen opp til andre etasje.",
+        "Se etter det rosa Zen Spa-skiltet og det runde svarte skiltet. Gå inn den hvite døren under skiltet og ta trappen opp til andre etasje.",
       videoCaption: "Slik ser inngangen ut fra gaten",
       videoAria: "Vertikal video som viser det runde Zen Spa-skiltet, den hvite døren og trappen til andre etasje",
       getDirectionsCta: "Få veibeskrivelse",
@@ -902,7 +902,7 @@ export const TR_SV_NO_RU: Record<"tr" | "sv" | "no" | "ru", PilotTranslation> = 
       title: "Как найти нас в Рольданильо",
       addressLabel: "Актуальный официальный адрес",
       accessInstructions:
-        "Ищите круглую вывеску Zen Spa, войдите в белую дверь и поднимитесь по лестнице на второй этаж.",
+        "Ищите розовую вывеску Zen Spa и круглую чёрную вывеску. Войдите в белую дверь под вывеской и поднимитесь по лестнице на второй этаж.",
       videoCaption: "Как узнать вход с улицы",
       videoAria: "Вертикальное видео с круглой вывеской Zen Spa, белой дверью и лестницей на второй этаж",
       getDirectionsCta: "Проложить маршрут",

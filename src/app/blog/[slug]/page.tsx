@@ -26,14 +26,31 @@ const MONTHS_ES = [
   "diciembre",
 ];
 
-function formatDateEsDeterministic(isoDate: string): string {
+const MONTHS_EN = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+function formatDateDeterministic(isoDate: string, lang: "es" | "en"): string {
   const parts = isoDate.split("-");
   if (parts.length !== 3) return isoDate;
   const year = parts[0];
   const monthIdx = Number(parts[1]) - 1;
   const day = Number(parts[2]);
   if (monthIdx < 0 || monthIdx > 11 || Number.isNaN(day)) return isoDate;
-  return `${day} de ${MONTHS_ES[monthIdx]} de ${year}`;
+  return lang === "en"
+    ? `${MONTHS_EN[monthIdx]} ${day}, ${year}`
+    : `${day} de ${MONTHS_ES[monthIdx]} de ${year}`;
 }
 
 function slugifyHeading(text: string): string {
@@ -56,26 +73,33 @@ export async function generateMetadata({
   const post = getPostBySlug(slug);
   if (!post) return {};
 
+  const lang = post.lang ?? "es";
   const canonicalUrl = `${SITE_URL}/blog/${slug}`;
   const coverUrl = post.coverImage.startsWith("http")
     ? post.coverImage
     : `${SITE_URL}${post.coverImage}`;
+  const pageTitle = post.seoTitle ?? post.title;
 
   return {
-    title: post.title,
+    title: pageTitle,
     description: post.excerpt,
+    keywords: post.keywords,
     alternates: {
       canonical: `/blog/${slug}`,
     },
     openGraph: {
       type: "article",
-      locale: "es_CO",
+      locale: lang === "en" ? "en_US" : "es_CO",
       url: canonicalUrl,
-      title: post.title,
+      title: pageTitle,
       description: post.excerpt,
       publishedTime: post.dateISO,
       modifiedTime: post.updatedISO ?? post.dateISO,
-      authors: ["Equipo Dermoestético Zen Spa Bienestar"],
+      authors: [
+        lang === "en"
+          ? "Zen Spa Bienestar Roldanillo"
+          : "Equipo Dermoestético Zen Spa Bienestar",
+      ],
       images: [
         {
           url: coverUrl,
@@ -85,7 +109,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
+      title: pageTitle,
       description: post.excerpt,
       images: [coverUrl],
     },
@@ -162,7 +186,7 @@ function renderSection(section: BlogSection, index: number) {
             <Link
               href={section.linkHref}
               id={`inline-cta-${index}`}
-              className="inline-flex items-center justify-center flex-shrink-0 text-xs font-semibold text-zen-wine bg-zen-wine/10 hover:bg-zen-wine hover:text-white px-4 py-2.5 rounded-full transition-all duration-200"
+              className="inline-flex min-h-[40px] items-center justify-center flex-shrink-0 text-xs font-semibold text-zen-wine bg-zen-wine/10 hover:bg-zen-wine hover:text-white px-4 py-2.5 rounded-full transition-all duration-200"
             >
               {section.linkText}
             </Link>
@@ -172,8 +196,8 @@ function renderSection(section: BlogSection, index: number) {
 
     case "spa-image":
       return (
-        <figure key={index} className="my-8 rounded-2xl overflow-hidden">
-          <div className="relative w-full h-64 md:h-80">
+        <figure key={index} className="my-8 rounded-2xl overflow-hidden bg-white/60 border border-zen-wine/10">
+          <div className="relative w-full h-72 md:h-96">
             <Image
               src={section.imageUrl ?? ""}
               alt={section.imageAlt ?? ""}
@@ -184,11 +208,55 @@ function renderSection(section: BlogSection, index: number) {
             />
           </div>
           {section.imageAlt && (
-            <figcaption className="text-center text-xs text-zen-wine/60 mt-2 font-sans italic">
+            <figcaption className="text-center text-xs text-zen-wine/70 px-4 py-2.5 font-sans italic">
               {section.imageAlt}
             </figcaption>
           )}
         </figure>
+      );
+
+    case "data-table":
+      return (
+        <div
+          key={index}
+          className="my-8 overflow-x-auto rounded-xl border border-zen-wine/15"
+        >
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="bg-zen-wine text-zen-beige">
+                {(section.tableHeaders ?? []).map((header, i) => (
+                  <th
+                    key={i}
+                    className="text-left px-4 py-3 font-semibold font-sans whitespace-nowrap"
+                  >
+                    {header}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {(section.tableRows ?? []).map((row, rIdx) => (
+                <tr
+                  key={rIdx}
+                  className={rIdx % 2 === 0 ? "bg-white" : "bg-zen-beige/30"}
+                >
+                  {row.map((cell, cIdx) => (
+                    <td
+                      key={cIdx}
+                      className={`px-4 py-3 font-sans ${
+                        cIdx === 0 || cIdx === 1
+                          ? "font-semibold text-zen-wine"
+                          : "text-zen-wine/80"
+                      }`}
+                    >
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       );
 
     case "comparison-table":
@@ -264,9 +332,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
-  const allPosts = getAllPosts()
-    .filter((p) => p.slug !== slug)
-    .slice(0, 3);
+  const lang = post.lang ?? "es";
+  const isEn = lang === "en";
+
+  const catalogPosts = getAllPosts().filter((p) => p.slug !== slug);
+  const relatedPosts = post.relatedSlugs?.length
+    ? post.relatedSlugs
+        .map((s) => getPostBySlug(s))
+        .filter((p): p is NonNullable<typeof p> => Boolean(p && p.slug !== slug))
+        .slice(0, 3)
+    : catalogPosts
+        .filter((p) => (p.lang ?? "es") === lang)
+        .slice(0, 3);
 
   const headings = post.content
     .filter((s) => s.type === "heading" && s.content)
@@ -275,14 +352,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       id: slugifyHeading(s.content as string),
     }));
 
+  const serviceLabels: Record<string, string> = isEn
+    ? {
+        "/pilots": "Explore Fly & Recover massages →",
+        "/experiencias": "Explore couples spa rituals →",
+        "/masajes": "View massages catalog →",
+        "/faciales": "View facial treatments →",
+      }
+    : {
+        "/pilots": "Ver Fly & Recover →",
+        "/pilots/es": "Ver Fly & Recover en español →",
+        "/faciales": "Ver tratamientos faciales →",
+        "/experiencias": "Ver experiencias de pareja →",
+        "/masajes": "Ver catálogo de masajes →",
+        "/bronceado": "Ver planes de bronceo →",
+        "/minidivas": "Ver planes Mini Divas →",
+      };
   const serviceLabel =
-    {
-      "/faciales": "Ver tratamientos faciales →",
-      "/experiencias": "Ver experiencias de pareja →",
-      "/masajes": "Ver catálogo de masajes →",
-      "/bronceado": "Ver planes de bronceo →",
-      "/minidivas": "Ver planes Mini Divas →",
-    }[post.serviceUrl] ?? "Ver el servicio →";
+    serviceLabels[post.serviceUrl] ?? (isEn ? "Explore service →" : "Ver el servicio →");
 
   const canonicalUrl = `${SITE_URL}/blog/${slug}`;
   const coverUrl = post.coverImage.startsWith("http")
@@ -300,12 +387,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     headline: post.title,
     description: post.excerpt,
     image: [coverUrl],
-    inLanguage: "es-CO",
+    inLanguage: isEn ? "en" : "es-CO",
     datePublished: post.dateISO,
     dateModified: post.updatedISO ?? post.dateISO,
     author: {
       "@type": "Organization",
-      name: "Equipo Dermoestético Zen Spa Bienestar",
+      name: isEn
+        ? "Zen Spa Bienestar Roldanillo"
+        : "Equipo Dermoestético Zen Spa Bienestar",
       url: `${SITE_URL}/nosotros`,
     },
     publisher: {
@@ -315,13 +404,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   };
 
   const breadcrumbLd = buildBreadcrumbJsonLd([
-    { name: "Inicio", path: "/" },
+    { name: isEn ? "Home" : "Inicio", path: "/" },
     { name: "Blog", path: "/blog" },
     { name: post.title, path: `/blog/${slug}` },
   ]);
 
   return (
-    <main className="relative bg-zen-beige min-h-screen selection:bg-zen-pink selection:text-white">
+    <main
+      lang={isEn ? "en" : "es-CO"}
+      className="relative bg-zen-beige min-h-screen selection:bg-zen-pink selection:text-white"
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -367,21 +459,33 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {post.title}
           </h1>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-white/85 text-xs md:text-sm font-sans">
-            <span>Por Equipo Zen Spa Bienestar</span>
+            <span>
+              {isEn
+                ? "By Zen Spa Bienestar Roldanillo"
+                : "Por Equipo Zen Spa Bienestar"}
+            </span>
             <span aria-hidden="true">·</span>
             <time dateTime={post.dateISO}>
-              Publicado el {formatDateEsDeterministic(post.dateISO)}
+              {isEn
+                ? `Published ${formatDateDeterministic(post.dateISO, "en")}`
+                : `Publicado el ${formatDateDeterministic(post.dateISO, "es")}`}
             </time>
             {post.updatedISO && post.updatedISO !== post.dateISO && (
               <>
                 <span aria-hidden="true">·</span>
                 <time dateTime={post.updatedISO}>
-                  Actualizado el {formatDateEsDeterministic(post.updatedISO)}
+                  {isEn
+                    ? `Updated ${formatDateDeterministic(post.updatedISO, "en")}`
+                    : `Actualizado el ${formatDateDeterministic(post.updatedISO, "es")}`}
                 </time>
               </>
             )}
             <span aria-hidden="true">·</span>
-            <span>{post.readTime} min de lectura</span>
+            <span>
+              {isEn
+                ? `${post.readTime} min read`
+                : `${post.readTime} min de lectura`}
+            </span>
           </div>
         </div>
       </div>
@@ -390,11 +494,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <article className="max-w-3xl mx-auto px-6 py-12">
         {/* Visible Breadcrumb */}
         <nav
-          aria-label="Ruta de navegación"
+          aria-label={isEn ? "Breadcrumb" : "Ruta de navegación"}
           className="mb-6 flex flex-wrap items-center gap-2 text-xs text-zen-wine/65 font-sans"
         >
           <Link href="/" className="hover:text-zen-wine underline-offset-2 hover:underline">
-            Inicio
+            {isEn ? "Home" : "Inicio"}
           </Link>
           <span aria-hidden="true">/</span>
           <Link href="/blog" className="hover:text-zen-wine underline-offset-2 hover:underline">
@@ -412,11 +516,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         {/* Table of Contents when article has 3+ sections */}
         {headings.length >= 3 && (
           <nav
-            aria-label="Índice del artículo"
+            aria-label={isEn ? "Table of contents" : "Índice del artículo"}
             className="mb-8 rounded-xl border border-zen-wine/15 bg-white/75 p-5"
           >
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-zen-brown mb-3">
-              En este artículo
+              {isEn ? "In this guide" : "En este artículo"}
             </p>
             <ol className="space-y-2 text-sm text-zen-wine/85 list-decimal list-inside">
               {headings.map((h) => (
@@ -436,18 +540,43 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         {/* Sections */}
         {post.content.map((section, i) => renderSection(section, i))}
 
+        {/* Frequently Asked Questions */}
+        {post.faq && post.faq.length > 0 && (
+          <section className="mt-10 pt-8 border-t border-zen-wine/15">
+            <h2 className="font-serif text-2xl md:text-3xl text-zen-wine mb-5">
+              {isEn ? "Frequently Asked Questions" : "Preguntas frecuentes"}
+            </h2>
+            <div className="space-y-4">
+              {post.faq.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl border border-zen-wine/15 bg-white/80 p-5"
+                >
+                  <h3 className="font-serif text-lg text-zen-wine mb-2">
+                    {item.question}
+                  </h3>
+                  <p className="font-sans text-sm md:text-base text-zen-wine/80 leading-relaxed">
+                    {item.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* WhatsApp CTA */}
         <BlogWhatsAppCTA
           whatsappMsg={post.whatsappMsg}
           serviceUrl={post.serviceUrl}
           serviceLabel={serviceLabel}
+          lang={lang}
         />
 
         {/* Closing location info */}
         <div className="mt-8 p-5 bg-zen-wine/5 rounded-xl border border-zen-wine/10 flex flex-col sm:flex-row gap-4 items-start">
           <div>
             <p className="font-semibold text-zen-wine text-sm mb-1">
-              Encuéntranos en Roldanillo
+              {isEn ? "Find us in Roldanillo" : "Encuéntranos en Roldanillo"}
             </p>
             <p className="text-zen-wine/75 text-sm font-sans">
               {zenSpaSchema.address.streetAddress}, Roldanillo, Valle del Cauca ·{" "}
@@ -457,7 +586,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 rel="noopener noreferrer"
                 className="underline hover:text-zen-wine"
               >
-                Cómo llegar en Google Maps
+                {isEn ? "Get directions on Google Maps" : "Cómo llegar en Google Maps"}
               </a>{" "}
               · WhatsApp:{" "}
               <a
@@ -474,14 +603,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       </article>
 
       {/* Related Posts */}
-      {allPosts.length > 0 && (
+      {relatedPosts.length > 0 && (
         <section className="bg-white py-16 px-6">
           <div className="max-w-6xl mx-auto">
             <h2 className="font-serif text-2xl text-zen-wine mb-8 text-center">
-              También puede interesarte
+              {isEn ? "You may also like" : "También puede interesarte"}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {allPosts.map((related) => (
+              {relatedPosts.map((related) => (
                 <Link
                   key={related.slug}
                   href={`/blog/${related.slug}`}

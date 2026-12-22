@@ -1,27 +1,43 @@
 export interface BlogPost {
   slug: string;
   title: string;
+  seoTitle?: string;
   excerpt: string;
   readTime: number; // in minutes
   coverImage: string;
   coverAlt: string;
   category: string;
   categorySlug: string;
+  lang?: 'es' | 'en';
+  keywords?: string[];
+  relatedSlugs?: string[];
   serviceUrl: string; // internal link to service page
   whatsappMsg: string; // pre-filled WhatsApp message
   content: BlogSection[];
+  faq?: Array<{ question: string; answer: string }>;
   dateISO: string;
   updatedISO?: string;
 }
 
 export interface BlogSection {
-  type: 'paragraph' | 'heading' | 'subheading' | 'list' | 'highlight' | 'cta-inline' | 'spa-image' | 'comparison-table';
+  type:
+    | 'paragraph'
+    | 'heading'
+    | 'subheading'
+    | 'list'
+    | 'highlight'
+    | 'cta-inline'
+    | 'spa-image'
+    | 'comparison-table'
+    | 'data-table';
   content?: string;
   items?: string[];
   imageUrl?: string;
   imageAlt?: string;
   linkText?: string;
   linkHref?: string;
+  tableHeaders?: string[];
+  tableRows?: string[][];
 }
 
 const WA_BASE = 'https://wa.me/573156881765?text=';
@@ -336,6 +352,743 @@ export const blogPosts: BlogPost[] = [
       ]},
       { type: 'spa-image', imageUrl: '/images/spa-local/sala.webp', imageAlt: 'Solárium privado de Zen Spa Bienestar Roldanillo — bronceado brasilero con DHA orgánica' },
       { type: 'paragraph', content: 'Si estás lista para lucir un tono dorado espectacular, uniforme y diseñado bajo los más altos estándares de cuidado cutáneo, te invitamos a dar el paso de forma segura. Recuerda que debido a las condiciones climáticas del Valle y a nuestro compromiso con la perfección del color, solo habilitamos tres espacios por día en la mañana.' },
+    ],
+  },
+  {
+    slug: 'where-to-get-a-massage-in-roldanillo-colombia',
+    title: 'Where to Get a Massage in Roldanillo, Colombia',
+    seoTitle: 'Where to Get a Massage in Roldanillo, Colombia | Local Wellness Guide',
+    excerpt: 'Looking for a reliable massage in Roldanillo, Colombia? Compare real options, transparent COP prices, international card payments, and WhatsApp booking in Urbanización San Esteban.',
+    readTime: 5,
+    coverImage: '/pilots/images/09-masaje-espalda.webp',
+    coverAlt: 'Back and shoulder massage session inside a private cabin at Zen Spa Bienestar in Roldanillo, Colombia',
+    category: 'Roldanillo Wellness Guide',
+    categorySlug: 'roldanillo-guide',
+    lang: 'en',
+    keywords: [
+      'where to get a massage in Roldanillo Colombia',
+      'massage Roldanillo',
+      'massage in Roldanillo Colombia',
+      'spa Roldanillo',
+      'sports massage Roldanillo',
+    ],
+    relatedSlugs: [
+      'massage-prices-in-roldanillo-colombia',
+      'what-to-do-in-roldanillo-on-a-non-flying-day',
+      'things-to-do-in-roldanillo-besides-paragliding',
+    ],
+    serviceUrl: '/pilots',
+    whatsappMsg: encodeURIComponent(
+      "Hi Zen Spa! I read your guide and would like to book a massage in Roldanillo. What times are available?"
+    ),
+    dateISO: '2026-12-22',
+    content: [
+      {
+        type: 'paragraph',
+        content:
+          "After a long day exploring the northern Valle del Cauca, walking through Roldanillo's open-air mural streets, or spending hours flying above the valley, finding a clean, quiet, and professional place for a massage is one of the best ways to recharge.",
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Because Roldanillo is a compact town rather than a resort city, international visitors often struggle to find clear, current details in English—especially up-to-date addresses, transparent pricing in Colombian pesos (COP), and whether foreign credit or debit cards are accepted.',
+      },
+      {
+        type: 'heading',
+        content: 'What to Look for When Booking a Massage in Roldanillo',
+      },
+      {
+        type: 'list',
+        items: [
+          'Private, air-conditioned cabins: Midday temperatures in the Cauca Valley regularly rise above 30 °C. A cool, quiet cabin makes a real difference in how deeply you can unwind.',
+          'Transparent pricing in COP: Confirm the final amount in Colombian pesos before your appointment so there are no surprises with exchange rates or hidden card surcharges.',
+          'Flexible payment options: Many smaller businesses in town operate cash-only. If you prefer paying with an international Visa, Mastercard, American Express, or Diners Club card, check ahead.',
+          'Verified current address: Always confirm the updated Google Maps pin and street entrance before heading out, especially if you visited Roldanillo in previous seasons.',
+        ],
+      },
+      {
+        type: 'heading',
+        content: 'Zen Spa Bienestar: Private Wellness Sanctuary in Urbanización San Esteban',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Zen Spa Bienestar Roldanillo is an established wellness and aesthetics center located right inside town at Carrera 15 B # 6-59, Urbanización San Esteban, second floor. Returning visitors who remember the former Calle 8 address near Museo Rayo should note that the spa now operates exclusively from its San Esteban location.',
+      },
+      {
+        type: 'spa-image',
+        imageUrl: '/images/sede-san-esteban/entrada-zen-spa-roldanillo.webp',
+        imageAlt:
+          'Main entrance of Zen Spa Bienestar Roldanillo in Urbanización San Esteban with the pink Zen Spa sign and round black sign',
+      },
+      {
+        type: 'subheading',
+        content: 'Post-Flight and Everyday Massage Options',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Zen Spa publishes transparent, final prices in COP for both local guests and international visitors through its multilingual Fly & Recover menu:',
+      },
+      {
+        type: 'list',
+        items: [
+          'Relaxing Massage — COP 100,000: A gentle, full-body session designed to help you unwind in a quiet private cabin after travel, walking, or hours outdoors.',
+          'Sports Massage — COP 130,000: Focused work for the areas that carry the heaviest load—neck, shoulders, upper back, and legs—tailored to where you feel the most tension.',
+          'Therapeutic Massage — COP 150,000: A personalized session for specific areas of discomfort. Requires a brief prior assessment via WhatsApp to confirm suitability before booking.',
+          'Facial Hydration — COP 55,000: Cooling, refreshing skin care after long days in valley sun and wind.',
+          "Relaxing Massage + Facial Hydration (Pilot's Special) — COP 150,000: Combines both experiences (COP 155,000 separately, saving COP 5,000).",
+        ],
+      },
+      {
+        type: 'highlight',
+        content:
+          'Wellness massages support relaxation and physical comfort after active days; they are not medical treatments or substitutes for clinical diagnosis.',
+      },
+      {
+        type: 'cta-inline',
+        content: 'Compare all five Fly & Recover options in 20 languages with transparent COP pricing and card links.',
+        linkText: 'Explore Fly & Recover',
+        linkHref: '/pilots',
+      },
+      {
+        type: 'subheading',
+        content: 'Other Wellness Alternatives Around Town',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Travelers occasionally look at rural lodging spas outside the urban center or along the highway toward La Unión (about 15 to 20 minutes north by car). Choosing an established spa inside Urbanización San Esteban saves transport time and makes it easy to walk or take a short local ride back to your hotel afterward.',
+      },
+      {
+        type: 'heading',
+        content: 'How to Book and Pay Without Friction',
+      },
+      {
+        type: 'list',
+        items: [
+          'Choose your preferred massage or facial hydration on the Fly & Recover page (/pilots) or our Spanish massages catalog (/masajes).',
+          'Confirm your date and time directly on WhatsApp (+57 315 688 1765) before paying.',
+          'Pay in cash (COP) at the spa, via Nequi or Bancolombia transfer, or online by card through official Bold payment links once your slot is confirmed.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Do I need to book a massage in advance in Roldanillo?',
+        answer:
+          'Yes. Because cabins are private and sessions are individualized, confirming your slot on WhatsApp ahead of time—especially during January and February—helps secure your preferred afternoon time.',
+      },
+      {
+        question: 'Can I pay with a foreign Visa or Mastercard?',
+        answer:
+          'Yes. Zen Spa accepts compatible international credit and debit cards via official Bold checkout links, in addition to cash in COP. Final authorization depends on your issuing bank and the payment processor.',
+      },
+      {
+        question: 'How do I recognize the entrance in Urbanización San Esteban?',
+        answer:
+          'Go to Carrera 15 B # 6-59, Urbanización San Esteban. Look for the pink Zen Spa sign and the round black sign, enter through the white door below the sign, and take the stairs to the second floor.',
+      },
+    ],
+  },
+  {
+    slug: 'things-to-do-in-roldanillo-besides-paragliding',
+    title: 'Things to Do in Roldanillo Besides Paragliding',
+    seoTitle: 'Things to Do in Roldanillo Besides Paragliding | Local Travel Guide',
+    excerpt: 'Discover the best things to do in Roldanillo beyond flying: Museo Rayo, street murals, local coffee, nearby vineyards in La Unión, mountain lookouts, and private spa sessions.',
+    readTime: 5,
+    coverImage: '/pilots/images/02-cabina-doble.webp',
+    coverAlt: 'Private double wellness cabin at Zen Spa Bienestar in Roldanillo, Valle del Cauca, Colombia',
+    category: 'Roldanillo Travel Guide',
+    categorySlug: 'roldanillo-guide',
+    lang: 'en',
+    keywords: [
+      'things to do in Roldanillo besides paragliding',
+      'things to do in Roldanillo Colombia',
+      'Museo Rayo Roldanillo',
+      'Valle del Cauca Pueblo Mágico',
+      'wellness Roldanillo',
+    ],
+    relatedSlugs: [
+      'what-to-do-in-roldanillo-on-a-non-flying-day',
+      'where-to-get-a-massage-in-roldanillo-colombia',
+      'massage-prices-in-roldanillo-colombia',
+    ],
+    serviceUrl: '/pilots',
+    whatsappMsg: encodeURIComponent(
+      "Hi Zen Spa! I'm visiting Roldanillo and would like to check availability for a relaxing massage or spa experience."
+    ),
+    dateISO: '2026-12-22',
+    content: [
+      {
+        type: 'paragraph',
+        content:
+          "Most international travelers first hear about Roldanillo because of its sky. Set along the western edge of Colombia's Valle del Cauca, this colorful town is well known among free-flight pilots for reliable valley thermals and wide landing areas.",
+      },
+      {
+        type: 'paragraph',
+        content:
+          "Yet Roldanillo—recognized as Valle del Cauca's first Pueblo Mágico—offers plenty to enjoy on the ground too, whether you are traveling with a non-flying partner, pausing between flight days, or exploring northern Valle del Cauca for art and regional cuisine.",
+      },
+      {
+        type: 'heading',
+        content: '1. Visit Museo Rayo (Omar Rayo Museum)',
+      },
+      {
+        type: 'paragraph',
+        content:
+          "Founded by Roldanillo-born master geometric abstract artist Omar Rayo and housed in distinctive octagonal pavilions designed by Mexican architect Leopoldo Gout, Museo Rayo (Calle 8 # 8-53) is the town's cultural centerpiece. Inside its shaded galleries and gardens you will find Omar Rayo's prints, paintings, and intaglio works alongside rotating exhibitions of Latin American graphic art.",
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Practical tip: Visit during the warmer afternoon hours—the open corridors and cool galleries offer a peaceful break from midday valley sun.',
+      },
+      {
+        type: 'heading',
+        content: "2. Walk Roldanillo's Open-Air Mural Streets",
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Roldanillo functions as an open-air gallery. Take an unhurried morning walk along the Calle de las Letras and surrounding historic blocks to discover colorful murals, sculptures, and tributes to Valle del Cauca literature, then stop by the quiet Capilla de La Ermita.',
+      },
+      {
+        type: 'heading',
+        content: '3. Taste Regional Coffee and Valle del Cauca Classics',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Located right beside Colombia’s Coffee Region, Roldanillo makes it easy to enjoy freshly brewed regional coffee in local cafés. For lunch or afternoon snacks, try traditional northern Valle dishes:',
+      },
+      {
+        type: 'list',
+        items: [
+          'Sancocho de gallina: classic hearty regional soup.',
+          'Patacones con hogao: crispy smashed green plantains with tomato-onion sauce.',
+          'Pandebono: warm traditional cheese bread from Valle del Cauca.',
+          'Cholado or fresh tropical fruit juices to cool down after noon.',
+        ],
+      },
+      {
+        type: 'heading',
+        content: '4. Take a Short Vineyard Trip to La Unión',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Just 15 to 20 minutes north of Roldanillo lies La Unión, famous for its grape-growing climate and the Parque Nacional de la Uva (PANUVA). A half-day trip lets you walk through vineyards, learn about tropical viticulture in Colombia, and enjoy a relaxed tasting before returning to Roldanillo for dinner.',
+      },
+      {
+        type: 'heading',
+        content: '5. Book a Private Massage or Couples Spa Session in Town',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Whether you are traveling solo or as a couple, stepping out of the midday valley heat into an air-conditioned private spa cabin is one of the most restorative ways to spend an afternoon in Roldanillo. At Zen Spa Bienestar (Carrera 15 B # 6-59, Urbanización San Esteban, second floor), visitors can choose between individual Relaxing, Sports, or Therapeutic massages and Facial Hydration in English, or reserve private couples spa rituals.',
+      },
+      {
+        type: 'spa-image',
+        imageUrl: '/images/sede-san-esteban/fachada-zen-spa-san-esteban-roldanillo.webp',
+        imageAlt:
+          'Current facade of Zen Spa Bienestar Roldanillo at Carrera 15 B # 6-59, Urbanización San Esteban',
+      },
+      {
+        type: 'cta-inline',
+        content: 'Planning a quiet afternoon off the streets? View our multilingual massage menu or explore couples rituals.',
+        linkText: 'See massages in English',
+        linkHref: '/pilots',
+      },
+      {
+        type: 'heading',
+        content: '6. Ride Up to the Western Mountain Lookouts',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Even if you never clip into a harness, riding a traditional Willys jeep or arranging trusted local transport up to the western mountain ridges rewards you with sweeping panoramic views across the green patchwork of the Cauca Valley. Go early in the morning for cooler air and clearer horizons.',
+      },
+    ],
+    faq: [
+      {
+        question: "Is Roldanillo worth visiting if I don't paraglide?",
+        answer:
+          'Yes. Museo Rayo, walkable street murals, regional coffee and cuisine, proximity to La Unión vineyards, and relaxed small-town hospitality make it a rewarding 2-to-3-day base—especially paired with private spa time.',
+      },
+      {
+        question: 'How do visitors get around Roldanillo?',
+        answer:
+          'The central blocks and Urbanización San Esteban are easy to navigate on foot or via short local transport. For mountain lookouts or trips to La Unión, coordinate trusted local drivers through your hotel or host.',
+      },
+    ],
+  },
+  {
+    slug: 'what-to-do-in-roldanillo-on-a-non-flying-day',
+    title: 'What to Do in Roldanillo on a Non-Flying Day',
+    seoTitle: 'What to Do in Roldanillo on a Non-Flying Day | Pilot Rest-Day Guide',
+    excerpt: 'Overdevelopment or strong valley wind keeping you grounded in Roldanillo? Use this practical rest-day itinerary for pilots: recovery massage, coffee, Museo Rayo, and easy side trips.',
+    readTime: 5,
+    coverImage: '/pilots/images/04-masaje-manual.webp',
+    coverAlt: 'Focused shoulder and back sports massage for paragliding pilots at Zen Spa Bienestar in Roldanillo',
+    category: 'Paragliding Pilots',
+    categorySlug: 'pilots-guide',
+    lang: 'en',
+    keywords: [
+      'what to do in Roldanillo on a non-flying day',
+      'Roldanillo non-flying day',
+      'paragliding rest day Roldanillo',
+      'post flight relaxation Roldanillo',
+    ],
+    relatedSlugs: [
+      'where-to-get-a-massage-in-roldanillo-colombia',
+      'massage-prices-in-roldanillo-colombia',
+      'things-to-do-in-roldanillo-besides-paragliding',
+    ],
+    serviceUrl: '/pilots',
+    whatsappMsg: encodeURIComponent(
+      "Hi Zen Spa! I'm a paragliding pilot taking a rest day in Roldanillo. What massage times do you have available today? — Fly & Recover"
+    ),
+    dateISO: '2026-12-22',
+    content: [
+      {
+        type: 'paragraph',
+        content:
+          'Every flying season in Colombia brings at least one: an overcast morning, early overdevelopment over the western ridge, strong valley wind, or simply a day when your shoulders and legs remind you that taking a smart rest day sets up better flying later in the week.',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Instead of spending a full non-flying day refreshing weather apps from your room, here is a grounded, pilot-tested way to turn a rest day in Roldanillo into a genuine reset.',
+      },
+      {
+        type: 'heading',
+        content: 'Morning: Slow Coffee, Gear Check, and Hydration',
+      },
+      {
+        type: 'list',
+        items: [
+          'Enjoy an unhurried local coffee: On normal task days, mornings are a rush of breakfast, weather checks, and loading jeeps to launch. Use a rest day to sit at a local café and catch up with flying friends at a slower pace.',
+          'Inspect your gear in the shade: Air out your harness, check lines and reserve pins, charge variometers and radios, and properly rehydrate after consecutive days in dry valley air.',
+        ],
+      },
+      {
+        type: 'heading',
+        content: 'Midday: Give Your Body and Skin a Real Break',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Hours in a harness, hiking with a packed glider bag, and repeated valley sun and wind add up quickly across a multi-week stay. A non-flying day lets you schedule a calm, unhurried session without watching the clock for retrieve.',
+      },
+      {
+        type: 'list',
+        items: [
+          'Sports Massage (COP 130,000): Tailored attention for tired neck, shoulders, back, and legs—just tell your therapist which areas feel most loaded.',
+          'Relaxing Massage + Facial Hydration (COP 150,000): Combines a full-body relaxing massage with cooling facial care for sun- and wind-exposed skin (saving COP 5,000 compared to booking separately).',
+          'Facial Hydration solo (COP 55,000): A quick, refreshing skin reset if you only want facial care.',
+        ],
+      },
+      {
+        type: 'cta-inline',
+        content: 'Non-flying days tend to fill afternoon slots quickly—check live availability directly on WhatsApp.',
+        linkText: 'Explore Fly & Recover',
+        linkHref: '/pilots',
+      },
+      {
+        type: 'heading',
+        content: 'Afternoon: Culture or an Easy Side Trip',
+      },
+      {
+        type: 'list',
+        items: [
+          'Walk Museo Rayo and town murals: Ideal if passing rain moves through the valley and you want an easy indoor-outdoor cultural stop right in town.',
+          'Short trip to La Unión (15–20 min north): Visit local vineyards and the Parque Nacional de la Uva for a change of scenery.',
+          'Full washout day trip (1.5–2 hours each way): If the forecast calls for rain all day and you can share transport with other pilots, Coffee Region towns like Filandia or Salento offer classic Andean architecture and cooler mountain air.',
+        ],
+      },
+      {
+        type: 'heading',
+        content: 'Practical Tips for Finding Zen Spa',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Zen Spa Bienestar is located at Carrera 15 B # 6-59, Urbanización San Esteban, second floor. Look for the pink Zen Spa sign and the round black sign, enter through the white door below the sign, and take the stairs to the second floor. You can pay in cash (COP) at the spa or online with compatible international cards via official Bold links once your time is confirmed on WhatsApp.',
+      },
+      {
+        type: 'spa-image',
+        imageUrl: '/images/sede-san-esteban/entrada-zen-spa-roldanillo.webp',
+        imageAlt:
+          'Entrance of Zen Spa Bienestar Roldanillo in Urbanización San Esteban with pink sign, round black sign, and white doorway',
+      },
+    ],
+    faq: [
+      {
+        question: 'Can I book a same-day massage when weather cancels flying?',
+        answer:
+          'Often yes, depending on daily cabin availability. Messaging Zen Spa on WhatsApp (+57 315 688 1765) as soon as you decide to take a rest day gives you the widest choice of times.',
+      },
+      {
+        question: 'Can two pilots book at the same time?',
+        answer:
+          'Zen Spa has private cabins and can confirm simultaneous or back-to-back availability directly via WhatsApp.',
+      },
+    ],
+  },
+  {
+    slug: 'massage-prices-in-roldanillo-colombia',
+    title: 'Massage Prices in Roldanillo, Colombia: Real COP Rates & Payment Guide',
+    seoTitle: 'Massage Prices in Roldanillo, Colombia | Transparent COP Guide',
+    excerpt: 'See exact massage and facial hydration prices in Roldanillo, Colombia in COP, what each session focuses on, and how to pay by cash or international card with no hidden fees.',
+    readTime: 4,
+    coverImage: '/pilots/images/01-piedras.webp',
+    coverAlt: 'Relaxing massage with warm volcanic stones at Zen Spa Bienestar in Roldanillo, Colombia',
+    category: 'Roldanillo Wellness Guide',
+    categorySlug: 'roldanillo-guide',
+    lang: 'en',
+    keywords: [
+      'massage prices in Roldanillo Colombia',
+      'how much is a massage in Roldanillo',
+      'massage cost Colombia COP',
+      'pay massage by card Roldanillo',
+    ],
+    relatedSlugs: [
+      'where-to-get-a-massage-in-roldanillo-colombia',
+      'what-to-do-in-roldanillo-on-a-non-flying-day',
+      'things-to-do-in-roldanillo-besides-paragliding',
+    ],
+    serviceUrl: '/pilots',
+    whatsappMsg: encodeURIComponent(
+      "Hi Zen Spa! I checked your COP massage prices guide and would like to ask about available times. — Fly & Recover"
+    ),
+    dateISO: '2026-12-22',
+    content: [
+      {
+        type: 'paragraph',
+        content:
+          'One of the first questions international visitors ask when arriving in Roldanillo is straightforward: how much does a professional massage actually cost in Colombian pesos, and can I pay by card?',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'This guide outlines published, final prices in COP so you can plan clearly without guessing exchange rates or worrying about tourist markups.',
+      },
+      {
+        type: 'heading',
+        content: 'Current Published Prices at Zen Spa Bienestar (COP)',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'All prices on Zen Spa’s Fly & Recover page (/pilots) are final prices in Colombian pesos (COP)—with no added card processing surcharge and no automatic gratuity added on top:',
+      },
+      {
+        type: 'data-table',
+        tableHeaders: ['Experience', 'Final Price (COP)', 'Best For', 'Notes'],
+        tableRows: [
+          ['Facial Hydration', 'COP 55,000', 'Skin exposed to sun and wind', 'Standalone or refreshing add-on'],
+          ['Relaxing Massage', 'COP 100,000', 'Gentle full-body unwinding', 'Private air-conditioned cabin'],
+          ['Sports Massage', 'COP 130,000', 'Focused tension in neck, back & legs', 'Tailored to your priority areas'],
+          ['Therapeutic Massage', 'COP 150,000', 'Specific areas of discomfort', 'Requires prior WhatsApp assessment'],
+          [
+            'Relaxing Massage + Facial Hydration',
+            'COP 150,000',
+            'Full-body unwind + facial care',
+            "Pilot's Special (save COP 5,000 vs COP 155,000)",
+          ],
+        ],
+      },
+      {
+        type: 'cta-inline',
+        content: 'Preview approximate USD or EUR reference equivalents and book directly on WhatsApp.',
+        linkText: 'View Fly & Recover prices',
+        linkHref: '/pilots',
+      },
+      {
+        type: 'heading',
+        content: 'How Rates Compare Locally in Roldanillo',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Across Roldanillo and neighboring rural lodges, standard individual massages generally start around COP 100,000 depending on facilities and location. Booking inside town in Urbanización San Esteban avoids extra taxi fares out to highway resorts while keeping transparent, published COP rates. For couples rituals or advanced facials, you can also explore our Spanish catalogs for Experiencias (/experiencias) and Faciales (/faciales).',
+      },
+      {
+        type: 'heading',
+        content: 'Accepted Payment Methods',
+      },
+      {
+        type: 'list',
+        items: [
+          'Cash in Colombian Pesos (COP) directly at the spa.',
+          'International and Colombian credit/debit cards (Visa, Mastercard, American Express, Diners Club) through official Bold checkout links. Final card authorization depends on your issuing bank and the processor.',
+          'Nequi and Bancolombia transfers (details provided directly on WhatsApp).',
+        ],
+      },
+      {
+        type: 'highlight',
+        content:
+          'Always confirm your date and time with Zen Spa on WhatsApp (+57 315 688 1765) before paying online via Bold. Afterward, send your payment confirmation screenshot on WhatsApp so Zen Spa can verify the transaction directly in Bold and confirm your booking.',
+      },
+    ],
+    faq: [
+      {
+        question: 'Are prices charged in USD or COP?',
+        answer:
+          'All official prices and Bold checkout links are billed in Colombian Pesos (COP). On /pilots you can optionally preview approximate USD or EUR equivalents when exchange rates are available, while COP remains the definitive charge amount.',
+      },
+      {
+        question: 'Are there extra surcharges for paying with an international card?',
+        answer:
+          'No. Zen Spa does not add card surcharges to the listed prices on /pilots. Standard foreign-exchange terms from your own card issuer apply as with any international purchase.',
+      },
+    ],
+  },
+  {
+    slug: 'que-hacer-en-roldanillo-despues-de-volar-en-parapente',
+    title: 'Qué hacer en Roldanillo después de volar en parapente',
+    seoTitle: 'Qué hacer en Roldanillo después de volar en parapente | Guía local',
+    excerpt: '¿Acabas de aterrizar en Roldanillo? Descubre los mejores planes post-vuelo: hidratación, gastronomía vallecaucana, recorrido cultural y masajes de descanso en Zen Spa.',
+    readTime: 5,
+    coverImage: '/pilots/images/portada.webp',
+    coverAlt: 'Piloto de parapente al atardecer sobre las montañas de Roldanillo, Valle del Cauca',
+    category: 'Guía Local Roldanillo',
+    categorySlug: 'guia-local',
+    lang: 'es',
+    keywords: [
+      'qué hacer en Roldanillo después de volar en parapente',
+      'masaje después de volar en parapente Roldanillo',
+      'descanso parapentistas Roldanillo',
+      'masaje deportivo Roldanillo',
+    ],
+    relatedSlugs: [
+      'piedras-volcanicas-bambuterapia-deportistas',
+      'planes-en-pareja-en-roldanillo',
+      'micro-vacaciones-sin-peajes',
+    ],
+    serviceUrl: '/pilots/es',
+    whatsappMsg: encodeURIComponent(
+      '¡Hola, Zen Spa! Acabo de volar en Roldanillo y me gustaría consultar horarios disponibles para un masaje. — Fly & Recover'
+    ),
+    dateISO: '2026-12-22',
+    content: [
+      {
+        type: 'paragraph',
+        content:
+          'Aterrizar tras varias horas en térmica sobre el Valle del Cauca deja una mezcla inconfundible de adrenalina, sol en el rostro y cansancio acumulado en hombros, espalda y piernas. Tanto si hiciste un vuelo tándem como si estás en semana de entrenamiento o competencia, lo que haces en las horas posteriores al aterrizaje marca cómo amanecerás para el día siguiente.',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Esta guía reúne los mejores planes reales dentro de Roldanillo para cerrar tu jornada con calma.',
+      },
+      {
+        type: 'heading',
+        content: '1. Hidratación y comida local sin afán',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Después del aterrizaje bajo el calor del norte del Valle, lo primero es reponer líquidos y sales minerales. Un jugo natural frío, un cholado o un café de origen en el centro del municipio son el punto de partida ideal antes de pasar a un buen plato vallecaucano, desde patacones con hogao hasta un almuerzo casero.',
+      },
+      {
+        type: 'heading',
+        content: '2. Dale una pausa real a tus hombros, espalda y piel',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Horas en el arnés, el peso del equipo al caminar y la exposición constante al viento y al sol del Valle suelen sentirse al caer la tarde. Una sesión de masaje en cabina privada y con aire acondicionado ayuda a bajar el ritmo del cuerpo y prepararlo para descansar mejor esa noche.',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'En Zen Spa Bienestar —en nuestra sede actual en Carrera 15 B # 6-59, Urbanización San Esteban, segundo piso— creamos una selección especial para pilotos y visitantes (Fly & Recover) con precios finales claros en pesos colombianos:',
+      },
+      {
+        type: 'list',
+        items: [
+          'Masaje relajante ($100.000 COP): cuerpo completo a ritmo suave para soltar la jornada.',
+          'Masaje deportivo ($130.000 COP): enfocado en las zonas que más trabajan durante el día de vuelo (cuello, hombros, espalda y piernas).',
+          'Masaje terapéutico ($150.000 COP): sesión personalizada para molestias puntuales (requiere valoración previa por WhatsApp).',
+          'Hidratación facial ($55.000 COP): cuidado refrescante para piel expuesta al sol y al viento.',
+          'Masaje relajante + hidratación facial ($150.000 COP): experiencia combinada con ahorro real de $5.000 COP frente a reservar ambos por separado.',
+        ],
+      },
+      {
+        type: 'highlight',
+        content:
+          'Nuestras sesiones son experiencias de bienestar y relajación; no sustituyen tratamientos médicos ni diagnósticos clínicos.',
+      },
+      {
+        type: 'spa-image',
+        imageUrl: '/images/sede-san-esteban/entrada-zen-spa-roldanillo.webp',
+        imageAlt:
+          'Entrada principal de Zen Spa Bienestar Roldanillo en Urbanización San Esteban con letrero rosado y aviso circular negro',
+      },
+      {
+        type: 'cta-inline',
+        content: 'Consulta horarios y reserva tu masaje post-vuelo con opción de pago en efectivo o tarjeta por Bold.',
+        linkText: 'Ver Fly & Recover en español',
+        linkHref: '/pilots/es',
+      },
+      {
+        type: 'heading',
+        content: '3. Caminata tranquila al atardecer por el Pueblo Mágico',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Cuando baja el sol y refresca la brisa del Valle, caminar por las calles de murales de Roldanillo o visitar el Museo Rayo (si aterrizaste temprano) es una forma ligera y agradable de estirar las piernas sin esfuerzo físico exigente.',
+      },
+      {
+        type: 'heading',
+        content: '4. ¿Viajas en pareja o con acompañantes que no vuelan?',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Si vienes con tu pareja o amigos, pueden combinar el cierre del día con un ritual privado de spa en pareja en Zen Spa o planear una salida corta al día siguiente hacia los viñedos de La Unión, a solo 15 o 20 minutos al norte.',
+      },
+      {
+        type: 'cta-inline',
+        content: '¿Prefieres explorar nuestro catálogo completo de masajes individuales o experiencias para dos?',
+        linkText: 'Ver catálogo de masajes',
+        linkHref: '/masajes',
+      },
+    ],
+    faq: [
+      {
+        question: '¿Puedo agendar un masaje el mismo día después de aterrizar?',
+        answer:
+          'Sí, sujeto a disponibilidad. Lo más práctico es escribir por WhatsApp (+57 315 688 1765) desde la mañana o apenas aterrices para apartar tu horario de tarde.',
+      },
+      {
+        question: '¿Cómo reconozco la entrada de Zen Spa en Urbanización San Esteban?',
+        answer:
+          'Estamos en Carrera 15 B # 6-59, segundo piso. Identifica nuestro letrero rosado de Zen Spa y el aviso circular negro, ingresa por la puerta blanca debajo del letrero y sube al segundo piso.',
+      },
+    ],
+  },
+  {
+    slug: 'planes-en-pareja-en-roldanillo',
+    title: 'Planes en pareja en Roldanillo: guía real para desconectar en el norte del Valle',
+    seoTitle: 'Planes en pareja en Roldanillo: spa privado, cultura y escapadas',
+    excerpt: 'Ideas reales de planes en pareja en Roldanillo y el norte del Valle: santuario de spa privado con tarifas vigentes, Museo Rayo, café especial y escapada a viñedos en La Unión.',
+    readTime: 5,
+    coverImage: '/images/portadas-servicios/experiencias-parejas-roldanillo.webp',
+    coverAlt: 'Experiencia de spa privado en pareja en Zen Spa Bienestar Roldanillo, Valle del Cauca',
+    category: 'Parejas y Conexión',
+    categorySlug: 'parejas',
+    lang: 'es',
+    keywords: [
+      'planes en pareja en Roldanillo',
+      'spa en pareja Roldanillo',
+      'planes románticos Roldanillo Valle',
+      'qué hacer en pareja en Roldanillo',
+    ],
+    relatedSlugs: [
+      'monotonia-en-pareja',
+      'micro-vacaciones-sin-peajes',
+      'limpieza-energetica-en-pareja',
+    ],
+    serviceUrl: '/experiencias',
+    whatsappMsg: encodeURIComponent(
+      '¡Hola, Zen Spa! Queremos consultar disponibilidad para un plan de pareja en Roldanillo.'
+    ),
+    dateISO: '2026-12-22',
+    content: [
+      {
+        type: 'paragraph',
+        content:
+          'Si vives en Roldanillo, Zarzal, La Unión o Toro —o estás planeando una escapada de fin de semana al norte del Valle del Cauca— no necesitas manejar varias horas hasta Cali o Pereira para vivir una fecha especial diferente. Roldanillo combina arte, buena gastronomía, paisajes de montaña y espacios privados de bienestar que permiten armar un plan memorable en un solo día.',
+      },
+      {
+        type: 'heading',
+        content: '1. Ritual de spa privado solo para los dos',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'La mayor diferencia entre un plan común y uno que de verdad se recuerda es la privacidad sin interrupciones. En Zen Spa Bienestar (Carrera 15 B # 6-59, Urbanización San Esteban, segundo piso), nuestras experiencias de pareja se realizan en ambiente reservado y aclimatado:',
+      },
+      {
+        type: 'list',
+        items: [
+          'Dúo de Bienestar y Masaje ($205.000 COP por pareja): masaje relajante de cuerpo completo (50 min) para ambos, baño de vapor, hidratación facial, infusión calmante y copa de vino.',
+          'Ritual de Conexión para Dos ($250.000 COP por pareja): masaje relajante sincronizado de 60 minutos, reflexología podal, bambuterapia, hidratación facial con nutrición, baño de vapor con aromaterapia, snack y copa de vino o crema de whisky.',
+          'Paquete Romántico Premium ($290.000 COP por pareja): 75 minutos de masaje relajante con piedras volcánicas y bambuterapia, reflexología podal, baño de vapor, hidratación facial, fresas con crema, snack y copa de vino o crema de whisky.',
+          'Ritual Nocturno ($350.000 COP por pareja): privacidad total con el spa solo para ustedes, masaje premium de 75 minutos, baño de vapor, hidratación facial, cena romántica y copa de vino.',
+        ],
+      },
+      {
+        type: 'cta-inline',
+        content: 'Compara todos nuestros rituales románticos, horarios y detalles vigentes en nuestra página de Experiencias.',
+        linkText: 'Ver Experiencias para Parejas',
+        linkHref: '/experiencias',
+      },
+      {
+        type: 'heading',
+        content: '2. Recorrido cultural por el Museo Rayo y las calles de murales',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Antes o después de tu cita en el spa, una caminata sin afán por el Museo Rayo (Calle 8 # 8-53) y las calles de murales de Roldanillo es perfecta para conversar, tomar fotografías y disfrutar del ambiente tranquilo del Pueblo Mágico.',
+      },
+      {
+        type: 'heading',
+        content: '3. Café especial y tarde de viñedos en La Unión',
+      },
+      {
+        type: 'list',
+        items: [
+          'Empiecen la mañana con un café de especialidad en el centro de Roldanillo.',
+          'Sigan 15 a 20 minutos hacia el norte hasta La Unión para conocer los viñedos y el Parque Nacional de la Uva.',
+          'Regresen al atardecer a Roldanillo para cenar con calma.',
+        ],
+      },
+      {
+        type: 'heading',
+        content: '4. Miradores de montaña al caer la tarde',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Subir hacia los miradores de las montañas occidentales de Roldanillo ofrece una de las panorámicas más amplias del Valle del Cauca. Es un plan sencillo y fotogénico, ideal para cerrar la tarde cuando baja el calor.',
+      },
+      {
+        type: 'heading',
+        content: 'Cómo armar el itinerario perfecto en un solo día',
+      },
+      {
+        type: 'list',
+        items: [
+          'Mañana fresca: café especial y paseo por murales o visita corta a La Unión.',
+          'Tarde (hora de mayor calor): ritual privado en Zen Spa Bienestar con aire acondicionado y silencio acústico.',
+          'Noche: cena tranquila en Roldanillo sin el cansancio de manejar horas de regreso.',
+        ],
+      },
+      {
+        type: 'spa-image',
+        imageUrl: '/images/sede-san-esteban/fachada-zen-spa-san-esteban-roldanillo.webp',
+        imageAlt:
+          'Fachada actual de Zen Spa Bienestar en Urbanización San Esteban, Carrera 15 B # 6-59, Roldanillo',
+      },
+    ],
+    faq: [
+      {
+        question: '¿Con cuánta anticipación debo reservar un plan de pareja en Zen Spa?',
+        answer:
+          'Te recomendamos escribir por WhatsApp (+57 315 688 1765) con anticipación —especialmente para sábados o fechas especiales— para asegurar disponibilidad de cabina doble y preparar cada detalle.',
+      },
+      {
+        question: '¿Dónde queda la sede actual de Zen Spa en Roldanillo?',
+        answer:
+          'Estamos en Carrera 15 B # 6-59, Urbanización San Esteban, segundo piso. Identifica el letrero rosado de Zen Spa y el aviso circular negro, entra por la puerta blanca debajo del letrero y sube al segundo piso.',
+      },
     ],
   },
 ];
