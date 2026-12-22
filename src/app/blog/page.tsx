@@ -1,13 +1,34 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getAllPosts } from '@/lib/posts';
+import { SITE_URL, ZEN_SPA_BUSINESS } from '@/lib/business';
 
-export const metadata = {
-  title: 'Blog de Bienestar | Guías y Lecturas',
+export const metadata: Metadata = {
+  title: 'Blog de Bienestar | Guías y Lecturas en Roldanillo',
   description: 'Artículos sobre cuidado de la piel, rituales de pareja, spa para niñas y recuperación deportiva en Roldanillo y el norte del Valle del Cauca.',
   alternates: {
     canonical: '/blog',
-  }
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'es_CO',
+    url: `${SITE_URL}/blog`,
+    title: 'Blog de Bienestar | Zen Spa Bienestar Roldanillo',
+    description: 'Guías prácticas de dermoestética, masajes y bienestar en Roldanillo, Valle del Cauca.',
+    images: [
+      {
+        url: ZEN_SPA_BUSINESS.images.defaultOg,
+        alt: 'Blog de Bienestar Zen Spa Roldanillo',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Blog de Bienestar | Zen Spa Roldanillo',
+    description: 'Artículos de bienestar, cuidado facial y masajes en Roldanillo.',
+    images: [ZEN_SPA_BUSINESS.images.defaultOg],
+  },
 };
 
 export default function BlogPage() {
