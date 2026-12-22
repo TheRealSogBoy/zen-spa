@@ -10,11 +10,11 @@ export function BronceoFriendPlans() {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <Image 
-          src="/images/friend-plans-bg.png" 
-          alt="Experiencia con amigas" 
+          src="/images/friend-plans-bg.webp" 
+          alt="Experiencia de bronceado con amigas en Zen Spa Roldanillo" 
           fill 
+          sizes="100vw"
           className="object-cover object-center" 
-          quality={90}
         />
         <div className="absolute inset-0 bg-zen-beige/30 backdrop-blur-[1px]"></div>
       </div>

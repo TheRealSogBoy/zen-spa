@@ -32,7 +32,7 @@ export function Santuario() {
               loop
               muted
               playsInline
-              preload="auto"
+              preload="metadata"
               className="w-full h-full object-cover"
             >
               <source src="/videos/video-zen-spa-local.mp4" type="video/mp4" />

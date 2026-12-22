@@ -17,6 +17,7 @@ export function ExperienciasAmbienteSection() {
               src={AMBIENTE_IMAGE}
               alt={AMBIENTE_IMAGE_ALT}
               fill
+              sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"
             />
           </div>
