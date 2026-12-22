@@ -188,7 +188,7 @@ export const IT_PT_PL_NL: Record<"it" | "pt" | "pl" | "nl", PilotTranslation> = 
       title: "Trovaci a Roldanillo",
       addressLabel: "Indirizzo ufficiale attuale",
       accessInstructions:
-        "Cerca l'insegna rotonda Zen Spa, entra dalla porta bianca e sali le scale fino al secondo piano.",
+        "Cerca l'insegna rosa Zen Spa e il cartello rotondo nero. Entra dalla porta bianca sotto l'insegna e sali le scale fino al secondo piano.",
       videoCaption: "Come riconoscere l'ingresso dalla strada",
       videoAria: "Breve video verticale con l'insegna rotonda Zen Spa, la porta bianca e le scale per il secondo piano",
       getDirectionsCta: "Indicazioni stradali",
@@ -426,7 +426,7 @@ export const IT_PT_PL_NL: Record<"it" | "pt" | "pl" | "nl", PilotTranslation> = 
       title: "Encontre-nos em Roldanillo",
       addressLabel: "Endereço oficial atual",
       accessInstructions:
-        "Procure a placa redonda do Zen Spa, entre pela porta branca e suba as escadas até o segundo andar.",
+        "Procure a placa rosa do Zen Spa e o letreiro redondo preto. Entre pela porta branca logo abaixo da placa e suba as escadas até o segundo andar.",
       videoCaption: "Como identificar a entrada na rua",
       videoAria: "Vídeo vertical mostrando a placa redonda do Zen Spa, a porta branca e as escadas para o segundo andar",
       getDirectionsCta: "Como chegar",
@@ -664,7 +664,7 @@ export const IT_PT_PL_NL: Record<"it" | "pt" | "pl" | "nl", PilotTranslation> = 
       title: "Znajdź nas w Roldanillo",
       addressLabel: "Aktualny oficjalny adres",
       accessInstructions:
-        "Szukaj okrągłego szyldu Zen Spa, wejdź przez białe drzwi i wejdź schodami na drugie piętro.",
+        "Szukaj różowego szyldu Zen Spa oraz okrągłego czarnego znaku. Wejdź przez białe drzwi pod szyldem i wejdź schodami na drugie piętro.",
       videoCaption: "Jak rozpoznać wejście od ulicy",
       videoAria: "Pionowe wideo pokazujące okrągły szyld Zen Spa, białe drzwi i schody na drugie piętro",
       getDirectionsCta: "Wyznacz trasę",
@@ -902,7 +902,7 @@ export const IT_PT_PL_NL: Record<"it" | "pt" | "pl" | "nl", PilotTranslation> = 
       title: "Vind ons in Roldanillo",
       addressLabel: "Huidig officieel adres",
       accessInstructions:
-        "Let op het ronde Zen Spa-bord, ga door de witte deur naar binnen en neem de trap naar de tweede verdieping.",
+        "Let op het roze Zen Spa-bord en het ronde zwarte bord. Ga door de witte deur onder het bord naar binnen en neem de trap naar de tweede verdieping.",
       videoCaption: "Zo herken je de ingang vanaf de straat",
       videoAria: "Korte verticale video van het ronde Zen Spa-bord, de witte deur en de trap naar de tweede verdieping",
       getDirectionsCta: "Routebeschrijving",

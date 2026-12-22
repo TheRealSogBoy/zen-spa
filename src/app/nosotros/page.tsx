@@ -17,8 +17,8 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/spa-local/interior.webp",
-        alt: "Interior del Santuario Zen Spa Bienestar en Roldanillo",
+        url: "/images/sede-san-esteban/entrada-zen-spa-roldanillo.webp",
+        alt: "Entrada principal de Zen Spa Bienestar Roldanillo con letrero rosado y aviso circular negro",
       },
     ],
   },
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "Nuestra Historia | Zen Spa Bienestar Roldanillo",
     description:
       "Conozca la historia de Zen Spa Bienestar, un santuario de relajación en la Urbanización San Esteban, Roldanillo.",
-    images: ["/images/spa-local/interior.webp"],
+    images: ["/images/sede-san-esteban/entrada-zen-spa-roldanillo.webp"],
   },
 };
 
@@ -106,45 +106,49 @@ export default function NosotrosPage() {
               </div>
             </div>
 
-            {/* Collage column */}
+            {/* Collage column — fotografías reales de la sede actual en Urbanización San Esteban */}
             <div className="lg:col-span-5 grid grid-cols-2 gap-4">
               <div className="space-y-4">
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md ring-1 ring-zen-brown/10 after:absolute after:inset-0 after:bg-zen-wine/5 after:mix-blend-multiply after:pointer-events-none">
                   <Image
-                    src="/images/spa-local/interior.webp"
-                    alt="Zen Spa Interior"
+                    src="/images/sede-san-esteban/entrada-zen-spa-roldanillo.webp"
+                    alt="Entrada principal de Zen Spa Bienestar Roldanillo con letrero rosado y aviso circular negro"
                     fill
                     sizes="(max-width: 1024px) 50vw, 250px"
                     className="object-cover"
+                    loading="lazy"
                   />
                 </div>
                 <div className="relative aspect-square rounded-2xl overflow-hidden shadow-md ring-1 ring-zen-brown/10 after:absolute after:inset-0 after:bg-zen-wine/5 after:mix-blend-multiply after:pointer-events-none">
                   <Image
-                    src="/images/spa-local/sala-foto.webp"
-                    alt="Zen Spa Sala"
+                    src="/pilots/images/02-cabina-doble.webp"
+                    alt="Cabina doble privada en la sede actual de Zen Spa Bienestar en San Esteban, Roldanillo"
                     fill
                     sizes="(max-width: 1024px) 50vw, 250px"
                     className="object-cover"
+                    loading="lazy"
                   />
                 </div>
               </div>
               <div className="space-y-4 pt-8">
                 <div className="relative aspect-square rounded-2xl overflow-hidden shadow-md ring-1 ring-zen-brown/10 after:absolute after:inset-0 after:bg-zen-wine/5 after:mix-blend-multiply after:pointer-events-none">
                   <Image
-                    src="/images/spa-local/sofa.webp"
-                    alt="Zen Spa Sofá"
+                    src="/pilots/images/07-cabina-individual.webp"
+                    alt="Cabina individual de masajes y relajación en Zen Spa Roldanillo"
                     fill
                     sizes="(max-width: 1024px) 50vw, 250px"
                     className="object-cover"
+                    loading="lazy"
                   />
                 </div>
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md ring-1 ring-zen-brown/10 after:absolute after:inset-0 after:bg-zen-wine/5 after:mix-blend-multiply after:pointer-events-none">
                   <Image
-                    src="/images/spa-local/puerta-principal.webp"
-                    alt="Zen Spa Puerta Principal"
+                    src="/images/sede-san-esteban/fachada-zen-spa-san-esteban-roldanillo.webp"
+                    alt="Fachada de Zen Spa en Urbanización San Esteban, Carrera 15 B # 6-59, Roldanillo"
                     fill
                     sizes="(max-width: 1024px) 50vw, 250px"
                     className="object-cover"
+                    loading="lazy"
                   />
                 </div>
               </div>

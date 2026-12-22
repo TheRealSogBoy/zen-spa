@@ -47,8 +47,10 @@ export const ZEN_SPA_BUSINESS = {
     linkedin: "https://www.linkedin.com/company/zenspa-roldanillo",
   },
   images: {
-    defaultOg: `${SITE_URL}/images/spa-local/interior.webp`,
-    entrance: `${SITE_URL}/images/spa-local/puerta-principal.webp`,
+    defaultOg: `${SITE_URL}/pilots/images/02-cabina-doble.webp`,
+    entrance: `${SITE_URL}/images/sede-san-esteban/entrada-zen-spa-roldanillo.webp`,
+    facade: `${SITE_URL}/images/sede-san-esteban/fachada-zen-spa-san-esteban-roldanillo.webp`,
+    stairs: `${SITE_URL}/images/sede-san-esteban/acceso-segundo-piso-zen-spa-roldanillo.webp`,
     pilotsOg: `${SITE_URL}/pilots/images/portada.webp`,
   },
 } as const;

@@ -340,6 +340,7 @@ export function PilotsLanding({
         />
 
         <LocationSection
+          lang={lang}
           t={t}
           onDirectionsClick={() =>
             trackPilotEvent("pilots_directions_click", {

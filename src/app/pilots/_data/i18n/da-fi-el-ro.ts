@@ -188,7 +188,7 @@ export const DA_FI_EL_RO: Record<"da" | "fi" | "el" | "ro", PilotTranslation> = 
       title: "Find os i Roldanillo",
       addressLabel: "Aktuel officiel adresse",
       accessInstructions:
-        "Se efter det runde Zen Spa-skilt, gå ind ad den hvide dør og tag trappen op til anden sal.",
+        "Se efter det lyserøde Zen Spa-skilt og det runde sorte skilt. Gå ind ad den hvide dør under skiltet og tag trappen op til anden sal.",
       videoCaption: "Sådan finder du indgangen fra gaden",
       videoAria: "Vertikal video af det runde Zen Spa-skilt, den hvide dør og trappen til anden sal",
       getDirectionsCta: "Få rutevejledning",
@@ -426,7 +426,7 @@ export const DA_FI_EL_RO: Record<"da" | "fi" | "el" | "ro", PilotTranslation> = 
       title: "Löydä meidät Roldanillosta",
       addressLabel: "Nykyinen virallinen osoite",
       accessInstructions:
-        "Etsi pyöreä Zen Spa -kyltti, astu sisään valkoisesta ovesta ja nouse portaat toiseen kerrokseen.",
+        "Etsi vaaleanpunainen Zen Spa -kyltti ja pyöreä musta kyltti. Astu sisään kyltin alla olevasta valkoisesta ovesta ja nouse portaat toiseen kerrokseen.",
       videoCaption: "Näin tunnistat sisäänkäynnin kadulta",
       videoAria: "Pystyvideo pyöreästä Zen Spa -kyltistä, valkoisesta ovesta ja portaista toiseen kerrokseen",
       getDirectionsCta: "Reittiohjeet",
@@ -664,7 +664,7 @@ export const DA_FI_EL_RO: Record<"da" | "fi" | "el" | "ro", PilotTranslation> = 
       title: "Βρείτε μας στο Roldanillo",
       addressLabel: "Τρέχουσα επίσημη διεύθυνση",
       accessInstructions:
-        "Αναζητήστε τη στρογγυλή πινακίδα Zen Spa, μπείτε από τη λευκή πόρτα και ανεβείτε τις σκάλες στον δεύτερο όροφο.",
+        "Αναζητήστε τη ροζ πινακίδα Zen Spa και τη στρογγυλή μαύρη πινακίδα. Μπείτε από τη λευκή πόρτα κάτω από την πινακίδα και ανεβείτε τις σκάλες στον δεύτερο όροφο.",
       videoCaption: "Πώς θα αναγνωρίσετε την είσοδο από τον δρόμο",
       videoAria: "Κάθετο βίντεο με τη στρογγυλή πινακίδα Zen Spa, τη λευκή πόρτα και τις σκάλες προς τον δεύτερο όροφο",
       getDirectionsCta: "Οδηγίες διαδρομής",
@@ -902,7 +902,7 @@ export const DA_FI_EL_RO: Record<"da" | "fi" | "el" | "ro", PilotTranslation> = 
       title: "Găsește-ne în Roldanillo",
       addressLabel: "Adresa oficială actuală",
       accessInstructions:
-        "Caută semnul rotund Zen Spa, intră pe ușa albă și urcă scările la etajul al doilea.",
+        "Caută semnul roz Zen Spa și semnul rotund negru. Intră pe ușa albă de sub semn și urcă scările la etajul al doilea.",
       videoCaption: "Cum recunoști intrarea de pe stradă",
       videoAria: "Video vertical care arată semnul rotund Zen Spa, ușa albă și scările către etajul al doilea",
       getDirectionsCta: "Indicații de orientare",

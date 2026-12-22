@@ -188,7 +188,7 @@ export const CS_KO_JA_ZH: Record<"cs" | "ko" | "ja" | "zh-CN", PilotTranslation>
       title: "Najdete nás v Roldanillo",
       addressLabel: "Aktuální oficiální adresa",
       accessInstructions:
-        "Hledejte kulatou ceduli Zen Spa, vstupte bílými dveřmi a vyjděte po schodech do druhého patra.",
+        "Hledejte růžovou ceduli Zen Spa a kulatou černou ceduli. Vstupte bílými dveřmi pod cedulí a vyjděte po schodech do druhého patra.",
       videoCaption: "Jak poznat vchod z ulice",
       videoAria: "Vertikální video ukazující kulatou ceduli Zen Spa, bílé dveře a schody do druhého patra",
       getDirectionsCta: "Získat trasu",
@@ -426,7 +426,7 @@ export const CS_KO_JA_ZH: Record<"cs" | "ko" | "ja" | "zh-CN", PilotTranslation>
       title: "롤다니요에서 찾아오시는 길",
       addressLabel: "현재 공식 주소",
       accessInstructions:
-        "둥근 Zen Spa 간판을 찾으신 뒤 흰색 출입문으로 들어와 계단을 따라 2층으로 올라오세요.",
+        "분홍색 Zen Spa 간판과 둥근 검은색 간판을 찾으신 뒤 간판 아래 흰색 출입문으로 들어와 계단을 따라 2층으로 올라오세요.",
       videoCaption: "거리에서 입구 찾는 방법",
       videoAria: "Zen Spa 둥근 간판, 흰색 출입문 및 2층 계단을 보여주는 세로 영상",
       getDirectionsCta: "길찾기 열기",
@@ -664,7 +664,7 @@ export const CS_KO_JA_ZH: Record<"cs" | "ko" | "ja" | "zh-CN", PilotTranslation>
       title: "ロルダニージョでのアクセス",
       addressLabel: "現在の公式住所",
       accessInstructions:
-        "丸いZen Spaの看板を目印に、白い扉から入って階段で2階へお上がりください。",
+        "ピンク色のZen Spaの看板と丸い黒い看板を目印に、看板の下の白い扉から入って階段で2階へお上がりください。",
       videoCaption: "通りからの入り口の見つけ方",
       videoAria: "Zen Spaの丸い看板、白い扉、2階への階段を示す縦型動画",
       getDirectionsCta: "ルートを見る",
@@ -902,7 +902,7 @@ export const CS_KO_JA_ZH: Record<"cs" | "ko" | "ja" | "zh-CN", PilotTranslation>
       title: "在罗尔达尼约找到我们",
       addressLabel: "当前官方地址",
       accessInstructions:
-        "寻找圆形的 Zen Spa 招牌，从白色大门进入后沿楼梯上二楼。",
+        "寻找粉色的 Zen Spa 招牌和黑色圆形标牌，从招牌下方的白色门进入并沿楼梯上二楼。",
       videoCaption: "从街边快速识别入口",
       videoAria: "展示 Zen Spa 圆形招牌、白色大门及二楼楼梯的竖屏视频",
       getDirectionsCta: "获取路线",

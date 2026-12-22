@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${SITE_URL}/`,
-      lastModified: "2026-12-21",
+      lastModified: "2026-12-22",
       changeFrequency: "weekly",
       priority: 1.0,
     },
@@ -66,13 +66,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/nosotros`,
-      lastModified: "2026-12-21",
+      lastModified: "2026-12-22",
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${SITE_URL}/blog`,
-      lastModified: "2026-12-21",
+      lastModified: "2026-12-22",
       changeFrequency: "weekly",
       priority: 0.8,
     },
@@ -89,7 +89,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pilotsRoutes: MetadataRoute.Sitemap = [
     {
       url: `${SITE_URL}/pilots`,
-      lastModified: "2026-12-21",
+      lastModified: "2026-12-22",
       changeFrequency: "weekly",
       priority: 0.95,
       alternates: {
@@ -98,7 +98,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...LANGUAGES.filter((l) => l.code !== "en").map((lang) => ({
       url: `${SITE_URL}/pilots/${lang.code}`,
-      lastModified: "2026-12-21",
+      lastModified: "2026-12-22",
       changeFrequency: "weekly" as const,
       priority: lang.code === "es" ? 0.9 : 0.8,
       alternates: {
