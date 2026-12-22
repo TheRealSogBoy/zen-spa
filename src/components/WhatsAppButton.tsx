@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
+import { trackCommercialEvent } from "@/lib/analytics";
 
 /**
  * WhatsApp floating button for the Zen Spa 360° website.
@@ -17,6 +18,13 @@ export function WhatsAppButton() {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() =>
+          trackCommercialEvent("whatsapp_click", {
+            service_name: "Botón Flotante WhatsApp",
+            button_location: "floating_whatsapp_button",
+            booking_method: "whatsapp",
+          })
+        }
         initial={{ opacity: 0, scale: 0.8, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         whileHover={{ scale: 1.1 }}

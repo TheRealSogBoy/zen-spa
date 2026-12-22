@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from "react";
 import { X, Calendar, Clock, AlertTriangle, ShieldCheck, Heart, Sparkles, Building2, User } from "lucide-react";
 import { ServiceSection } from "@/lib/booking";
+import { trackCommercialEvent } from "@/lib/analytics";
+import { isClientProductionHost } from "@/lib/business";
 
 interface BookingState {
   section: ServiceSection | null;
@@ -351,14 +353,41 @@ export function BookingModal() {
       messageText = `¡Hola Zen Spa! 💼 Me interesa solicitar una Propuesta de Bienestar Corporativo B2B para nuestra empresa. Detalles del contacto:\n- Nombre: ${nombre}\n- Cargo: ${cargo}\n- WhatsApp: ${whatsapp}\n- Email: ${email}\n\n🏢 Datos de la Empresa:\n- Razón Social: ${empresaNombre}\n- Sector: ${empresaSector}\n- Ubicación: ${empresaSede}\n- Cantidad de Empleados: ${empleadosCantidad}\n- Solución de Interés: ${corpSolucion}\n- Modalidad de Servicio: ${corpModalidad}`;
     }
 
-    // Fire Meta Pixel Lead Conversion event
-    if (typeof window !== "undefined" && typeof (window as any).fbq !== "undefined") {
-      (window as any).fbq("track", "Lead", {
-        content_name: bookingData.section === "bronceado" ? "Bronceo Brasilero" : 
-                      bookingData.section === "faciales" ? facialTratamiento :
-                      bookingData.section === "masajes" ? masajeTipo :
-                      bookingData.section === "experiencias" ? experienciaRitual :
-                      bookingData.section === "minidivas" ? divasPlan : "Corporativo B2B",
+    const selectedServiceName =
+      bookingData.section === "bronceado"
+        ? "Bronceo Brasilero"
+        : bookingData.section === "faciales"
+          ? facialTratamiento
+          : bookingData.section === "masajes"
+            ? masajeTipo
+            : bookingData.section === "experiencias"
+              ? experienciaRitual
+              : bookingData.section === "minidivas"
+                ? divasPlan
+                : "Corporativo B2B";
+
+    // Unified GA4 + Meta tracking (automatically suppressed on Preview/non-prod hosts; zero PII sent)
+    trackCommercialEvent(
+      "whatsapp_click",
+      {
+        service_name: selectedServiceName,
+        service_category: bookingData.section ?? undefined,
+        value: valueEstimado || 0,
+        currency: "COP",
+        button_location: "booking_modal_submit",
+        booking_method: "modal_whatsapp",
+      },
+      { skipMeta: true }
+    );
+
+    // Fire Meta Pixel Lead Conversion event (only on real production host)
+    if (
+      isClientProductionHost() &&
+      typeof window !== "undefined" &&
+      typeof (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq === "function"
+    ) {
+      (window as unknown as { fbq: (...args: unknown[]) => void }).fbq("track", "Lead", {
+        content_name: selectedServiceName,
         content_category: bookingData.section,
         value: valueEstimado || 0,
         currency: "COP",

@@ -1,6 +1,7 @@
 "use client";
 
 import zenSpaSchema from "@/lib/zen-spa-schema.json";
+import { trackCommercialEvent } from "@/lib/analytics";
 import { motion } from "motion/react";
 import { MapPin, Phone, Clock } from "lucide-react";
 
@@ -53,6 +54,12 @@ export function Location() {
                     href={zenSpaSchema.potentialAction.target}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackCommercialEvent("phone_click", {
+                        button_location: "home_location_phone",
+                        booking_method: "whatsapp",
+                      })
+                    }
                     className="font-sans text-zen-wine/80 text-sm hover:text-zen-pink transition-colors tabular-nums"
                   >
                     {zenSpaSchema.telephone}
@@ -91,6 +98,11 @@ export function Location() {
                 href={zenSpaSchema.hasMap} 
                 target="_blank" 
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackCommercialEvent("maps_click", {
+                    button_location: "home_location_map_cta",
+                  })
+                }
                 className="inline-flex items-center gap-2 px-5 py-3 bg-[#3f0c08] text-[#efdbd5] hover:bg-[#efdbd5] hover:text-[#3f0c08] transition-all rounded-full text-xs font-semibold tracking-wider uppercase shadow-md transform group-hover:scale-105 duration-300"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

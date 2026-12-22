@@ -1,7 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
+import { trackCommercialEvent } from '@/lib/analytics';
 
 interface BlogWhatsAppCTAProps {
   whatsappMsg: string;
@@ -35,6 +35,15 @@ export function BlogWhatsAppCTA({ whatsappMsg, serviceUrl, serviceLabel }: BlogW
             target="_blank"
             rel="noopener noreferrer"
             id={`whatsapp-cta-${serviceUrl.replace('/', '')}`}
+            onClick={() =>
+              trackCommercialEvent('whatsapp_click', {
+                service_name: serviceLabel,
+                service_category: serviceUrl.replace('/', '') || 'blog',
+                page_type: 'blog_article',
+                button_location: 'blog_whatsapp_cta',
+                booking_method: 'whatsapp',
+              })
+            }
             className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20b558] text-white font-bold text-sm px-7 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all duration-200 hover:scale-105 active:scale-95"
             aria-label="Agendar por WhatsApp"
           >
