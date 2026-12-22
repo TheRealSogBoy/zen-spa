@@ -26,7 +26,6 @@ export function Footer() {
               height={260}
               className="mb-6 h-20 w-auto object-contain md:h-24"
               sizes="(max-width: 768px) 192px, 256px"
-              priority
             />
             <p className="font-sans text-xs md:text-sm text-zen-beige/85 leading-relaxed font-light max-w-xs">
               Un santuario de calma y desconexión en el corazón de Roldanillo.

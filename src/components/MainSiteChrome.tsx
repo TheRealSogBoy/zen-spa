@@ -3,7 +3,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { BookingModal } from "@/components/BookingModal";
+import { LazyBookingModal } from "@/components/LazyBookingModal";
 
 export default function MainSiteChrome({
   children,
@@ -17,7 +17,7 @@ export default function MainSiteChrome({
       <div className="relative z-0 flex min-h-0 flex-1 flex-col">{children}</div>
       <Footer />
       <WhatsAppButton />
-      <BookingModal />
+      <LazyBookingModal />
     </>
   );
 }

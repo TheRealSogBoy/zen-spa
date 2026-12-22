@@ -35,6 +35,7 @@ declare global {
     gtag?: (...args: unknown[]) => void;
     fbq?: (...args: unknown[]) => void;
     dataLayer?: unknown[];
+    __zenLastWaClickTs?: number;
   }
 }
 
@@ -73,6 +74,8 @@ export function captureSiteUtmParams(): Record<string, string> {
 /**
  * Unified GA4 + Meta Pixel commercial event tracker.
  * - Never fires in Preview / localhost hosts (prevents polluting production analytics).
+ * - Deduplicates `whatsapp_click` within a 400ms window so dynamic links and explicit
+ *   handlers can never double-fire on a single user click.
  * - Never sends PII (names, phone numbers, emails, message text).
  * - Never fires `purchase` on link clicks (requires verified server transaction).
  */
@@ -82,6 +85,18 @@ export function trackCommercialEvent(
   options?: { skipMeta?: boolean }
 ): void {
   if (typeof window === "undefined") return;
+
+  if (eventName === "whatsapp_click") {
+    const now = Date.now();
+    if (
+      typeof window.__zenLastWaClickTs === "number" &&
+      now - window.__zenLastWaClickTs < 400
+    ) {
+      return;
+    }
+    window.__zenLastWaClickTs = now;
+  }
+
   if (!isClientProductionHost()) return;
 
   const utms = captureSiteUtmParams();
@@ -121,7 +136,8 @@ export function trackCommercialEvent(
         });
       } else if (eventName === "begin_checkout") {
         window.fbq("track", "InitiateCheckout", {
-          content_name: params.service_name ?? params.package_name ?? "Zen Spa Service",
+          content_name:
+            params.service_name ?? params.package_name ?? "Zen Spa Service",
           content_category: params.service_category ?? "spa",
           value: params.value ?? 0,
           currency: params.currency ?? "COP",

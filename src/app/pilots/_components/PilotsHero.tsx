@@ -56,9 +56,9 @@ export function PilotsHero({ lang, t, onWhatsAppClick }: PilotsHeroProps) {
         />
       </div>
 
-      {/* Editorial Copy Container */}
+      {/* Editorial Copy Container — immediately visible at opacity 1 for optimal LCP */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-10 pt-2 sm:px-8 sm:pb-12 lg:px-10 lg:py-28">
-        <div className="max-w-xl animate-[pilotsFadeUp_0.75s_ease-out_both]">
+        <div className="max-w-xl">
           {/* Location eyebrow + subtle paraglider icon */}
           <div className="mb-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] font-semibold tracking-[0.22em] text-[#EFDBD5] uppercase sm:mb-4 sm:text-[11px] sm:tracking-[0.26em]">
             <span className="inline-flex items-center gap-2 whitespace-nowrap">

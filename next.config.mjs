@@ -75,6 +75,11 @@ const nextConfig = {
         destination: "/faciales",
         permanent: true,
       },
+      {
+        source: "/about",
+        destination: "/nosotros",
+        permanent: true,
+      },
       // Preserve external compatibility for previously misnamed JPEG-as-PNG asset
       {
         source: "/images/friend-plans-bg.png",

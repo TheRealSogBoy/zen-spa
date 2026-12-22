@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { buildBreadcrumbJsonLd } from "@/lib/business";
 import { PilotsLanding } from "./_components/PilotsLanding";
+import { getTranslation } from "./_data/i18n";
 import {
   buildPilotsPageMetadata,
   buildPilotsStructuredData,
@@ -9,6 +10,7 @@ import {
 
 export const metadata: Metadata = buildPilotsPageMetadata("en");
 
+const enTranslation = getTranslation("en");
 const structuredData = buildPilotsStructuredData("en");
 const breadcrumbData = buildBreadcrumbJsonLd([
   { name: "Zen Spa Bienestar", path: "/" },
@@ -32,7 +34,7 @@ export default function PilotsPage() {
           __html: JSON.stringify(breadcrumbData).replace(/</g, "\\u003c"),
         }}
       />
-      <PilotsLanding initialLang="en" />
+      <PilotsLanding initialLang="en" translation={enTranslation} />
     </>
   );
 }

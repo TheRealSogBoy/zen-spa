@@ -10,8 +10,9 @@ import {
   getPilotLangPath,
   type LanguageCode,
   type PilotServiceConfig,
+  type PilotServiceId,
 } from "../_data/config";
-import { getTranslation } from "../_data/i18n";
+import type { PilotTranslation } from "../_data/i18n/types";
 import {
   fetchLiveExchangeRates,
   type DisplayCurrency,
@@ -30,20 +31,32 @@ import { ClosingAndFooter } from "./ClosingAndFooter";
 import { MobileStickyBar } from "./MobileStickyBar";
 import { BoldPaymentModal } from "./BoldPaymentModal";
 
+const ENGLISH_SERVICE_NAMES: Record<PilotServiceId, string> = {
+  relaxing: "Relaxing Massage",
+  sports: "Sports Massage",
+  therapeutic: "Therapeutic Massage",
+  facial: "Facial Hydration",
+  combo: "Relaxing Massage + Facial Hydration",
+};
+
 interface PilotsLandingProps {
   initialLang?: LanguageCode;
+  translation: PilotTranslation;
   isLocalizedRoute?: boolean;
 }
 
 export function PilotsLanding({
   initialLang = DEFAULT_LANGUAGE,
+  translation: t,
   isLocalizedRoute = false,
 }: PilotsLandingProps) {
   const router = useRouter();
-  const [lang, setLang] = useState<LanguageCode>(initialLang);
+  const lang = initialLang;
   const [currency, setCurrency] = useState<DisplayCurrency>("COP");
   const [rates, setRates] = useState<ExchangeRates | null>(null);
-  const [modalService, setModalService] = useState<PilotServiceConfig | null>(null);
+  const [modalService, setModalService] = useState<PilotServiceConfig | null>(
+    null
+  );
   const [lastCheckoutService, setLastCheckoutService] =
     useState<PilotServiceConfig | null>(null);
 
@@ -51,51 +64,35 @@ export function PilotsLanding({
   const scroll50SentRef = useRef(false);
   const scroll90SentRef = useRef(false);
 
-  const t = getTranslation(lang);
-
-  // Sync language when route param changes; honor ?lang= without forced geo/browser redirects
+  // Capture UTMs, honor explicit ?lang= query only, and record page view without forced geo/browser redirects
   useEffect(() => {
     captureUtmParams();
 
-    let resolved: LanguageCode = initialLang;
     const validCodes = new Set<string>(LANGUAGES.map((l) => l.code));
-
     if (!isLocalizedRoute) {
       try {
         const urlLang = new URLSearchParams(window.location.search).get("lang");
-        if (urlLang && validCodes.has(urlLang)) {
-          resolved = urlLang as LanguageCode;
-          window.localStorage.setItem(LANGUAGE_STORAGE_KEY, resolved);
-        } else {
-          const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-          if (stored && validCodes.has(stored)) {
-            resolved = stored as LanguageCode;
-          }
+        if (urlLang && validCodes.has(urlLang) && urlLang !== lang) {
+          const code = urlLang as LanguageCode;
+          window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
+          router.replace(getPilotLangPath(code), { scroll: false });
+          return;
         }
       } catch {
-        resolved = initialLang;
+        // ignore URL parsing errors
       }
     } else {
       try {
-        window.localStorage.setItem(LANGUAGE_STORAGE_KEY, initialLang);
+        window.localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
       } catch {
         // ignore storage errors
       }
     }
 
-    let cancelled = false;
-    Promise.resolve().then(() => {
-      if (!cancelled) {
-        setLang(resolved);
-        trackPilotEvent("pilots_page_view", { language: resolved });
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [initialLang, isLocalizedRoute]);
+    trackPilotEvent("pilots_page_view", { language: lang });
+  }, [lang, isLocalizedRoute, router]);
 
-  // Keep <html lang> and document.title in sync with active language
+  // Keep <html lang> and document.title in sync with active route language
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title = t.meta.title;
@@ -149,7 +146,7 @@ export function PilotsLanding({
           if (svc) {
             trackPilotEvent("pilots_service_view", {
               service_id: svc.id,
-              service_name: getTranslation("en").servicesSection.items[svc.id].name,
+              service_name: ENGLISH_SERVICE_NAMES[svc.id],
               value: svc.priceCop,
               currency: "COP",
               language: lang,
@@ -166,7 +163,6 @@ export function PilotsLanding({
 
   const handleLanguageChange = useCallback(
     (nextLang: LanguageCode) => {
-      setLang(nextLang);
       try {
         window.localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLang);
       } catch {
@@ -205,7 +201,7 @@ export function PilotsLanding({
 
   const handleServiceWhatsApp = useCallback(
     (service: PilotServiceConfig) => {
-      const englishName = getTranslation("en").servicesSection.items[service.id].name;
+      const englishName = ENGLISH_SERVICE_NAMES[service.id];
       trackPilotEvent("pilots_service_selected", {
         service_id: service.id,
         service_name: englishName,
@@ -228,7 +224,7 @@ export function PilotsLanding({
 
   const handlePayByCardClick = useCallback(
     (service: PilotServiceConfig) => {
-      const englishName = getTranslation("en").servicesSection.items[service.id].name;
+      const englishName = ENGLISH_SERVICE_NAMES[service.id];
       setModalService(service);
       trackPilotEvent("pilots_service_selected", {
         service_id: service.id,
@@ -253,7 +249,7 @@ export function PilotsLanding({
 
   const handleModalConfirmWhatsApp = useCallback(
     (service: PilotServiceConfig) => {
-      const englishName = getTranslation("en").servicesSection.items[service.id].name;
+      const englishName = ENGLISH_SERVICE_NAMES[service.id];
       trackPilotEvent("pilots_whatsapp_click", {
         service_id: service.id,
         service_name: englishName,
@@ -268,7 +264,7 @@ export function PilotsLanding({
 
   const handleProceedToBold = useCallback(
     (service: PilotServiceConfig) => {
-      const englishName = getTranslation("en").servicesSection.items[service.id].name;
+      const englishName = ENGLISH_SERVICE_NAMES[service.id];
       setLastCheckoutService(service);
       trackPilotEvent("pilots_bold_checkout_click", {
         service_id: service.id,
@@ -285,7 +281,7 @@ export function PilotsLanding({
 
   const handleAlreadyPaidClick = useCallback(
     (service: PilotServiceConfig) => {
-      const englishName = getTranslation("en").servicesSection.items[service.id].name;
+      const englishName = ENGLISH_SERVICE_NAMES[service.id];
       trackPilotEvent("pilots_payment_confirmation_click", {
         service_id: service.id,
         service_name: englishName,

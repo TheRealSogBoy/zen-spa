@@ -8,6 +8,7 @@ import {
   LANGUAGES,
   isValidLanguageCode,
 } from "../_data/config";
+import { getTranslation } from "../_data/i18n";
 import {
   buildPilotsPageMetadata,
   buildPilotsStructuredData,
@@ -41,6 +42,7 @@ export default async function LocalizedPilotsPage({
     notFound();
   }
 
+  const translation = getTranslation(lang);
   const structuredData = buildPilotsStructuredData(lang);
   const breadcrumbData = buildBreadcrumbJsonLd([
     { name: "Zen Spa Bienestar", path: "/" },
@@ -64,7 +66,11 @@ export default async function LocalizedPilotsPage({
           __html: JSON.stringify(breadcrumbData).replace(/</g, "\\u003c"),
         }}
       />
-      <PilotsLanding initialLang={lang} isLocalizedRoute />
+      <PilotsLanding
+        initialLang={lang}
+        translation={translation}
+        isLocalizedRoute
+      />
     </>
   );
 }

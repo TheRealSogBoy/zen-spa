@@ -93,17 +93,71 @@ function getTrafficSource(): string {
 }
 
 /**
- * Fires safe analytics events via existing Zen Spa GA4 and Meta Pixel instances.
+ * Fires safe, non-duplicated analytics events for /pilots via existing Zen Spa GA4 & Meta Pixel.
  * - Suppressed on Preview / non-production hosts to keep production data clean.
- * - Maps key pilot interactions to unified site-wide GA4 commercial events without
- *   duplicating Meta Pixel standard events (Contact, InitiateCheckout, ViewContent).
- * - NEVER fires Purchase on link clicks, NEVER sends PII or financial data.
+ * - Every WhatsApp click emits `whatsapp_click` ONCE (no duplicate `pilots_whatsapp_click` in GA4,
+ *   and single `Contact` in Meta Pixel).
+ * - Every Bold checkout click emits `begin_checkout` ONCE (and single `InitiateCheckout` in Meta).
+ * - NEVER fires `purchase` on clicks, NEVER sends PII or financial data.
  */
 export function trackPilotEvent(
   eventName: PilotAnalyticsEvent,
   params: PilotEventParams = {}
 ): void {
   if (typeof window === "undefined") return;
+
+  const sharedParams = {
+    service_name: params.service_name,
+    service_category: "pilots",
+    package_name: params.service_name,
+    page_location: params.page_path ?? window.location.pathname,
+    page_type: "pilots_landing",
+    language: params.language,
+    button_location: params.button_location,
+    currency: params.currency ?? "COP",
+    value: params.value,
+    payment_method: params.payment_method,
+    service_id: params.service_id,
+    item_id: params.item_id,
+  };
+
+  // Canonical commercial events — emitted ONCE without duplicating an equivalent pilots_* GA4 event
+  if (eventName === "pilots_whatsapp_click") {
+    trackCommercialEvent("whatsapp_click", {
+      ...sharedParams,
+      booking_method: "whatsapp",
+    });
+    return;
+  }
+  if (eventName === "pilots_directions_click") {
+    trackCommercialEvent("maps_click", sharedParams, { skipMeta: true });
+    return;
+  }
+  if (eventName === "pilots_service_view") {
+    trackCommercialEvent("view_service", sharedParams);
+    return;
+  }
+  if (eventName === "pilots_service_selected") {
+    trackCommercialEvent("pilot_package_select", sharedParams, {
+      skipMeta: true,
+    });
+    return;
+  }
+  if (eventName === "pilots_payment_modal_open") {
+    trackCommercialEvent("payment_click", sharedParams, { skipMeta: true });
+    return;
+  }
+  if (eventName === "pilots_bold_checkout_click") {
+    // InitiateCheckout only — NEVER Purchase without verified server confirmation
+    trackCommercialEvent("begin_checkout", sharedParams);
+    return;
+  }
+  if (eventName === "pilots_language_selected") {
+    trackCommercialEvent("language_change", sharedParams, { skipMeta: true });
+    return;
+  }
+
+  // Pilots-specific telemetry (scroll, video, gallery, faq, payment receipt confirmation, currency)
   if (!isClientProductionHost()) return;
 
   const payload: Record<string, string | number> = {
@@ -120,7 +174,6 @@ export function trackPilotEvent(
   if (params.payment_method) payload.payment_method = params.payment_method;
   if (params.item_id) payload.item_id = params.item_id;
 
-  // 1. Emit legacy pilots_* event in GA4 for continuity
   try {
     if (typeof window.gtag === "function") {
       window.gtag("event", eventName, payload);
@@ -129,67 +182,12 @@ export function trackPilotEvent(
     // Ignore analytics errors
   }
 
-  // 2. Emit unified commercial GA4 event (skipMeta=true here; Meta is handled cleanly below without duplication)
-  const sharedParams = {
-    service_name: params.service_name,
-    service_category: "pilots",
-    package_name: params.service_name,
-    page_type: "pilots_landing",
-    language: params.language,
-    button_location: params.button_location,
-    currency: params.currency ?? "COP",
-    value: params.value,
-    payment_method: params.payment_method,
-    service_id: params.service_id,
-  };
-
-  if (eventName === "pilots_whatsapp_click") {
-    trackCommercialEvent(
-      "whatsapp_click",
-      { ...sharedParams, booking_method: "whatsapp" },
-      { skipMeta: true }
-    );
-  } else if (eventName === "pilots_directions_click") {
-    trackCommercialEvent("maps_click", sharedParams, { skipMeta: true });
-  } else if (eventName === "pilots_service_view") {
-    trackCommercialEvent("view_service", sharedParams, { skipMeta: true });
-  } else if (eventName === "pilots_service_selected") {
-    trackCommercialEvent("pilot_package_select", sharedParams, { skipMeta: true });
-  } else if (eventName === "pilots_payment_modal_open") {
-    trackCommercialEvent("payment_click", sharedParams, { skipMeta: true });
-  } else if (eventName === "pilots_bold_checkout_click") {
-    trackCommercialEvent("begin_checkout", sharedParams, { skipMeta: true });
-  } else if (eventName === "pilots_language_selected") {
-    trackCommercialEvent("language_change", sharedParams, { skipMeta: true });
-  }
-
-  // 3. Single, non-duplicated Meta Pixel tracking
   try {
-    if (typeof window.fbq === "function") {
-      if (eventName === "pilots_whatsapp_click") {
-        window.fbq("track", "Contact", {
-          content_name: params.service_name ?? "Fly & Recover",
-          content_category: "Paragliding Pilots",
-          value: params.value,
-          currency: params.currency ?? "COP",
-        });
-      } else if (eventName === "pilots_bold_checkout_click") {
-        window.fbq("track", "InitiateCheckout", {
-          content_name: params.service_name ?? "Fly & Recover",
-          content_ids: params.service_id ? [params.service_id] : undefined,
-          value: params.value,
-          currency: "COP",
-        });
-      } else if (eventName === "pilots_service_view") {
-        window.fbq("track", "ViewContent", {
-          content_name: params.service_name ?? "Fly & Recover",
-          content_category: "Paragliding Pilots",
-          value: params.value,
-          currency: "COP",
-        });
-      } else if (eventName !== "pilots_page_view") {
-        window.fbq("trackCustom", eventName, payload);
-      }
+    if (
+      typeof window.fbq === "function" &&
+      eventName !== "pilots_page_view"
+    ) {
+      window.fbq("trackCustom", eventName, payload);
     }
   } catch {
     // Ignore pixel errors

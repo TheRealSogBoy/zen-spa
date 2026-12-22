@@ -1,16 +1,14 @@
 "use client";
 
-import { motion, useScroll, useMotionValueEvent } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { SEASONAL_PILOTS_BANNER_ENABLED } from "@/lib/business";
 import { trackCommercialEvent } from "@/lib/analytics";
 
 export function Navbar() {
-  const { scrollY } = useScroll();
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenu, setMobileMenu] = useState<{
@@ -34,16 +32,18 @@ export function Navbar() {
       : []),
   ];
 
-
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setIsScrolled(latest > 50);
-  });
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 50);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const toggleMobileMenu = () => {
     setMobileMenu((m) =>
       !m.open
         ? { open: true, openedOnPath: pathname }
-        : { open: false, openedOnPath: m.openedOnPath },
+        : { open: false, openedOnPath: m.openedOnPath }
     );
   };
 
@@ -52,29 +52,37 @@ export function Navbar() {
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? "py-4 bg-zen-beige/80 backdrop-blur-md shadow-sm"
+            ? "py-4 bg-zen-beige/90 backdrop-blur-md shadow-sm"
             : "py-6 bg-transparent"
         }`}
       >
         <div className="container mx-auto flex items-center justify-between px-6 md:px-12">
-          <Link href="/" className="flex items-center gap-3.5 focus:outline-none focus:ring-2 focus:ring-zen-wine rounded-sm shrink-0">
+          <Link
+            href="/"
+            className="flex items-center gap-3.5 focus:outline-none focus:ring-2 focus:ring-zen-wine rounded-sm shrink-0"
+          >
             <Image
-              src={isScrolled ? "/images/logo/zen-spa-logo-cafe.svg" : "/images/logo/zen-spa-logo-blanco.svg"}
+              src={
+                isScrolled
+                  ? "/images/logo/zen-spa-logo-cafe.svg"
+                  : "/images/logo/zen-spa-logo-blanco.webp"
+              }
               alt="Zen Spa Logo"
               width={48}
               height={48}
-              priority
-              className="object-cover transition-all duration-300"
+              sizes="48px"
+              className="h-12 w-12 object-contain transition-all duration-300"
             />
-            <span className={`font-serif text-lg md:text-xl tracking-[0.1em] uppercase transition-colors duration-300 ${
-              isScrolled ? "text-[#3f0c08] font-semibold" : "text-[#efdbd5]"
-            }`}>
+            <span
+              className={`font-serif text-lg md:text-xl tracking-[0.1em] uppercase transition-colors duration-300 ${
+                isScrolled
+                  ? "text-[#3f0c08] font-semibold"
+                  : "text-[#efdbd5]"
+              }`}
+            >
               ZEN SPA
             </span>
           </Link>
@@ -83,9 +91,13 @@ export function Navbar() {
           <div className="hidden lg:flex space-x-7 xl:space-x-9 items-center">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
-              const textColor = isScrolled 
-                ? (isActive ? "text-zen-wine font-medium" : "text-zen-wine/70")
-                : (isActive ? "text-white font-medium drop-shadow-md" : "text-white/70");
+              const textColor = isScrolled
+                ? isActive
+                  ? "text-zen-wine font-medium"
+                  : "text-zen-wine/75"
+                : isActive
+                  ? "text-white font-medium drop-shadow-md"
+                  : "text-white/80";
 
               return (
                 <Link
@@ -96,12 +108,10 @@ export function Navbar() {
                 >
                   {link.name}
                   {isActive && (
-                    <motion.div
-                      layoutId="activeTab"
+                    <span
                       className={`absolute -bottom-2 left-0 right-0 h-px ${
                         isScrolled ? "bg-zen-wine" : "bg-white"
                       }`}
-                      transition={{ type: "spring", stiffness: 300, damping: 30 }}
                     />
                   )}
                 </Link>
@@ -119,7 +129,7 @@ export function Navbar() {
                 })
               }
               className={`border px-6 py-2.5 text-xs tracking-[0.2em] flex items-center gap-2 uppercase transition-colors focus:outline-none focus:ring-2 focus:ring-zen-wine focus:ring-offset-2 focus:ring-offset-zen-beige rounded-sm ${
-                isScrolled 
+                isScrolled
                   ? "border-zen-wine text-zen-wine hover:bg-zen-wine hover:text-zen-beige"
                   : "border-white/50 text-white hover:bg-white/10 hover:border-white"
               }`}
@@ -131,6 +141,7 @@ export function Navbar() {
 
           {/* Mobile Menu Toggle */}
           <button
+            type="button"
             className={`lg:hidden p-2 focus:outline-none focus:ring-2 focus:ring-zen-wine rounded-sm ${
               isScrolled ? "text-zen-wine" : "text-white"
             }`}
@@ -141,23 +152,20 @@ export function Navbar() {
             {showMobileMenu ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile Menu Overlay */}
       {showMobileMenu && (
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          className="fixed inset-0 z-40 bg-zen-beige pt-24 px-6 pb-6 flex flex-col items-center justify-center h-dvh overflow-y-auto lg:hidden"
-        >
-          <div className="flex flex-col space-y-6 text-center">
+        <div className="fixed inset-0 z-40 bg-zen-beige pt-24 px-6 pb-8 flex flex-col items-center justify-center h-dvh overflow-y-auto lg:hidden">
+          <div className="flex flex-col space-y-5 text-center">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className={`text-3xl font-serif transition-colors focus:outline-none focus:ring-2 focus:ring-zen-wine rounded-sm ${
-                  pathname === link.href ? "text-zen-wine italic" : "text-zen-wine/80"
+                className={`text-2xl sm:text-3xl font-serif transition-colors focus:outline-none focus:ring-2 focus:ring-zen-wine rounded-sm ${
+                  pathname === link.href
+                    ? "text-zen-wine italic"
+                    : "text-zen-wine/80"
                 }`}
                 onClick={closeMobileMenu}
                 aria-current={pathname === link.href ? "page" : undefined}
@@ -169,7 +177,7 @@ export function Navbar() {
               href="https://wa.me/573156881765"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 bg-zen-wine text-zen-beige px-10 py-4 text-xs tracking-[0.2em] uppercase border border-zen-wine hover:bg-transparent hover:text-zen-wine transition-colors focus:outline-none focus:ring-2 focus:ring-zen-wine focus:ring-offset-2 focus:ring-offset-zen-beige rounded-sm"
+              className="mt-6 bg-zen-wine text-zen-beige px-10 py-4 text-xs tracking-[0.2em] uppercase border border-zen-wine hover:bg-transparent hover:text-zen-wine transition-colors focus:outline-none focus:ring-2 focus:ring-zen-wine focus:ring-offset-2 focus:ring-offset-zen-beige rounded-sm"
               onClick={() => {
                 trackCommercialEvent("whatsapp_click", {
                   service_name: "Reserva General Navbar",
@@ -182,7 +190,7 @@ export function Navbar() {
               Reservar Cita
             </Link>
           </div>
-        </motion.div>
+        </div>
       )}
     </>
   );
