@@ -17,6 +17,7 @@ export function Navbar() {
   }>({ open: false, openedOnPath: "" });
   const showMobileMenu =
     mobileMenu.open && mobileMenu.openedOnPath === pathname;
+  const useDarkBrand = isScrolled || showMobileMenu;
 
   const navLinks = [
     { name: "Inicio", href: "/" },
@@ -66,7 +67,7 @@ export function Navbar() {
           >
             <Image
               src={
-                isScrolled
+                useDarkBrand
                   ? "/images/logo/zen-spa-logo-cafe.svg"
                   : "/images/logo/zen-spa-logo-blanco.webp"
               }
@@ -78,7 +79,7 @@ export function Navbar() {
             />
             <span
               className={`font-serif text-base md:text-lg tracking-[0.12em] uppercase whitespace-nowrap transition-colors duration-300 ${
-                isScrolled
+                useDarkBrand
                   ? "text-[#3f0c08] font-semibold"
                   : "text-[#efdbd5]"
               }`}
@@ -143,7 +144,7 @@ export function Navbar() {
           <button
             type="button"
             className={`xl:hidden p-2 focus:outline-none focus:ring-2 focus:ring-zen-wine rounded-sm ${
-              isScrolled ? "text-zen-wine" : "text-white"
+              useDarkBrand ? "text-zen-wine" : "text-white"
             }`}
             onClick={toggleMobileMenu}
             aria-expanded={showMobileMenu}

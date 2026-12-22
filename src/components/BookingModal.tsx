@@ -6,19 +6,38 @@ import { ServiceSection } from "@/lib/booking";
 import { trackCommercialEvent } from "@/lib/analytics";
 import { isClientProductionHost } from "@/lib/business";
 
+export interface BookingEventDetail {
+  section: ServiceSection;
+  serviceName?: string;
+  price?: number | string;
+}
+
+interface BookingModalProps {
+  initialDetail?: BookingEventDetail | null;
+  onReady?: () => void;
+}
+
 interface BookingState {
   section: ServiceSection | null;
   serviceName: string;
   price: number | string;
 }
 
-export function BookingModal() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [bookingData, setBookingData] = useState<BookingState>({
-    section: null,
-    serviceName: "",
-    price: 0,
-  });
+export function BookingModal({ initialDetail = null, onReady }: BookingModalProps) {
+  const [isOpen, setIsOpen] = useState(() => Boolean(initialDetail?.section));
+  const [bookingData, setBookingData] = useState<BookingState>(() =>
+    initialDetail
+      ? {
+          section: initialDetail.section,
+          serviceName: initialDetail.serviceName ?? "",
+          price: initialDetail.price ?? 0,
+        }
+      : {
+          section: null,
+          serviceName: "",
+          price: 0,
+        }
+  );
 
   // Common fields
   const [nombre, setNombre] = useState("");
@@ -35,14 +54,27 @@ export function BookingModal() {
   const [acompanamiento, setAcompanamiento] = useState("Vengo sola");
   const [cantidadAcompanantes, setCantidadAcompanantes] = useState("1 persona");
   const [bronceadoSafety, setBronceadoSafety] = useState({ q1: false, q2: false, q3: false, q4: false });
-  const [bronceadoTimeWarning, setBronceadoTimeWarning] = useState(false);
+  const bronceadoTimeWarning =
+    bookingData.section === "bronceado" &&
+    Boolean(horaReserva) &&
+    Number(horaReserva.split(":")[0]) >= 11;
 
   // 2. Faciales
-  const [facialTratamiento, setFacialTratamiento] = useState("");
+  const [facialTratamiento, setFacialTratamiento] = useState(
+    () =>
+      initialDetail?.section === "faciales"
+        ? initialDetail.serviceName || "Limpieza Facial Express"
+        : ""
+  );
   const [facialSafety, setFacialSafety] = useState({ q1: false, q2: false, q3: false, q4: false });
 
   // 3. Masajes
-  const [masajeTipo, setMasajeTipo] = useState("");
+  const [masajeTipo, setMasajeTipo] = useState(
+    () =>
+      initialDetail?.section === "masajes"
+        ? initialDetail.serviceName || "Bono Masaje Relajante Normal"
+        : ""
+  );
   const [masajeMotivo, setMasajeMotivo] = useState("");
   const [masajeExperiencia, setMasajeExperiencia] = useState("No");
   const [masajeSafetyVital, setMasajeSafetyVital] = useState({ q1: false, q2: false, q3: false, q4: false, q5: false });
@@ -50,7 +82,12 @@ export function BookingModal() {
 
   // 4. Experiencias
   const [parejaNombre, setParejaNombre] = useState("");
-  const [experienciaRitual, setExperienciaRitual] = useState("");
+  const [experienciaRitual, setExperienciaRitual] = useState(
+    () =>
+      initialDetail?.section === "experiencias"
+        ? initialDetail.serviceName || "Dúo de Bienestar"
+        : ""
+  );
   const [experienciaOcasion, setExperienciaOcasion] = useState("Solo escapar de la rutina");
   const [experienciaSafety, setExperienciaSafety] = useState({ q1: false, q2: false, q3: false, q4: false });
 
@@ -58,7 +95,12 @@ export function BookingModal() {
   const [ninaNombre, setNinaNombre] = useState("");
   const [ninaEdad, setNinaEdad] = useState("");
   const [ninaNacimiento, setNinaNacimiento] = useState("");
-  const [divasPlan, setDivasPlan] = useState("");
+  const [divasPlan, setDivasPlan] = useState(
+    () =>
+      initialDetail?.section === "minidivas"
+        ? initialDetail.serviceName || "Mi Primer Día de Spa"
+        : ""
+  );
   const [divasSafety, setDivasSafety] = useState({ q1: false, q2: false });
   const [divasAgeError, setDivasAgeError] = useState("");
 
@@ -92,7 +134,6 @@ export function BookingModal() {
       setAcompanamiento("Vengo sola");
       setCantidadAcompanantes("1 persona");
       setBronceadoSafety({ q1: false, q2: false, q3: false, q4: false });
-      setBronceadoTimeWarning(false);
 
       // Faciales resets
       setFacialTratamiento(serviceName || "Limpieza Facial Express");
@@ -137,22 +178,11 @@ export function BookingModal() {
     };
 
     window.addEventListener("open-booking-modal", handleOpen);
+    onReady?.();
     return () => {
       window.removeEventListener("open-booking-modal", handleOpen);
     };
-  }, []);
-
-  // Monitor booking hour for Bronceado morning restriction
-  useEffect(() => {
-    if (bookingData.section === "bronceado" && horaReserva) {
-      const [hours, minutes] = horaReserva.split(":").map(Number);
-      if (hours >= 11) {
-        setBronceadoTimeWarning(true);
-      } else {
-        setBronceadoTimeWarning(false);
-      }
-    }
-  }, [horaReserva, bookingData.section]);
+  }, [onReady]);
 
   if (!isOpen || !bookingData.section) return null;
 
