@@ -10,7 +10,7 @@ import { Location } from '@/components/Location';
 
 export default function Home() {
   return (
-    <main className="relative bg-zen-beige min-h-screen selection:bg-zen-pink selection:text-white">
+    <main className="relative bg-zen-beige min-h-screen overflow-x-clip selection:bg-zen-pink selection:text-white">
       <CustomCursor />
       <Hero />
       <SeasonalPilotsBanner variant="home" />

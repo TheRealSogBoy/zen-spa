@@ -59,10 +59,10 @@ export function Navbar() {
             : "py-6 bg-transparent"
         }`}
       >
-        <div className="container mx-auto flex items-center justify-between px-6 md:px-12">
+        <div className="container mx-auto flex items-center justify-between gap-4 px-5 md:px-10">
           <Link
             href="/"
-            className="flex items-center gap-3.5 focus:outline-none focus:ring-2 focus:ring-zen-wine rounded-sm shrink-0"
+            className="flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-zen-wine rounded-sm shrink-0"
           >
             <Image
               src={
@@ -71,13 +71,13 @@ export function Navbar() {
                   : "/images/logo/zen-spa-logo-blanco.webp"
               }
               alt="Zen Spa Logo"
-              width={48}
-              height={48}
-              sizes="48px"
-              className="h-12 w-12 object-contain transition-all duration-300"
+              width={44}
+              height={44}
+              sizes="44px"
+              className="h-11 w-11 object-contain transition-all duration-300"
             />
             <span
-              className={`font-serif text-lg md:text-xl tracking-[0.1em] uppercase transition-colors duration-300 ${
+              className={`font-serif text-base md:text-lg tracking-[0.12em] uppercase whitespace-nowrap transition-colors duration-300 ${
                 isScrolled
                   ? "text-[#3f0c08] font-semibold"
                   : "text-[#efdbd5]"
@@ -88,7 +88,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex space-x-7 xl:space-x-9 items-center">
+          <div className="hidden xl:flex items-center gap-6 2xl:gap-7">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               const textColor = isScrolled
@@ -103,7 +103,7 @@ export function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-xs tracking-[0.2em] uppercase transition-colors hover:text-zen-pink focus:outline-none focus:ring-2 focus:ring-zen-wine rounded-sm relative ${textColor}`}
+                  className={`text-[11px] tracking-[0.16em] uppercase whitespace-nowrap transition-colors hover:text-zen-pink focus:outline-none focus:ring-2 focus:ring-zen-wine rounded-sm relative ${textColor}`}
                   aria-current={isActive ? "page" : undefined}
                 >
                   {link.name}
@@ -128,7 +128,7 @@ export function Navbar() {
                   booking_method: "whatsapp",
                 })
               }
-              className={`border px-6 py-2.5 text-xs tracking-[0.2em] flex items-center gap-2 uppercase transition-colors focus:outline-none focus:ring-2 focus:ring-zen-wine focus:ring-offset-2 focus:ring-offset-zen-beige rounded-sm ${
+              className={`border px-5 py-2 text-[11px] tracking-[0.18em] whitespace-nowrap flex items-center gap-2 uppercase transition-colors focus:outline-none focus:ring-2 focus:ring-zen-wine focus:ring-offset-2 focus:ring-offset-zen-beige rounded-sm ${
                 isScrolled
                   ? "border-zen-wine text-zen-wine hover:bg-zen-wine hover:text-zen-beige"
                   : "border-white/50 text-white hover:bg-white/10 hover:border-white"
@@ -142,7 +142,7 @@ export function Navbar() {
           {/* Mobile Menu Toggle */}
           <button
             type="button"
-            className={`lg:hidden p-2 focus:outline-none focus:ring-2 focus:ring-zen-wine rounded-sm ${
+            className={`xl:hidden p-2 focus:outline-none focus:ring-2 focus:ring-zen-wine rounded-sm ${
               isScrolled ? "text-zen-wine" : "text-white"
             }`}
             onClick={toggleMobileMenu}
@@ -156,7 +156,7 @@ export function Navbar() {
 
       {/* Mobile Menu Overlay */}
       {showMobileMenu && (
-        <div className="fixed inset-0 z-40 bg-zen-beige pt-24 px-6 pb-8 flex flex-col items-center justify-center h-dvh overflow-y-auto lg:hidden">
+        <div className="fixed inset-0 z-40 bg-zen-beige pt-24 px-6 pb-8 flex flex-col items-center justify-center h-dvh overflow-y-auto xl:hidden">
           <div className="flex flex-col space-y-5 text-center">
             {navLinks.map((link) => (
               <Link
