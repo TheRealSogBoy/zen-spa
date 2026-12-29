@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/business";
+import { SITE_URL, ZEN_SPA_BUSINESS } from "@/lib/business";
 import {
   PILOT_SERVICES,
   ZEN_SPA_PILOTS_CONTACT,
@@ -70,7 +70,7 @@ export function buildPilotsStructuredData(lang: LanguageCode) {
     priceRange: "COP 55,000 - COP 150,000",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Carrera 15 B # 6-59, Urbanización San Esteban, Segundo piso",
+      streetAddress: ZEN_SPA_BUSINESS.address.streetAddress,
       addressLocality: "Roldanillo",
       addressRegion: "Valle del Cauca",
       postalCode: "761550",

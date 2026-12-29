@@ -5,20 +5,20 @@ import { CustomCursor } from "@/components/CustomCursor";
 export const metadata: Metadata = {
   title: "Nuestra Historia",
   description:
-    "Conozca la historia de Zen Spa Bienestar, un santuario de relajación en Carrera 15 B # 6-59, Urbanización San Esteban, Roldanillo.",
+    "Conozca la historia de Zen Spa Bienestar, un santuario de relajación en Carrera 6 # 9-70, Roldanillo.",
   alternates: {
     canonical: "/nosotros",
   },
   openGraph: {
     title: "Nuestra Historia | Zen Spa Bienestar Roldanillo",
     description:
-      "Conozca la historia de Zen Spa Bienestar, un santuario de relajación en la Urbanización San Esteban, Roldanillo.",
+      "Conozca la historia de Zen Spa Bienestar, un santuario de relajación en Roldanillo.",
     locale: "es_CO",
     type: "website",
     images: [
       {
-        url: "/images/sede-san-esteban/entrada-zen-spa-roldanillo.webp",
-        alt: "Entrada principal de Zen Spa Bienestar Roldanillo con letrero rosado y aviso circular negro",
+        url: "/pilots/images/10-terapeuta.webp",
+        alt: "Atención personalizada de Zen Spa Bienestar Roldanillo",
       },
     ],
   },
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Nuestra Historia | Zen Spa Bienestar Roldanillo",
     description:
-      "Conozca la historia de Zen Spa Bienestar, un santuario de relajación en la Urbanización San Esteban, Roldanillo.",
-    images: ["/images/sede-san-esteban/entrada-zen-spa-roldanillo.webp"],
+      "Conozca la historia de Zen Spa Bienestar, un santuario de relajación en Roldanillo.",
+    images: ["/pilots/images/10-terapeuta.webp"],
   },
 };
 
@@ -36,19 +36,16 @@ export default function NosotrosPage() {
     <main className="relative min-h-screen bg-zen-beige pb-0 selection:bg-zen-pink selection:text-white">
       <CustomCursor />
 
-      {/* Hero section with video background */}
+      {/* Hero section with treatment photo */}
       <section className="relative w-full h-[60vh] min-h-[450px] overflow-hidden bg-zen-wine flex items-center justify-center">
         <div className="absolute inset-0 z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            className="w-full h-full object-cover opacity-60"
-          >
-            <source src="/videos/video-zen-spa-local.mp4" type="video/mp4" />
-          </video>
+          <Image
+            src="/pilots/images/09-masaje-espalda.webp"
+            alt="Experiencia de masaje en Zen Spa"
+            fill
+            sizes="100vw"
+            className="object-cover opacity-60"
+          />
           <div className="absolute inset-0 bg-black/45 z-10" />
         </div>
 
@@ -98,7 +95,7 @@ export default function NosotrosPage() {
               
               <div className="font-sans text-base leading-relaxed text-zen-wine/80 font-light space-y-6">
                 <p>
-                  En la Urbanización San Esteban, Roldanillo, te espera un espacio para descansar y cuidar de ti. Zen Spa Bienestar no es solo un centro dermoestético; es un santuario físico donde la calidez humana, el cuidado profesional de la piel y el descanso profundo se encuentran.
+                  En Roldanillo, te espera un espacio para descansar y cuidar de ti. Zen Spa Bienestar no es solo un centro dermoestético; es un santuario físico donde la calidez humana, el cuidado profesional de la piel y el descanso profundo se encuentran.
                 </p>
                 <p>
                   Desde nuestro espacio en Roldanillo, hemos creado una pausa consciente para la comunidad del norte del Valle. Un lugar donde cada detalle —desde la acústica insonorizada de nuestras cabinas hasta la delicada línea de tratamientos faciales de alta tecnología, rituales en pareja y el mágico universo infantil de Mini Divas— está pensado para devolver la frescura a tu cuerpo y reconectar con lo que verdaderamente importa: tu bienestar real y el de quienes más amas.
@@ -106,13 +103,13 @@ export default function NosotrosPage() {
               </div>
             </div>
 
-            {/* Collage column — fotografías reales de la sede actual en Urbanización San Esteban */}
+            {/* Collage column — fotografías de servicios de Zen Spa */}
             <div className="lg:col-span-5 grid grid-cols-2 gap-4">
               <div className="space-y-4">
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md ring-1 ring-zen-brown/10 after:absolute after:inset-0 after:bg-zen-wine/5 after:mix-blend-multiply after:pointer-events-none">
                   <Image
-                    src="/images/sede-san-esteban/entrada-zen-spa-roldanillo.webp"
-                    alt="Entrada principal de Zen Spa Bienestar Roldanillo con letrero rosado y aviso circular negro"
+                    src="/pilots/images/10-terapeuta.webp"
+                    alt="Atención personalizada de Zen Spa Bienestar Roldanillo"
                     fill
                     sizes="(max-width: 1024px) 50vw, 250px"
                     className="object-cover"
@@ -121,8 +118,8 @@ export default function NosotrosPage() {
                 </div>
                 <div className="relative aspect-square rounded-2xl overflow-hidden shadow-md ring-1 ring-zen-brown/10 after:absolute after:inset-0 after:bg-zen-wine/5 after:mix-blend-multiply after:pointer-events-none">
                   <Image
-                    src="/pilots/images/02-cabina-doble.webp"
-                    alt="Cabina doble privada en la sede actual de Zen Spa Bienestar en San Esteban, Roldanillo"
+                    src="/pilots/images/09-masaje-espalda.webp"
+                    alt="Masaje de espalda en Zen Spa Bienestar Roldanillo"
                     fill
                     sizes="(max-width: 1024px) 50vw, 250px"
                     className="object-cover"
@@ -133,8 +130,8 @@ export default function NosotrosPage() {
               <div className="space-y-4 pt-8">
                 <div className="relative aspect-square rounded-2xl overflow-hidden shadow-md ring-1 ring-zen-brown/10 after:absolute after:inset-0 after:bg-zen-wine/5 after:mix-blend-multiply after:pointer-events-none">
                   <Image
-                    src="/pilots/images/07-cabina-individual.webp"
-                    alt="Cabina individual de masajes y relajación en Zen Spa Roldanillo"
+                    src="/pilots/images/01-piedras.webp"
+                    alt="Masaje relajante con piedras en Zen Spa Roldanillo"
                     fill
                     sizes="(max-width: 1024px) 50vw, 250px"
                     className="object-cover"
@@ -143,8 +140,8 @@ export default function NosotrosPage() {
                 </div>
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md ring-1 ring-zen-brown/10 after:absolute after:inset-0 after:bg-zen-wine/5 after:mix-blend-multiply after:pointer-events-none">
                   <Image
-                    src="/images/sede-san-esteban/fachada-zen-spa-san-esteban-roldanillo.webp"
-                    alt="Fachada de Zen Spa en Urbanización San Esteban, Carrera 15 B # 6-59, Roldanillo"
+                    src="/pilots/images/05-masaje-capilar.webp"
+                    alt="Masaje capilar en Zen Spa Roldanillo"
                     fill
                     sizes="(max-width: 1024px) 50vw, 250px"
                     className="object-cover"

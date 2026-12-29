@@ -8,16 +8,15 @@
   "name": "Zen Spa Bienestar Roldanillo",
   "url": "https://www.zenspa.com.co/",
   "image": [
-    "https://www.zenspa.com.co/images/sede-san-esteban/entrada-zen-spa-roldanillo.webp",
-    "https://www.zenspa.com.co/images/sede-san-esteban/fachada-zen-spa-san-esteban-roldanillo.webp",
-    "https://www.zenspa.com.co/images/sede-san-esteban/acceso-segundo-piso-zen-spa-roldanillo.webp",
-    "https://www.zenspa.com.co/pilots/images/02-cabina-doble.webp"
+    "https://www.zenspa.com.co/pilots/images/10-terapeuta.webp",
+    "https://www.zenspa.com.co/pilots/images/09-masaje-espalda.webp",
+    "https://www.zenspa.com.co/pilots/images/01-piedras.webp"
   ],
   "telephone": "+57 315 688 1765",
   "priceRange": "$$",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Carrera 15 B # 6-59, Urbanización San Esteban, Segundo piso",
+    "streetAddress": "Carrera 6 # 9-70",
     "addressLocality": "Roldanillo",
     "addressRegion": "Valle del Cauca",
     "postalCode": "761550",
@@ -25,10 +24,10 @@
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 4.405517,
-    "longitude": -76.156883
+    "latitude": 4.4117044,
+    "longitude": -76.1523131
   },
-  "hasMap": "https://maps.app.goo.gl/VaHjNZgcaFQxd1Fq6",
+  "hasMap": "https://maps.app.goo.gl/WhEhAboZxAPjAosL8",
   "areaServed": "Roldanillo, Valle del Cauca, Colombia",
   "openingHoursSpecification": [
     {

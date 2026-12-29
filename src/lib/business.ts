@@ -18,26 +18,24 @@ export const ZEN_SPA_BUSINESS = {
   telephoneRaw: "573156881765",
   whatsappBaseUrl: "https://wa.me/573156881765",
   address: {
-    streetAddress: "Carrera 15 B # 6-59, Urbanización San Esteban, Segundo piso",
-    line1: "Carrera 15 B # 6-59",
-    neighborhood: "Urbanización San Esteban",
-    floor: "Segundo piso",
+    streetAddress: "Carrera 6 # 9-70",
+    line1: "Carrera 6 # 9-70",
     locality: "Roldanillo",
     region: "Valle del Cauca",
     postalCode: "761550",
     country: "CO",
     countryName: "Colombia",
-    full: "Carrera 15 B # 6-59, Urbanización San Esteban, Segundo piso, Roldanillo, Valle del Cauca, Colombia",
+    full: "Carrera 6 # 9-70, Roldanillo, Valle del Cauca, Colombia",
   },
   geo: {
-    latitude: 4.405517,
-    longitude: -76.156883,
+    latitude: 4.4117044,
+    longitude: -76.1523131,
   },
   maps: {
-    officialShortUrl: "https://maps.app.goo.gl/VaHjNZgcaFQxd1Fq6",
+    officialShortUrl: "https://maps.app.goo.gl/WhEhAboZxAPjAosL8",
     cidUrl: "https://www.google.com/maps?cid=11224457207972969845",
     embedUrl:
-      "https://maps.google.com/maps?q=4.405517,-76.156883&z=17&output=embed",
+      "https://maps.google.com/maps?q=4.4117044,-76.1523131&z=17&output=embed",
   },
   social: {
     instagram: "https://www.instagram.com/zenspa.wc",
@@ -47,10 +45,7 @@ export const ZEN_SPA_BUSINESS = {
     linkedin: "https://www.linkedin.com/company/zenspa-roldanillo",
   },
   images: {
-    defaultOg: `${SITE_URL}/pilots/images/02-cabina-doble.webp`,
-    entrance: `${SITE_URL}/images/sede-san-esteban/entrada-zen-spa-roldanillo.webp`,
-    facade: `${SITE_URL}/images/sede-san-esteban/fachada-zen-spa-san-esteban-roldanillo.webp`,
-    stairs: `${SITE_URL}/images/sede-san-esteban/acceso-segundo-piso-zen-spa-roldanillo.webp`,
+    defaultOg: `${SITE_URL}/pilots/images/09-masaje-espalda.webp`,
     pilotsOg: `${SITE_URL}/pilots/images/portada.webp`,
   },
 } as const;

@@ -131,8 +131,7 @@ export function ClosingAndFooter({
               >
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#EFDBD5]" aria-hidden="true" />
                 <span>
-                  {ZEN_SPA_PILOTS_CONTACT.address.line1}, {ZEN_SPA_PILOTS_CONTACT.address.line2},{" "}
-                  {ZEN_SPA_PILOTS_CONTACT.address.floor}, {ZEN_SPA_PILOTS_CONTACT.address.cityRegion}
+                  {ZEN_SPA_PILOTS_CONTACT.address.full}
                 </span>
               </a>
 

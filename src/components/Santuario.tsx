@@ -1,31 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 export function Santuario() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setShouldLoadVideo(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "250px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section className="relative py-24 md:py-32 bg-white px-6 overflow-hidden">
       <div className="container mx-auto max-w-6xl">
@@ -42,30 +19,23 @@ export function Santuario() {
 
             <p className="font-sans text-sm md:text-base leading-relaxed text-zen-wine/80 font-light text-justify">
               Cruza el umbral de nuestra puerta y desconéctate del ruido exterior.
-              En la Urbanización San Esteban, Roldanillo, hemos creado un santuario insonorizado donde el aroma a
+              En Roldanillo, creamos un espacio de bienestar donde el aroma a
               lavanda, la luz tenue de las velas y la calidez de nuestras
               terapeutas te guiarán de regreso a tu bienestar esencial.
             </p>
           </div>
 
-          {/* Right Column: Lazy-loaded Video Loop Player with instant lightweight poster */}
+          {/* Right Column: Treatment photo */}
           <div
-            ref={containerRef}
             className="lg:col-span-6 relative aspect-video w-full overflow-hidden rounded-3xl shadow-[0_20px_60px_-15px_rgba(63,12,8,0.25)] ring-1 ring-zen-brown/10 after:absolute after:inset-0 after:bg-zen-wine/5 after:mix-blend-multiply after:pointer-events-none"
           >
-            <video
-              autoPlay={shouldLoadVideo}
-              loop
-              muted
-              playsInline
-              preload="none"
-              poster="/images/santuario-poster.webp"
-              className="w-full h-full object-cover"
-            >
-              {shouldLoadVideo && (
-                <source src="/videos/video-zen-spa-local.mp4" type="video/mp4" />
-              )}
-            </video>
+            <Image
+              src="/pilots/images/10-terapeuta.webp"
+              alt="Atención personalizada durante una sesión de bienestar en Zen Spa"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
           </div>
         </div>
       </div>

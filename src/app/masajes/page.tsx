@@ -9,7 +9,7 @@ import { MasajesCatalogSection } from "./_components/MasajesCatalogSection";
 export const metadata: Metadata = {
   title: "Masajes Relajantes, Deportivos y Terapéuticos en Roldanillo",
   description:
-    "Masajes relajantes, deportivos y terapéuticos en Roldanillo, Valle del Cauca. Piedras volcánicas, bambuterapia y cabinas privadas en Urbanización San Esteban.",
+    "Masajes relajantes, deportivos y terapéuticos en Roldanillo, Valle del Cauca. Piedras volcánicas, bambuterapia y cabinas privadas en Roldanillo.",
   alternates: {
     canonical: "/masajes",
   },

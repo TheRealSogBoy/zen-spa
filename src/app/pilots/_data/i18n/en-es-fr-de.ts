@@ -86,7 +86,7 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
             "A personalized session for specific areas of discomfort. A prior assessment helps us determine whether this massage is suitable for you.",
           badge: "Prior assessment required",
           primaryCta: "Request an assessment",
-          imageAlt: "Therapist performing a personalized massage session at Zen Spa San Esteban",
+          imageAlt: "Therapist providing personalized massage care at Zen Spa",
           whatsappMessage:
             "Hi Zen Spa! I'm interested in the Therapeutic Massage for COP 150,000. I'd like to request an assessment before booking. — Fly & Recover",
           paidConfirmationMessage:
@@ -179,9 +179,9 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
         "Note: Completing or opening a checkout link does not automatically confirm a booking. Zen Spa verifies every payment directly in Bold and confirms your appointment on WhatsApp.",
     },
     gallery: {
-      eyebrow: "SAN ESTEBAN LOCATION",
+      eyebrow: "ZEN SPA · ROLDANILLO",
       title: "Inside Zen Spa",
-      subtitle: "Real spaces and hands-on care at our new San Esteban location in Roldanillo.",
+      subtitle: "Wellness experiences and attentive massage care at Zen Spa.",
       prevAria: "Previous photo",
       nextAria: "Next photo",
       closeLightboxAria: "Close photo viewer",
@@ -196,7 +196,7 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
           caption: "Shoulder and back relief",
         },
         "cabina-individual": {
-          alt: "Private single treatment cabin prepared at Zen Spa San Esteban",
+          alt: "Private single treatment cabin prepared at Zen Spa",
           caption: "Private individual cabin",
         },
         "cabina-doble": {
@@ -218,17 +218,17 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
       title: "Find us in Roldanillo",
       addressLabel: "Current official address",
       accessInstructions:
-        "Look for the pink Zen Spa sign and the round black sign. Enter through the white door below the sign and take the stairs to the second floor.",
-      videoCaption: "How to spot the entrance from the street",
-      videoAria: "Short vertical video showing Zen Spa entrance sign, white doorway and stairs to the second floor",
+        "Use the updated Google Maps link below. If you need help finding the entrance, message us on WhatsApp.",
+      videoCaption: "Use the updated Google Maps link below. If you need help finding the entrance, message us on WhatsApp.",
+      videoAria: "Use the updated Google Maps link below. If you need help finding the entrance, message us on WhatsApp.",
       getDirectionsCta: "Get directions",
       askDirectionsCta: "Ask for directions on WhatsApp",
       whatsappDirectionsMessage:
-        "Hi Zen Spa! Could you please send me directions to your San Esteban location in Roldanillo? — Fly & Recover",
+        "Hello Zen Spa! Could you send me directions to your current address in Roldanillo? — Fly & Recover",
       relocationTitle: "We've moved!",
       relocationBody:
-        "If you visited us before on Calle 8 near the Rayo Museum, please note that we relocated to San Esteban after the earthquake. We look forward to welcoming you at our new location.",
-      mapTitle: "Zen Spa Bienestar location map in Urbanización San Esteban, Roldanillo",
+        "We are now at Carrera 6 # 9-70, Roldanillo. Use the updated map or contact us for directions.",
+      mapTitle: "Zen Spa Bienestar — Carrera 6 # 9-70, Roldanillo, Valle del Cauca, Colombia",
     },
     faq: {
       eyebrow: "GOOD TO KNOW",
@@ -287,13 +287,13 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
           id: "where-located",
           question: "Where is Zen Spa located?",
           answer:
-            "We are at Carrera 15 B # 6-59, Urbanización San Esteban, second floor, Roldanillo, Valle del Cauca, Colombia. Look for the round Zen Spa sign, enter through the white doorway and take the stairs up.",
+            "Carrera 6 # 9-70, Roldanillo, Valle del Cauca, Colombia. Use the updated Google Maps link below. If you need help finding the entrance, message us on WhatsApp.",
         },
         {
           id: "rayo-museum",
-          question: "Are you still near the Rayo Museum?",
+          question: "Have you moved?",
           answer:
-            "No—if you visited us before on Calle 8 near the Rayo Museum, we relocated to our new space in Urbanización San Esteban after the earthquake. Tap 'Get directions' above for the current pin.",
+            "We are now at Carrera 6 # 9-70, Roldanillo. Use the updated map or contact us for directions.",
         },
       ],
     },
@@ -404,7 +404,7 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
             "Una sesión personalizada para molestias puntuales. Una valoración previa nos permite definir si este masaje es el adecuado para ti.",
           badge: "Requiere valoración previa",
           primaryCta: "Solicitar valoración",
-          imageAlt: "Terapeuta de Zen Spa realizando una sesión personalizada en la sede San Esteban",
+          imageAlt: "Terapeuta de Zen Spa realizando un masaje personalizado",
           whatsappMessage:
             "¡Hola, Zen Spa! Me interesa el Masaje terapéutico de $150.000 COP. Quisiera solicitar una valoración previa antes de reservar. — Fly & Recover",
           paidConfirmationMessage:
@@ -497,9 +497,9 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
         "Importante: Abrir un enlace o pulsar 'Ya realicé el pago' no confirma la cita automáticamente. Zen Spa verifica cada transacción directamente en Bold y te confirma por WhatsApp.",
     },
     gallery: {
-      eyebrow: "SEDE SAN ESTEBAN",
+      eyebrow: "ZEN SPA · ROLDANILLO",
       title: "Conoce Zen Spa",
-      subtitle: "Espacios reales y atención profesional en nuestra sede actual en San Esteban, Roldanillo.",
+      subtitle: "Experiencias de bienestar y atención personalizada en Zen Spa.",
       prevAria: "Foto anterior",
       nextAria: "Siguiente foto",
       closeLightboxAria: "Cerrar galería",
@@ -514,7 +514,7 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
           caption: "Alivio para espalda y hombros",
         },
         "cabina-individual": {
-          alt: "Cabina privada individual preparada en Zen Spa San Esteban",
+          alt: "Cabina privada individual preparada en Zen Spa",
           caption: "Cabina individual privada",
         },
         "cabina-doble": {
@@ -536,17 +536,17 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
       title: "Encuéntranos en Roldanillo",
       addressLabel: "Dirección oficial actual",
       accessInstructions:
-        "Identifica nuestro letrero rosado de Zen Spa y el aviso circular negro. Ingresa por la puerta blanca ubicada debajo del letrero y sube al segundo piso.",
-      videoCaption: "Así se ve el acceso desde la calle",
-      videoAria: "Video vertical mostrando el aviso redondo de Zen Spa, la puerta blanca y las escaleras al segundo piso",
+        "Usa el mapa actualizado a continuación. Si necesitas ayuda para encontrar la entrada, escríbenos por WhatsApp.",
+      videoCaption: "Usa el mapa actualizado a continuación. Si necesitas ayuda para encontrar la entrada, escríbenos por WhatsApp.",
+      videoAria: "Usa el mapa actualizado a continuación. Si necesitas ayuda para encontrar la entrada, escríbenos por WhatsApp.",
       getDirectionsCta: "Cómo llegar",
       askDirectionsCta: "Pedir indicaciones por WhatsApp",
       whatsappDirectionsMessage:
-        "¡Hola, Zen Spa! ¿Me pueden compartir cómo llegar a su sede en San Esteban, Roldanillo? — Fly & Recover",
+        "¡Hola, Zen Spa! ¿Me pueden compartir cómo llegar a su sede actual en Roldanillo? — Fly & Recover",
       relocationTitle: "¡Nos trasladamos!",
       relocationBody:
-        "Si nos visitaste anteriormente en la Calle 8, cerca del Museo Rayo, queremos contarte que, después del terremoto, nos trasladamos a nuestra nueva sede en San Esteban. ¡Nos encantará recibirte de nuevo!",
-      mapTitle: "Mapa de ubicación de Zen Spa Bienestar en Urbanización San Esteban, Roldanillo",
+        "Ahora estamos en Carrera 6 # 9-70, Roldanillo. Usa el mapa actualizado o escríbenos para recibir indicaciones.",
+      mapTitle: "Zen Spa Bienestar — Carrera 6 # 9-70, Roldanillo, Valle del Cauca, Colombia",
     },
     faq: {
       eyebrow: "INFORMACIÓN ÚTIL",
@@ -605,13 +605,13 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
           id: "where-located",
           question: "¿Dónde está ubicado Zen Spa?",
           answer:
-            "Estamos en Carrera 15 B # 6-59, Urbanización San Esteban, segundo piso, Roldanillo, Valle del Cauca, Colombia. Busca el aviso redondo de Zen Spa, entra por la puerta blanca y sube al segundo piso.",
+            "Carrera 6 # 9-70, Roldanillo, Valle del Cauca, Colombia. Usa el mapa actualizado a continuación. Si necesitas ayuda para encontrar la entrada, escríbenos por WhatsApp.",
         },
         {
           id: "rayo-museum",
-          question: "¿Siguen cerca del Museo Rayo?",
+          question: "¿Se trasladaron de sede?",
           answer:
-            "No. Si nos visitaste antes en la Calle 8 cerca del Museo Rayo, después del terremoto nos trasladamos a nuestra nueva sede en Urbanización San Esteban. Usa el botón 'Cómo llegar' para abrir la ubicación actual.",
+            "Ahora estamos en Carrera 6 # 9-70, Roldanillo. Usa el mapa actualizado o escríbenos para recibir indicaciones.",
         },
       ],
     },
@@ -722,7 +722,7 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
             "Une séance personnalisée pour une gêne ciblée. Une évaluation préalable nous permet de vérifier si ce massage vous convient.",
           badge: "Évaluation préalable requise",
           primaryCta: "Demander une évaluation",
-          imageAlt: "Praticienne de Zen Spa réalisant une séance personnalisée à San Esteban",
+          imageAlt: "Praticienne de Zen Spa réalisant un massage personnalisé",
           whatsappMessage:
             "Bonjour Zen Spa ! Le Massage thérapeutique à COP 150 000 m'intéresse. J'aimerais demander une évaluation préalable avant de réserver. — Fly & Recover",
           paidConfirmationMessage:
@@ -815,9 +815,9 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
         "Remarque : Ouvrir un lien de paiement ne confirme pas automatiquement le rendez-vous. Zen Spa vérifie chaque paiement dans Bold et confirme sur WhatsApp.",
     },
     gallery: {
-      eyebrow: "SITE DE SAN ESTEBAN",
+      eyebrow: "ZEN SPA · ROLDANILLO",
       title: "À l'intérieur de Zen Spa",
-      subtitle: "Des espaces authentiques et une attention soignée dans notre établissement de San Esteban à Roldanillo.",
+      subtitle: "Expériences de bien-être et soins attentifs chez Zen Spa.",
       prevAria: "Photo précédente",
       nextAria: "Photo suivante",
       closeLightboxAria: "Fermer la visionneuse",
@@ -825,7 +825,7 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
       captions: {
         terapeuta: { alt: "Praticienne Zen Spa pendant un massage à Roldanillo", caption: "Accueil attentif et soigné" },
         espalda: { alt: "Massage du dos et des épaules chez Zen Spa", caption: "Détente dos et épaules" },
-        "cabina-individual": { alt: "Cabine individuelle privée à Zen Spa San Esteban", caption: "Cabine individuelle calme" },
+        "cabina-individual": { alt: "Cabine individuelle privée à Zen Spa", caption: "Cabine individuelle calme" },
         "cabina-doble": { alt: "Cabine double lumineuse chez Zen Spa", caption: "Cabine double chaleureuse" },
         piedras: { alt: "Séance relaxante du dos chez Zen Spa", caption: "Pause tout en douceur" },
         capilar: { alt: "Massage crânien relaxant chez Zen Spa", caption: "Calme tête & nuque" },
@@ -836,17 +836,17 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
       title: "Nous trouver à Roldanillo",
       addressLabel: "Adresse officielle actuelle",
       accessInstructions:
-        "Repérez l'enseigne rose Zen Spa et le panneau rond noir. Entrez par la porte blanche située sous l'enseigne et montez au deuxième étage.",
-      videoCaption: "Repérer l'entrée depuis la rue",
-      videoAria: "Vidéo verticale montrant l'enseigne ronde Zen Spa, la porte blanche et l'escalier vers le deuxième étage",
+        "Utilisez le lien Google Maps actualisé ci-dessous. Si vous avez besoin d'aide pour trouver l'entrée, écrivez-nous sur WhatsApp.",
+      videoCaption: "Utilisez le lien Google Maps actualisé ci-dessous. Si vous avez besoin d'aide pour trouver l'entrée, écrivez-nous sur WhatsApp.",
+      videoAria: "Utilisez le lien Google Maps actualisé ci-dessous. Si vous avez besoin d'aide pour trouver l'entrée, écrivez-nous sur WhatsApp.",
       getDirectionsCta: "Itinéraire",
       askDirectionsCta: "Demander l'accès sur WhatsApp",
       whatsappDirectionsMessage:
-        "Bonjour Zen Spa ! Pouvez-vous m'envoyer les indications pour votre adresse à San Esteban, Roldanillo ? — Fly & Recover",
+        "Bonjour Zen Spa ! Pourriez-vous m'envoyer les indications pour votre adresse actuelle à Roldanillo ? — Fly & Recover",
       relocationTitle: "Nous avons déménagé !",
       relocationBody:
-        "Si vous nous aviez déjà visités sur la Calle 8 près du Musée Rayo, sachez que nous avons déménagé à San Esteban après le séisme. Nous serons ravis de vous accueillir à notre nouvelle adresse.",
-      mapTitle: "Carte de Zen Spa Bienestar à Urbanización San Esteban, Roldanillo",
+        "Nous sommes désormais au Carrera 6 # 9-70, Roldanillo. Consultez la carte actualisée ou contactez-nous.",
+      mapTitle: "Zen Spa Bienestar — Carrera 6 # 9-70, Roldanillo, Valle del Cauca, Colombia",
     },
     faq: {
       eyebrow: "INFOS PRATIQUES",
@@ -861,8 +861,8 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
         { id: "confirm-booking", question: "Comment confirmer ma réservation ?", answer: "Votre rendez-vous est confirmé dès que notre équipe vous le valide sur WhatsApp. En cas de paiement Bold, envoyez la capture pour vérification." },
         { id: "which-massage", question: "Quel massage choisir ?", answer: "Choisissez le Massage relaxant pour décompresser, le Massage sportif pour les zones sollicitées en vol, l'Hydratation du visage contre le soleil et le vent, ou la formule combinée. Pour une gêne spécifique, demandez une évaluation pour le Massage thérapeutique." },
         { id: "more-than-one", question: "Puis-je réserver pour plusieurs personnes ?", answer: "Oui, nous pouvons vérifier nos disponibilités pour plusieurs pilotes. Écrivez-nous sur WhatsApp en précisant le nombre de personnes et le jour souhaité." },
-        { id: "where-located", question: "Où se situe Zen Spa ?", answer: "Carrera 15 B # 6-59, Urbanización San Esteban, 2e étage, Roldanillo, Valle del Cauca, Colombie. Cherchez l'enseigne ronde Zen Spa, entrez par la porte blanche et montez l'escalier." },
-        { id: "rayo-museum", question: "Êtes-vous toujours près du Musée Rayo ?", answer: "Non, après le séisme nous avons déménagé de la Calle 8 vers notre nouvelle adresse à Urbanización San Esteban. Utilisez le bouton Itinéraire ci-dessus." },
+        { id: "where-located", question: "Où se situe Zen Spa ?", answer: "Carrera 6 # 9-70, Roldanillo, Valle del Cauca, Colombia. Utilisez le lien Google Maps actualisé ci-dessous. Si vous avez besoin d'aide pour trouver l'entrée, écrivez-nous sur WhatsApp." },
+        { id: "rayo-museum", question: "Avez-vous déménagé ?", answer: "Nous sommes désormais au Carrera 6 # 9-70, Roldanillo. Consultez la carte actualisée ou contactez-nous." },
       ],
     },
     closing: {
@@ -972,7 +972,7 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
             "Eine individuelle Sitzung für bestimmte Beschwerden. Eine kurze Vorab-Einschätzung hilft uns zu klären, ob diese Massage für dich geeignet ist.",
           badge: "Vorab-Einschätzung erforderlich",
           primaryCta: "Einschätzung anfragen",
-          imageAlt: "Therapeutin bei einer individuellen Massage im Zen Spa San Esteban",
+          imageAlt: "Therapeutin bei einer individuellen Massage im Zen Spa",
           whatsappMessage:
             "Hallo Zen Spa! Ich interessiere mich für die Therapeutische Massage (COP 150.000) und möchte vor der Buchung eine kurze Einschätzung anfragen. — Fly & Recover",
           paidConfirmationMessage:
@@ -1053,9 +1053,9 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
         "Hinweis: Das Öffnen des Links bestätigt keinen Termin automatisch. Zen Spa prüft jede Zahlung direkt in Bold und bestätigt über WhatsApp.",
     },
     gallery: {
-      eyebrow: "STANDORT SAN ESTEBAN",
+      eyebrow: "ZEN SPA · ROLDANILLO",
       title: "Einblicke ins Zen Spa",
-      subtitle: "Echte Räume und persönliche Betreuung an unserem neuen Standort in San Esteban, Roldanillo.",
+      subtitle: "Wellness-Erlebnisse und persönliche Betreuung bei Zen Spa.",
       prevAria: "Vorheriges Foto",
       nextAria: "Nächstes Foto",
       closeLightboxAria: "Fotoansicht schließen",
@@ -1063,7 +1063,7 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
       captions: {
         terapeuta: { alt: "Zen Spa Therapeutin bei einer Massage in Roldanillo", caption: "Persönliche, ruhige Betreuung" },
         espalda: { alt: "Rücken- und Schultermassage im Zen Spa", caption: "Entlastung für Rücken & Schultern" },
-        "cabina-individual": { alt: "Private Einzelkabine im Zen Spa San Esteban", caption: "Private Einzelkabine" },
+        "cabina-individual": { alt: "Private Einzelkabine im Zen Spa", caption: "Private Einzelkabine" },
         "cabina-doble": { alt: "Doppelkabine mit warmem Licht im Zen Spa", caption: "Warme Doppelkabine" },
         piedras: { alt: "Entspannende Rückenmassage im Zen Spa", caption: "Ruhe ohne Eile" },
         capilar: { alt: "Wohltuende Kopfmassage im Zen Spa", caption: "Entspannung für Kopf & Nacken" },
@@ -1074,17 +1074,17 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
       title: "So findest du uns in Roldanillo",
       addressLabel: "Aktuelle offizielle Adresse",
       accessInstructions:
-        "Achte auf das rosafarbene Zen-Spa-Schild und das runde schwarze Schild. Geh durch die weiße Tür unter dem Schild und nimm die Treppe in den zweiten Stock.",
-      videoCaption: "So erkennst du den Eingang von der Straße",
-      videoAria: "Kurzes Hochformat-Video des runden Zen-Spa-Schilds, der weißen Tür und der Treppe in den zweiten Stock",
+        "Nutze den aktualisierten Google-Maps-Link unten. Wenn du Hilfe beim Finden des Eingangs brauchst, schreib uns auf WhatsApp.",
+      videoCaption: "Nutze den aktualisierten Google-Maps-Link unten. Wenn du Hilfe beim Finden des Eingangs brauchst, schreib uns auf WhatsApp.",
+      videoAria: "Nutze den aktualisierten Google-Maps-Link unten. Wenn du Hilfe beim Finden des Eingangs brauchst, schreib uns auf WhatsApp.",
       getDirectionsCta: "Route öffnen",
       askDirectionsCta: "Wegbeschreibung per WhatsApp",
       whatsappDirectionsMessage:
-        "Hallo Zen Spa! Könnt ihr mir bitte die Wegbeschreibung zu eurem Standort in San Esteban, Roldanillo senden? — Fly & Recover",
+        "Hallo Zen Spa! Könnt ihr mir bitte eine Wegbeschreibung zu eurer aktuellen Adresse in Roldanillo schicken? — Fly & Recover",
       relocationTitle: "Wir sind umgezogen!",
       relocationBody:
-        "Falls du uns früher in der Calle 8 nahe dem Museo Rayo besucht hast: Nach dem Erdbeben sind wir nach San Esteban umgezogen. Wir freuen uns auf dich am neuen Standort.",
-      mapTitle: "Standortkarte von Zen Spa Bienestar in Urbanización San Esteban, Roldanillo",
+        "Wir sind jetzt in Carrera 6 # 9-70, Roldanillo. Nutze die aktuelle Karte oder kontaktiere uns.",
+      mapTitle: "Zen Spa Bienestar — Carrera 6 # 9-70, Roldanillo, Valle del Cauca, Colombia",
     },
     faq: {
       eyebrow: "GUT ZU WISSEN",
@@ -1099,8 +1099,8 @@ export const EN_ES_FR_DE: Record<"en" | "es" | "fr" | "de", PilotTranslation> = 
         { id: "confirm-booking", question: "Wie bestätige ich meine Buchung?", answer: "Deine Buchung ist bestätigt, sobald unser Team Datum und Uhrzeit per WhatsApp bestätigt. Bei Online-Zahlung prüfen wir den Beleg direkt in Bold." },
         { id: "which-massage", question: "Welche Massage soll ich wählen?", answer: "Entspannungsmassage zum Abschalten, Sportmassage für stark beanspruchte Muskelpartien, Gesichts-Hydratation nach Sonne & Wind oder das Piloten-Special. Bei gezielten Beschwerden frag vorab nach der Therapeutischen Massage." },
         { id: "more-than-one", question: "Kann ich für mehr als eine Person buchen?", answer: "Ja, wir prüfen gern die Verfügbarkeit für zwei oder mehr Personen. Schreib uns per WhatsApp die Anzahl und den Wunschtag." },
-        { id: "where-located", question: "Wo befindet sich Zen Spa?", answer: "Carrera 15 B # 6-59, Urbanización San Esteban, 2. Stock, Roldanillo, Valle del Cauca, Kolumbien. Rundes Zen-Spa-Schild, weiße Tür, Treppe hoch." },
-        { id: "rayo-museum", question: "Seid ihr noch beim Museo Rayo?", answer: "Nein — nach dem Erdbeben sind wir von der Calle 8 nach Urbanización San Esteban umgezogen. Über 'Route öffnen' findest du den aktuellen Pin." },
+        { id: "where-located", question: "Wo befindet sich Zen Spa?", answer: "Carrera 6 # 9-70, Roldanillo, Valle del Cauca, Colombia. Nutze den aktualisierten Google-Maps-Link unten. Wenn du Hilfe beim Finden des Eingangs brauchst, schreib uns auf WhatsApp." },
+        { id: "rayo-museum", question: "Seid ihr umgezogen?", answer: "Wir sind jetzt in Carrera 6 # 9-70, Roldanillo. Nutze die aktuelle Karte oder kontaktiere uns." },
       ],
     },
     closing: {
