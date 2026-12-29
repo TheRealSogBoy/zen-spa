@@ -358,7 +358,7 @@ export const blogPosts: BlogPost[] = [
     slug: 'where-to-get-a-massage-in-roldanillo-colombia',
     title: 'Where to Get a Massage in Roldanillo, Colombia',
     seoTitle: 'Where to Get a Massage in Roldanillo, Colombia | Local Wellness Guide',
-    excerpt: 'Looking for a reliable massage in Roldanillo, Colombia? Compare real options, transparent COP prices, international card payments, and WhatsApp booking in Urbanización San Esteban.',
+    excerpt: 'Looking for a reliable massage in Roldanillo, Colombia? Compare real options, transparent COP prices, international card payments, and WhatsApp booking in Roldanillo.',
     readTime: 5,
     coverImage: '/pilots/images/09-masaje-espalda.webp',
     coverAlt: 'Back and shoulder massage session inside a private cabin at Zen Spa Bienestar in Roldanillo, Colombia',
@@ -408,18 +408,17 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: 'heading',
-        content: 'Zen Spa Bienestar: Private Wellness Sanctuary in Urbanización San Esteban',
+        content: 'Zen Spa Bienestar: Private Wellness Sanctuary in Roldanillo',
       },
       {
         type: 'paragraph',
         content:
-          'Zen Spa Bienestar Roldanillo is an established wellness and aesthetics center located right inside town at Carrera 15 B # 6-59, Urbanización San Esteban, second floor. Returning visitors who remember the former Calle 8 address near Museo Rayo should note that the spa now operates exclusively from its San Esteban location.',
+          'Zen Spa Bienestar Roldanillo is an established wellness and aesthetics center located at Carrera 6 # 9-70, Roldanillo. Returning visitors should use the updated directions on the Zen Spa website.',
       },
       {
         type: 'spa-image',
-        imageUrl: '/images/sede-san-esteban/entrada-zen-spa-roldanillo.webp',
-        imageAlt:
-          'Main entrance of Zen Spa Bienestar Roldanillo in Urbanización San Esteban with the pink Zen Spa sign and round black sign',
+        imageUrl: '/pilots/images/10-terapeuta.webp',
+        imageAlt: 'Zen Spa therapist providing personalized wellness care',
       },
       {
         type: 'subheading',
@@ -458,7 +457,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'Travelers occasionally look at rural lodging spas outside the urban center or along the highway toward La Unión (about 15 to 20 minutes north by car). Choosing an established spa inside Urbanización San Esteban saves transport time and makes it easy to walk or take a short local ride back to your hotel afterward.',
+          'Travelers occasionally look at rural lodging spas outside the urban center or along the highway toward La Unión (about 15 to 20 minutes north by car). Choosing an established spa inside Roldanillo saves transport time and makes it easy to walk or take a short local ride back to your hotel afterward.',
       },
       {
         type: 'heading',
@@ -485,9 +484,9 @@ export const blogPosts: BlogPost[] = [
           'Yes. Zen Spa accepts compatible international credit and debit cards via official Bold checkout links, in addition to cash in COP. Final authorization depends on your issuing bank and the payment processor.',
       },
       {
-        question: 'How do I recognize the entrance in Urbanización San Esteban?',
+        question: 'How do I find Zen Spa at its current address?',
         answer:
-          'Go to Carrera 15 B # 6-59, Urbanización San Esteban. Look for the pink Zen Spa sign and the round black sign, enter through the white door below the sign, and take the stairs to the second floor.',
+          'Go to Carrera 6 # 9-70, Roldanillo. Open the updated Google Maps link on our website or ask Zen Spa for entrance directions on WhatsApp.',
       },
     ],
   },
@@ -587,13 +586,12 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'Whether you are traveling solo or as a couple, stepping out of the midday valley heat into an air-conditioned private spa cabin is one of the most restorative ways to spend an afternoon in Roldanillo. At Zen Spa Bienestar (Carrera 15 B # 6-59, Urbanización San Esteban, second floor), visitors can choose between individual Relaxing, Sports, or Therapeutic massages and Facial Hydration in English, or reserve private couples spa rituals.',
+          'Whether you are traveling solo or as a couple, stepping out of the midday valley heat into an air-conditioned private spa cabin is one of the most restorative ways to spend an afternoon in Roldanillo. At Zen Spa Bienestar (Carrera 6 # 9-70, Roldanillo), visitors can choose between individual Relaxing, Sports, or Therapeutic massages and Facial Hydration in English, or reserve private couples spa rituals.',
       },
       {
         type: 'spa-image',
-        imageUrl: '/images/sede-san-esteban/fachada-zen-spa-san-esteban-roldanillo.webp',
-        imageAlt:
-          'Current facade of Zen Spa Bienestar Roldanillo at Carrera 15 B # 6-59, Urbanización San Esteban',
+        imageUrl: '/pilots/images/10-terapeuta.webp',
+        imageAlt: 'Zen Spa therapist providing personalized wellness care',
       },
       {
         type: 'cta-inline',
@@ -620,7 +618,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'How do visitors get around Roldanillo?',
         answer:
-          'The central blocks and Urbanización San Esteban are easy to navigate on foot or via short local transport. For mountain lookouts or trips to La Unión, coordinate trusted local drivers through your hotel or host.',
+          'The central blocks of Roldanillo are easy to navigate on foot or via short local transport. For mountain lookouts or trips to La Unión, coordinate trusted local drivers through your hotel or host.',
       },
     ],
   },
@@ -715,13 +713,12 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'Zen Spa Bienestar is located at Carrera 15 B # 6-59, Urbanización San Esteban, second floor. Look for the pink Zen Spa sign and the round black sign, enter through the white door below the sign, and take the stairs to the second floor. You can pay in cash (COP) at the spa or online with compatible international cards via official Bold links once your time is confirmed on WhatsApp.',
+          'Zen Spa Bienestar is located at Carrera 6 # 9-70, Roldanillo. Use the updated map on our website or ask for entrance directions on WhatsApp. You can pay in cash (COP) at the spa or online with compatible international cards via official Bold links once your time is confirmed on WhatsApp.',
       },
       {
         type: 'spa-image',
-        imageUrl: '/images/sede-san-esteban/entrada-zen-spa-roldanillo.webp',
-        imageAlt:
-          'Entrance of Zen Spa Bienestar Roldanillo in Urbanización San Esteban with pink sign, round black sign, and white doorway',
+        imageUrl: '/pilots/images/10-terapeuta.webp',
+        imageAlt: 'Zen Spa therapist providing personalized wellness care',
       },
     ],
     faq: [
@@ -813,7 +810,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'Across Roldanillo and neighboring rural lodges, standard individual massages generally start around COP 100,000 depending on facilities and location. Booking inside town in Urbanización San Esteban avoids extra taxi fares out to highway resorts while keeping transparent, published COP rates. For couples rituals or advanced facials, you can also explore our Spanish catalogs for Experiencias (/experiencias) and Faciales (/faciales).',
+          'Across Roldanillo and neighboring rural lodges, standard individual massages generally start around COP 100,000 depending on facilities and location. Booking inside town in Roldanillo avoids extra taxi fares out to highway resorts while keeping transparent, published COP rates. For couples rituals or advanced facials, you can also explore our Spanish catalogs for Experiencias (/experiencias) and Faciales (/faciales).',
       },
       {
         type: 'heading',
@@ -905,7 +902,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'En Zen Spa Bienestar —en nuestra sede actual en Carrera 15 B # 6-59, Urbanización San Esteban, segundo piso— creamos una selección especial para pilotos y visitantes (Fly & Recover) con precios finales claros en pesos colombianos:',
+          'En Zen Spa Bienestar —en nuestra sede actual en Carrera 6 # 9-70, Roldanillo— creamos una selección especial para pilotos y visitantes (Fly & Recover) con precios finales claros en pesos colombianos:',
       },
       {
         type: 'list',
@@ -924,9 +921,8 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: 'spa-image',
-        imageUrl: '/images/sede-san-esteban/entrada-zen-spa-roldanillo.webp',
-        imageAlt:
-          'Entrada principal de Zen Spa Bienestar Roldanillo en Urbanización San Esteban con letrero rosado y aviso circular negro',
+        imageUrl: '/pilots/images/10-terapeuta.webp',
+        imageAlt: 'Atención personalizada de Zen Spa Bienestar Roldanillo',
       },
       {
         type: 'cta-inline',
@@ -966,9 +962,9 @@ export const blogPosts: BlogPost[] = [
           'Sí, sujeto a disponibilidad. Lo más práctico es escribir por WhatsApp (+57 315 688 1765) desde la mañana o apenas aterrices para apartar tu horario de tarde.',
       },
       {
-        question: '¿Cómo reconozco la entrada de Zen Spa en Urbanización San Esteban?',
+        question: '¿Cómo llego a la sede actual de Zen Spa?',
         answer:
-          'Estamos en Carrera 15 B # 6-59, segundo piso. Identifica nuestro letrero rosado de Zen Spa y el aviso circular negro, ingresa por la puerta blanca debajo del letrero y sube al segundo piso.',
+          'Estamos en Carrera 6 # 9-70, Roldanillo. Usa el mapa actualizado de nuestra web o escríbenos por WhatsApp si necesitas indicaciones de la entrada.',
       },
     ],
   },
@@ -1012,7 +1008,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'La mayor diferencia entre un plan común y uno que de verdad se recuerda es la privacidad sin interrupciones. En Zen Spa Bienestar (Carrera 15 B # 6-59, Urbanización San Esteban, segundo piso), nuestras experiencias de pareja se realizan en ambiente reservado y aclimatado:',
+          'La mayor diferencia entre un plan común y uno que de verdad se recuerda es la privacidad sin interrupciones. En Zen Spa Bienestar (Carrera 6 # 9-70, Roldanillo), nuestras experiencias de pareja se realizan en ambiente reservado y aclimatado:',
       },
       {
         type: 'list',
@@ -1073,9 +1069,8 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: 'spa-image',
-        imageUrl: '/images/sede-san-esteban/fachada-zen-spa-san-esteban-roldanillo.webp',
-        imageAlt:
-          'Fachada actual de Zen Spa Bienestar en Urbanización San Esteban, Carrera 15 B # 6-59, Roldanillo',
+        imageUrl: '/pilots/images/10-terapeuta.webp',
+        imageAlt: 'Atención personalizada de Zen Spa Bienestar Roldanillo',
       },
     ],
     faq: [
@@ -1087,7 +1082,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: '¿Dónde queda la sede actual de Zen Spa en Roldanillo?',
         answer:
-          'Estamos en Carrera 15 B # 6-59, Urbanización San Esteban, segundo piso. Identifica el letrero rosado de Zen Spa y el aviso circular negro, entra por la puerta blanca debajo del letrero y sube al segundo piso.',
+          'Estamos en Carrera 6 # 9-70, Roldanillo. Usa el mapa actualizado de nuestra web o escríbenos por WhatsApp si necesitas indicaciones de la entrada.',
       },
     ],
   },

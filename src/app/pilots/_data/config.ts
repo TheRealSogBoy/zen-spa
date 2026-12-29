@@ -1,3 +1,5 @@
+import { ZEN_SPA_BUSINESS } from "@/lib/business";
+
 export type PilotServiceId = "relaxing" | "sports" | "therapeutic" | "facial" | "combo";
 
 export type LanguageCode =
@@ -156,20 +158,6 @@ export const GALLERY_PHOTOS: GalleryPhotoConfig[] = [
     spanClass: "md:col-span-4 md:row-span-1",
   },
   {
-    id: "cabina-individual",
-    src: "/pilots/images/07-cabina-individual.webp",
-    width: 960,
-    height: 1280,
-    spanClass: "md:col-span-3 md:row-span-1",
-  },
-  {
-    id: "cabina-doble",
-    src: "/pilots/images/02-cabina-doble.webp",
-    width: 1080,
-    height: 1440,
-    spanClass: "md:col-span-4 md:row-span-1",
-  },
-  {
     id: "piedras",
     src: "/pilots/images/01-piedras.webp",
     width: 960,
@@ -181,7 +169,7 @@ export const GALLERY_PHOTOS: GalleryPhotoConfig[] = [
     src: "/pilots/images/05-masaje-capilar.webp",
     width: 960,
     height: 1280,
-    spanClass: "md:col-span-12 md:row-span-1 lg:col-span-5",
+    spanClass: "md:col-span-7 md:row-span-1",
   },
 ];
 
@@ -194,21 +182,15 @@ export const ZEN_SPA_PILOTS_CONTACT = {
   whatsappBaseUrl: "https://wa.me/573156881765",
   instagramUrl: "https://www.instagram.com/zenspa.wc",
   instagramHandle: "@zenspa.wc",
-  googleMapsUrl: "https://maps.app.goo.gl/VaHjNZgcaFQxd1Fq6",
-  googleMapsCidUrl: "https://www.google.com/maps?cid=11224457207972969845",
-  googleMapsEmbedUrl:
-    "https://maps.google.com/maps?q=4.405517,-76.156883&z=17&output=embed",
-  coordinates: {
-    latitude: 4.405517,
-    longitude: -76.156883,
-  },
+  googleMapsUrl: ZEN_SPA_BUSINESS.maps.officialShortUrl,
+  googleMapsCidUrl: ZEN_SPA_BUSINESS.maps.cidUrl,
+  googleMapsEmbedUrl: ZEN_SPA_BUSINESS.maps.embedUrl,
+  coordinates: ZEN_SPA_BUSINESS.geo,
   address: {
-    line1: "Carrera 15 B # 6-59",
-    line2: "Urbanización San Esteban",
-    floor: "Segundo piso",
+    line1: ZEN_SPA_BUSINESS.address.line1,
     cityRegion: "Roldanillo, Valle del Cauca",
     country: "Colombia",
-    full: "Carrera 15 B # 6-59, Urbanización San Esteban, Segundo piso, Roldanillo, Valle del Cauca, Colombia",
+    full: ZEN_SPA_BUSINESS.address.full,
   },
 } as const;
 
